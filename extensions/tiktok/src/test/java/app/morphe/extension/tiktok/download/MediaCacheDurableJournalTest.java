@@ -33,7 +33,7 @@ import org.robolectric.annotation.Config;
 @Config(manifest = Config.NONE, sdk = 29)
 public class MediaCacheDurableJournalTest {
     private static final Uri COLLECTION = Uri.parse("content://media/external_primary/downloads");
-    private static final String FOLDER = "Download/Hushfeed";
+    private static final String FOLDER = "Download/LuxTik";
     @Rule public TemporaryFolder temporary = new TemporaryFolder();
     private Context context;
     private File cache;

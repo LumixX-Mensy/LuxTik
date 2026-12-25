@@ -1051,7 +1051,7 @@ public final class LiveUnseenRoomBar {
         ImageView menu = new ImageView(activity);
         menu.setImageDrawable(LivePipRecord.menuIcon().loadDrawable(activity));
         menu.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        menu.setContentDescription(L10n.t("Hushfeed menu"));
+        menu.setContentDescription(L10n.t("LuxTik menu"));
         SettingsUi.markAsButton(menu);
         menu.setOnClickListener(LiveUnseenRoomBar::openMenu);
         menu.setVisibility(View.GONE);

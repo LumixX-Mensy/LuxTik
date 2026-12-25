@@ -623,7 +623,7 @@ public class LivePipArrowsTest {
         try {
             List<Object> actions = new ArrayList<>(Collections.singletonList(LivePipRecord.button(room, LivePipRecord.STOP)));
             LivePipRecord.addTo(actions);
-            assertEquals(List.of("Previous LIVE", "Hushfeed menu", "Next LIVE"), titles(actions));
+            assertEquals(List.of("Previous LIVE", "LuxTik menu", "Next LIVE"), titles(actions));
             room.inWindow = true;
             for (int[] size : new int[][] {{108, 216}, {216, 108}, {300, 600}, {108, 216}}) {
                 room.sized(size[0], size[1]);
@@ -650,7 +650,7 @@ public class LivePipArrowsTest {
         try {
             List<Object> actions = new ArrayList<>(Collections.singletonList(LivePipRecord.button(room, LivePipRecord.STOP)));
             LivePipRecord.addTo(actions);
-            assertEquals(List.of("Hushfeed menu", "Next LIVE"), titles(actions));
+            assertEquals(List.of("LuxTik menu", "Next LIVE"), titles(actions));
             List<LiveWindowMenu.Row> rows = LiveWindowMenu.rows(new Object(), LivePipRecord.HIDDEN, false, null);
             assertEquals(1, rows.size());
             assertEquals("Previous LIVE", rows.get(0).label);

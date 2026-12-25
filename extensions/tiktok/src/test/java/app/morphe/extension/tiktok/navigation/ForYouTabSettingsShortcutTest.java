@@ -127,7 +127,7 @@ public class ForYouTabSettingsShortcutTest {
 
     private static void assertOpenedSettings() {
         Intent opened = nextStarted();
-        assertNotNull("a long press on For You didn't open Hushfeed settings", opened);
+        assertNotNull("a long press on For You didn't open LuxTik settings", opened);
         assertEquals("morphe_settings", opened.getAction());
         assertNull("it opened settings somewhere other than their home page",
                 opened.getStringExtra("morphe_settings_section"));
@@ -153,7 +153,7 @@ public class ForYouTabSettingsShortcutTest {
         press(tab, longPress());
 
         assertOpenedSettings();
-        assertNotEquals("Turn off haptics let Hushfeed's own long press buzz",
+        assertNotEquals("Turn off haptics let LuxTik's own long press buzz",
                 HapticFeedbackConstants.LONG_PRESS, Shadows.shadowOf(tab).lastHapticFeedbackPerformed());
     }
 
@@ -283,13 +283,13 @@ public class ForYouTabSettingsShortcutTest {
         assertNotNull("the bind after TikTok's delegate didn't bring the action back", openAction(info));
         assertEquals("TikTok's later delegate was lost", "For You, selected", String.valueOf(info.getContentDescription()));
         long offered = info.getActionList().stream()
-                .filter(action -> "Open Hushfeed settings".equals(String.valueOf(action.getLabel()))).count();
+                .filter(action -> "Open LuxTik settings".equals(String.valueOf(action.getLabel()))).count();
         assertEquals("binding again stacked the action", 1, offered);
     }
 
     private static AccessibilityNodeInfo.AccessibilityAction openAction(AccessibilityNodeInfo info) {
         for (AccessibilityNodeInfo.AccessibilityAction action : info.getActionList()) {
-            if ("Open Hushfeed settings".equals(String.valueOf(action.getLabel()))) return action;
+            if ("Open LuxTik settings".equals(String.valueOf(action.getLabel()))) return action;
         }
         return null;
     }
@@ -344,7 +344,7 @@ public class ForYouTabSettingsShortcutTest {
 
         Button toSettings = history.getButton(AlertDialog.BUTTON_NEGATIVE);
         assertNotNull("the watch history over the feed has no way to the settings", toSettings);
-        assertEquals("Open Hushfeed settings", String.valueOf(toSettings.getText()));
+        assertEquals("Open LuxTik settings", String.valueOf(toSettings.getText()));
         assertTrue(toSettings.performClick());
         ShadowLooper.idleMainLooper();
 

@@ -13,6 +13,7 @@ import android.text.TextUtils;
 
 import androidx.annotation.Nullable;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -40,21 +41,24 @@ import app.morphe.extension.tiktok.settings.preference.SettingsUi;
  * {@link Settings#CHECK_FOR_UPDATES} on, an opening of TikTok (see {@link StartupMessage}) asks
  * GitHub for the latest release at most once a day, on a worker. A newer one shows a card with
  * the start of its notes, as the patches' own update card in YouTube does, and with
- * Update, which opens Morphe Manager (or the release page when Manager isn't installed), and
- * Dismiss, which keeps that release's card away for good. Back or a tap outside only closes it,
- * so the next day's check shows it again.
+ * Update and Dismiss, which keeps that release's card away for good. Back or a tap outside only
+ * closes it, so the next day's check shows it again.
  *
- * <p>It asks a server the reader didn't pick without being asked to, so the switch starts off,
- * and Pause turns it off like every other switch. The request is one GET over HTTPS to api.github.com, with no
+ * <p>In LuxTik the switch starts on. When the release carries a ready LuxTik APK, Update hands
+ * its address to the browser, which downloads it, and Android installs it over this one only if
+ * it's signed with the same key. A release with patches alone opens Morphe Manager, or the release
+ * page when Manager isn't installed. Pause turns the check off like every other switch. The request is one GET over HTTPS to api.github.com, with no
  * redirect followed, no cookie, short timeouts, a cap on the answer and a User-Agent naming
- * Hushfeed and its version. Only the release's tag and notes are read from the answer, and the
+ * LuxTik and its version. Only the release's tag, notes and file names are read from the answer, and the
  * notes are shown as plain text. The time of each try
  * is kept before the request goes out, so a failed one waits its day too.
  */
 public final class UpdateNotice {
-    static final String LATEST_RELEASE = "https://api.github.com/repos/SysAdminDoc/HushFeed/releases/latest";
+    static final String LATEST_RELEASE = "https://api.github.com/repos/LumixX-Mensy/LuxTik/releases/latest";
     /** The release page for a tag. Built from the tag, never taken from the answer. */
-    static final String RELEASE_PAGE = "https://github.com/SysAdminDoc/HushFeed/releases/tag/";
+    static final String RELEASE_PAGE = "https://github.com/LumixX-Mensy/LuxTik/releases/tag/";
+    /** Where a release's files are. The file's address is built from the tag too. */
+    static final String DOWNLOADS = "https://github.com/LumixX-Mensy/LuxTik/releases/download/";
     static final String MANAGER = "app.morphe.manager";
     static final long INTERVAL_MS = TimeUnit.DAYS.toMillis(1);
     static final int TIMEOUT_MS = 10_000;
@@ -120,19 +124,42 @@ public final class UpdateNotice {
     static void check(WeakReference<Activity> screen, String current) {
         String newer;
         Notes notes;
+        boolean ready;
         try {
-            String answer = fetcher.fetch("Hushfeed/" + current);
+            String answer = fetcher.fetch("LuxTik/" + current);
             newer = newerRelease(answer, current, Settings.UPDATE_DISMISSED.get());
             if (newer == null) return;
             notes = notesOf(notesText(answer));
+            ready = hasReadyApk(answer, newer);
         } catch (IOException | RuntimeException failure) {
             Logger.printInfo(() -> "Update check failed: " + failure.getClass().getSimpleName());
             return;
         }
         Utils.runOnMainThread(() -> {
             Activity activity = screen.get();
-            if (activity != null) show(activity, newer, current, notes);
+            if (activity != null) show(activity, newer, current, notes, ready);
         });
+    }
+
+    /** The ready app's file name in a release: LuxTik-1.2.0.apk for v1.2.0. */
+    static String apkName(String tag) {
+        return "LuxTik-" + tag.replaceFirst("^v", "") + ".apk";
+    }
+
+    /** Whether the release has the ready app, fully uploaded. */
+    static boolean hasReadyApk(@Nullable String answer, String tag) {
+        if (answer == null) return false;
+        try {
+            JSONArray assets = new JSONObject(answer).optJSONArray("assets");
+            for (int i = 0; assets != null && i < assets.length(); i++) {
+                JSONObject asset = assets.optJSONObject(i);
+                if (asset != null && apkName(tag).equals(asset.optString("name"))
+                        && "uploaded".equals(asset.optString("state", "uploaded"))) return true;
+            }
+        } catch (JSONException failure) {
+            return false;
+        }
+        return false;
     }
 
     /** The release's notes as written on GitHub, or "" when the answer has none. */
@@ -268,10 +295,12 @@ public final class UpdateNotice {
     }
 
     /** The card's text: the version line, then the start of the release notes. */
-    static String message(Activity activity, String current, Notes notes) {
-        StringBuilder text = new StringBuilder(L10n.f(activity,
-                "You have %1$s. Update the patches in Morphe Manager, then patch TikTok again.",
-                current));
+    static String message(Activity activity, String current, Notes notes, boolean ready) {
+        StringBuilder text = new StringBuilder(ready
+                ? L10n.f(activity, "You have %1$s. Update downloads the new LuxTik. When it's done, open the "
+                        + "file to install it over this one. Your account and settings stay.", current)
+                : L10n.f(activity, "You have %1$s. Update the patches in Morphe Manager, then patch TikTok again.",
+                        current));
         if (notes.lines.isEmpty()) return text.toString();
         text.append("\n\n").append(TextUtils.join("\n", notes.lines));
         if (notes.more > 0) {
@@ -280,14 +309,14 @@ public final class UpdateNotice {
         return text.toString();
     }
 
-    static void show(Activity activity, String tag, String current, Notes notes) {
+    static void show(Activity activity, String tag, String current, Notes notes, boolean ready) {
         try {
             if (activity.isFinishing() || activity.isDestroyed()) return;
             SettingsUi.syncDarkMode(activity);
             AlertDialog dialog = new AlertDialog.Builder(activity)
-                    .setTitle(L10n.f(activity, "Hushfeed %1$s is out", tag))
-                    .setMessage(message(activity, current, notes))
-                    .setPositiveButton(L10n.t(activity, "Update"), (ignored, which) -> openUpdate(activity, tag))
+                    .setTitle(L10n.f(activity, "LuxTik %1$s is out", tag))
+                    .setMessage(message(activity, current, notes, ready))
+                    .setPositiveButton(L10n.t(activity, "Update"), (ignored, which) -> openUpdate(activity, tag, ready))
                     .setNegativeButton(L10n.t(activity, "Dismiss"), (ignored, which) ->
                             Settings.UPDATE_DISMISSED.save(tag))
                     .create();
@@ -299,6 +328,7 @@ public final class UpdateNotice {
     }
 
     /**
+     * The ready app's download when the release has one. Otherwise
      * Morphe Manager when it's installed, else the release page in the browser. TikTok sees Manager
      * only because the Settings patch names it in a manifest queries element; without that, Android
      * 11 and later hide an installed Manager too.
@@ -307,7 +337,11 @@ public final class UpdateNotice {
      * A start that names only the package is resolved with MATCH_DEFAULT_ONLY, and Manager's
      * launcher aliases carry no DEFAULT category, so on a phone that start found nothing (#377).
      */
-    static void openUpdate(Activity activity, String tag) {
+    static void openUpdate(Activity activity, String tag, boolean ready) {
+        if (ready) {
+            openPage(activity, DOWNLOADS + tag + "/" + apkName(tag));
+            return;
+        }
         try {
             Intent manager = activity.getPackageManager().getLaunchIntentForPackage(MANAGER);
             if (manager != null) {
@@ -317,8 +351,12 @@ public final class UpdateNotice {
         } catch (ActivityNotFoundException | SecurityException notThere) {
             // Manager went away or refused: the release page has the notes and the files.
         }
+        openPage(activity, RELEASE_PAGE + tag);
+    }
+
+    private static void openPage(Activity activity, String address) {
         try {
-            activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(RELEASE_PAGE + tag))
+            activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(address))
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         } catch (ActivityNotFoundException | SecurityException failure) {
             Logger.printException(() -> "Could not open the release page", failure);

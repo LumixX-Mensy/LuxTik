@@ -72,7 +72,7 @@ final class VideoStickerEditor {
                             case "hashCode":
                                 return System.identityHashCode(proxy);
                             case "toString":
-                                return "Hushfeed video sticker";
+                                return "LuxTik video sticker";
                             default:
                                 return null;
                         }

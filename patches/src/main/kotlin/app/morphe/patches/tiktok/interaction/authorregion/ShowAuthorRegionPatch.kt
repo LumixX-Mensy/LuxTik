@@ -84,7 +84,7 @@ internal val authorRowPatch = bytecodePatch {
 val showAuthorRegionPatch = bytecodePatch(
     name = "Show author region",
     description = "Shows the country a video was posted from next to the creator's name. " +
-        "Starts off. Turn it on in Hushfeed settings > Feed screen.",
+        "Starts off. Turn it on in LuxTik settings > Feed screen.",
 ) {
     category("Feed")
     // Lite's author row is hooked once for this and Always show publish date, and Lite's country

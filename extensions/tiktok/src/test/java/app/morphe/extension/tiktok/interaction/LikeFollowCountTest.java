@@ -270,7 +270,7 @@ public class LikeFollowCountTest {
 
         LikeFollowCount.noteTap();
         PausedProcess.set(true);
-        assertFalse("a paused Hushfeed holds nothing", LikeFollowCount.tooSoon());
+        assertFalse("a paused LuxTik holds nothing", LikeFollowCount.tooSoon());
         PausedProcess.set(false);
         Settings.LIKE_FOLLOW_WAIT.save("0");
         assertFalse(LikeFollowCount.tooSoon());

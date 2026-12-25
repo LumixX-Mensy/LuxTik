@@ -330,7 +330,7 @@ public class SlideshowVideoTest {
         assertTrue(Settings.REMOVE_DOWNLOAD_WATERMARK.get());
         var post = post("slideshow-clean", List.of(photo("https://example.com/one"), photo("https://example.com/two")));
 
-        assertTrue("Hushfeed takes Download as video", OriginalPhotos.startImageAsVideo(post));
+        assertTrue("LuxTik takes Download as video", OriginalPhotos.startImageAsVideo(post));
         MediaJobScheduler.Job job = MediaJobScheduler.job("photo video " + post.getAid());
         assertNotNull(job);
         assertEquals("photo video", job.record.kind);

@@ -88,7 +88,7 @@ public class GateReportExportTest {
         try (var saturation = app.morphe.extension.shared.BackgroundPoolSaturation.fill()) {
             GateReportExport.save(context, "{\"gates\":[]}");
             String said = awaitToast("Report saved to ");
-            assertTrue(said, said.startsWith("Report saved to Download/Hushfeed/hushfeed-gate-report-"));
+            assertTrue(said, said.startsWith("Report saved to Download/LuxTik/hushfeed-gate-report-"));
         }
         assertTrue(media.published);
         assertEquals("{\"gates\":[]}", new String(Files.readAllBytes(media.file.toPath()), StandardCharsets.UTF_8));
@@ -142,7 +142,7 @@ public class GateReportExportTest {
         Utils.setContext(context);
         assertTrue(GateReportExport.fileName(), GateReportExport.fileName()
                 .matches("hushfeed-gate-report-\\d{8}-\\d{6}\\.json"));
-        assertEquals("Download/Hushfeed", GateReportExport.FOLDER);
+        assertEquals("Download/LuxTik", GateReportExport.FOLDER);
         File first = new File(GateReportExport.write(context, "{\"gates\":[]}"));
         File second = new File(GateReportExport.write(context, "{\"gates\":[]}"));
         try {

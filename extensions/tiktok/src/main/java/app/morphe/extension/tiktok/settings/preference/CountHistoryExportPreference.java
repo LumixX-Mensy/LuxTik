@@ -32,7 +32,7 @@ public final class CountHistoryExportPreference extends Preference {
         setPersistent(false);
         setTitle(L10n.t(context, "Export count history"));
         setSummary(L10n.t(context, "Saves how many likes, follows and comments you sent each day as a CSV "
-                + "or JSON file in Download/Hushfeed. Each day is kept on this phone for a year."));
+                + "or JSON file in Download/LuxTik. Each day is kept on this phone for a year."));
         setOnPreferenceClickListener(preference -> {
             choose(getContext());
             return true;

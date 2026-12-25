@@ -295,7 +295,7 @@ final class TikTokCalls {
                 case "hashCode":
                     return System.identityHashCode(proxy);
                 case "toString":
-                    return "Hushfeed account cleanup observer";
+                    return "LuxTik account cleanup observer";
                 default:
                     return defaultFor(method.getReturnType());
             }

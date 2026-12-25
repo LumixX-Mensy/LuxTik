@@ -104,7 +104,7 @@ public final class NetworkProxy {
     /** How often a failed connection can have the proxy checked, since they come in bursts. */
     static final long CONFIRM_AFTER_MS = 30_000L;
 
-    private static final Executor OWN_THREAD = task -> Utils.runOnOwnThread("Hushfeed proxy check", task);
+    private static final Executor OWN_THREAD = task -> Utils.runOnOwnThread("LuxTik proxy check", task);
 
     /** Where a check runs: a thread of its own, since it waits on the network. Tests run it in place. */
     static Executor checker = OWN_THREAD;

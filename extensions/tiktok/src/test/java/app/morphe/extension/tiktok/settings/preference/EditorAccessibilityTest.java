@@ -54,7 +54,7 @@ public class EditorAccessibilityTest {
     @Before public void seedValues() {
         Settings.BLOCKED_CAPTION_WORDS.save("spoiler");
         Settings.MAX_VIDEO_SECONDS.save(42);
-        Settings.DOWNLOAD_VIDEO_PATH.save("Movies/Hushfeed");
+        Settings.DOWNLOAD_VIDEO_PATH.save("Movies/LuxTik");
     }
 
     @After public void resetValues() {
@@ -115,7 +115,7 @@ public class EditorAccessibilityTest {
                     DownloadDestination.Kind.VIDEO
             );
             assertEditor(destination.onCreateDialogView(), "Video destination",
-                    "Movies/Hushfeed", InputType.TYPE_CLASS_TEXT);
+                    "Movies/LuxTik", InputType.TYPE_CLASS_TEXT);
         }
     }
 

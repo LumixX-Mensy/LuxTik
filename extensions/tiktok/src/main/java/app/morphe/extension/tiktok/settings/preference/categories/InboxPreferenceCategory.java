@@ -28,10 +28,12 @@ import app.morphe.extension.tiktok.settings.preference.ClearKeptMessagesPreferen
 import app.morphe.extension.tiktok.settings.preference.ClockTimePreference;
 import app.morphe.extension.tiktok.settings.preference.InputTextPreference;
 import app.morphe.extension.tiktok.settings.preference.MissedStreakPreference;
+import app.morphe.extension.tiktok.settings.preference.NumberInputPreference;
 import app.morphe.extension.tiktok.settings.preference.NoticeKindChecklistPreference;
 import app.morphe.extension.tiktok.settings.preference.RebuildMessageSearchPreference;
 import app.morphe.extension.tiktok.settings.preference.SectionHeadingPreference;
 import app.morphe.extension.tiktok.settings.preference.SendStreakNowPreference;
+import app.morphe.extension.tiktok.settings.preference.StreakEmojiPreference;
 import app.morphe.extension.tiktok.settings.preference.ShowActivityLogPreference;
 import app.morphe.extension.tiktok.settings.preference.ShowBlocksPreference;
 import app.morphe.extension.tiktok.settings.preference.TogglePreference;
@@ -68,6 +70,8 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                 || SettingsStatus.suggestedVideoPushBlockEnabled
                 || SettingsStatus.autoStreakEnabled
                 || SettingsStatus.hideReadReceiptsEnabled
+                || SettingsStatus.readAllChatsEnabled
+                || SettingsStatus.readAlertsEnabled
                 || SettingsStatus.dmTranslationPreviewEnabled
                 || SettingsStatus.receivedDmTranslationPreviewEnabled
                 || SettingsStatus.badgeKindsEnabled
@@ -89,6 +93,24 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                     "Stops TikTok telling people you've read their messages. Your own unread badges still clear "
                             + "as usual.",
                     Settings.HIDE_READ_RECEIPTS
+            ));
+        }
+        if (SettingsStatus.readAllChatsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Read all chats from the Inbox tab",
+                    "Press and hold Inbox, then tap Mark all chats as read. People may see that you've read "
+                            + "their messages, unless Hide read receipts is on. Message requests stay unread.",
+                    Settings.HOLD_INBOX_READ_ALL
+            ));
+        }
+        if (SettingsStatus.readAlertsEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Tell me when my message is read",
+                    "Says who just read the last message you sent them. Works while TikTok is open or still "
+                            + "running in the background, so it doesn't use more battery. Group chats are left out.",
+                    Settings.READ_ALERTS
             ));
         }
         if (SettingsStatus.receivedDmTranslationPreviewEnabled) {
@@ -600,7 +622,7 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
         TogglePreference keep = new TogglePreference(
                 context,
                 "Keep a streak going",
-                "Sends one message a day to each person below at the time below, so your streaks keep going on days you don't open TikTok.",
+                "Sends a message to everyone you have a streak with, so your streaks keep going on days you don't open TikTok.",
                 Settings.AUTO_STREAK
         );
         Runnable refresh = () -> keep.showExtraLine(AutoStreak.statusLine(context));
@@ -616,6 +638,23 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
             return true;
         });
         addPreference(keep);
+
+        TogglePreference everyone = new TogglePreference(
+                context,
+                "Everyone you have a streak with",
+                "Finds everyone TikTok shows a streak for in your private chats and messages them. New streaks join on their own.",
+                Settings.AUTO_STREAK_EVERYONE
+        );
+        everyone.showExtraLine(AutoStreak.everyoneLine(context));
+        everyone.setOnPreferenceChangeListener((preference, value) -> {
+            Utils.runOnMainThread(() -> {
+                AutoStreak.recipientChanged(context, Settings.AUTO_STREAK_RECIPIENT.get());
+                everyone.showExtraLine(AutoStreak.everyoneLine(context));
+                refresh.run();
+            });
+            return true;
+        });
+        addPreference(everyone);
 
         InputTextPreference who = new InputTextPreference(
                 context,
@@ -642,6 +681,17 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
             });
             return true;
         };
+        NumberInputPreference interval = new NumberInputPreference(
+                context,
+                "Hours between messages",
+                "A new message goes out every time this many hours pass. Set it to 0 for one message a day at the time below.",
+                Settings.AUTO_STREAK_INTERVAL,
+                "%1$s hour",
+                "%1$s hours"
+        ).zeroMeans("Once a day").withSlider();
+        interval.setOnPreferenceChangeListener(timeMoved);
+        addPreference(interval);
+
         ClockTimePreference when = new ClockTimePreference(
                 context,
                 "When to send",
@@ -678,6 +728,13 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
         eachTime.setOnPreferenceChangeListener(timeMoved);
         addPreference(eachTime);
 
+        addPreference(new TogglePreference(
+                context,
+                "Send a random emoji",
+                "Each message is one of your emojis, picked at random. Turn it off to send the text in Message.",
+                Settings.AUTO_STREAK_RANDOM_EMOJI
+        ));
+        addPreference(new StreakEmojiPreference(context));
         addPreference(new InputTextPreference(
                 context,
                 "Message",
@@ -693,7 +750,7 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
         addPreference(new TogglePreference(
                 context,
                 "Add built-in messages",
-                "Adds a few short emoji messages that come with Hushfeed to the ones it picks from.",
+                "Adds a few short emoji messages that come with LuxTik to the ones it picks from.",
                 Settings.AUTO_STREAK_BUILT_IN
         ));
         TogglePreference spark = new TogglePreference(

@@ -1131,7 +1131,7 @@ public class VideoFitTest {
                     "Stretch the video to the screen: off",
                     "Crop and stretch to fill the screen: off",
                     "Keep the middle unstretched: off",
-                    "Hushfeed is paused, so videos keep TikTok's size",
+                    "LuxTik is paused, so videos keep TikTok's size",
                     "Fit checks since TikTok started: 0 resized the video, 0 left it at TikTok's size"),
                     VideoFit.Report.INSTANCE.lines());
         } finally {
@@ -1141,7 +1141,7 @@ public class VideoFitTest {
         // Not paused, the line goes.
         Settings.FIT_VIDEO_TO_SCREEN.save(true);
         try {
-            assertFalse(VideoFit.Report.INSTANCE.lines().contains("Hushfeed is paused, so videos keep TikTok's size"));
+            assertFalse(VideoFit.Report.INSTANCE.lines().contains("LuxTik is paused, so videos keep TikTok's size"));
         } finally {
             Settings.FIT_VIDEO_TO_SCREEN.save(false);
         }

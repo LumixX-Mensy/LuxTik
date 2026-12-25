@@ -179,7 +179,7 @@ public class SettingsHeaderTest {
 
         TextView name = (TextView) text.getChildAt(0);
         assertSame(name, list.findViewWithTag(SettingsHeader.NAME));
-        assertEquals("Hushfeed", name.getText().toString());
+        assertEquals("LuxTik", name.getText().toString());
         assertEquals(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 22,
                 name.getResources().getDisplayMetrics()), name.getTextSize(), 0.01f);
         assertEquals(Typeface.create("sans-serif", Typeface.BOLD), name.getTypeface());

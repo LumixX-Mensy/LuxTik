@@ -44,7 +44,7 @@ import java.util.concurrent.TimeUnit;
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest = Config.NONE, sdk = {23, 28}, qualifiers = "en")
 public class SaveRecordsLegacyFileTest {
-    private static final String FOLDER = "Pictures/Hushfeed";
+    private static final String FOLDER = "Pictures/LuxTik";
     private static final byte[] PICTURE = "a whole picture".getBytes(StandardCharsets.UTF_8);
 
     private Context context;

@@ -23,7 +23,8 @@ class AppIconPickerTest {
 
     @Test
     fun `the picker offers every style, then the options' own icon when they drew one`() {
-        val styles = listOf("tiktok", "black", "white_on_black", "black_on_white", "material_you")
+        val styles = listOf("flame", "fox_dj", "fox_spy", "fox_bandit", "fox_note", "fox_sign", "fox_play", "fox_rapper",
+            "fox_neon", "fox_record", "fox_hug", "tiktok", "black", "white_on_black", "black_on_white", "material_you")
         assertEquals(styles, pickerIconKeys(false).map(::iconId))
         assertEquals(styles + "custom", pickerIconKeys(true).map(::iconId))
         assertEquals("app.morphe.extension.tiktok.misc.AppIcon.white_on_black", iconAliasName("white-on-black"))
@@ -123,9 +124,33 @@ class AppIconPickerTest {
     }
 
     @Test
-    fun `the picker option is off unless asked for`() {
+    fun `each of LuxTik's icons is its own two pictures`() {
+        val original = folder.newFolder("lux").resolve("c.xml").apply { writeText(ADAPTIVE_ICON) }
+        val layers = IconLayers(parse(BACKGROUND).documentElement, parse(FOREGROUND).documentElement)
+        for (icon in LuxTikIcon.entries) {
+            val drawn = pickerIcon(original, layers, icon.key, IconStyle.TIKTOK, null, null).documentElement
+            val tags = drawn.childNodes.elements().map { it.tagName }
+            assertEquals(listOf("background", "foreground") + listOfNotNull("monochrome".takeIf { icon == LuxTikIcon.FLAME }), tags)
+            val named = drawn.childNodes.elements().take(2).map { it.getAttribute("android:drawable").removePrefix("@drawable/") }
+            val pictures = icon.pictures()
+            assertEquals(named.toSet(), pictures.keys)
+            for ((name, bytes) in pictures) {
+                assertTrue("$name is a resource name", Regex("[a-z0-9_]+").matches(name))
+                assertEquals("RIFF", String(bytes, 0, 4, Charsets.US_ASCII))
+                assertEquals("WEBP", String(bytes, 8, 4, Charsets.US_ASCII))
+            }
+            assertEquals(named, parse(legacyLuxTikIcon(icon)).getElementsByTagName("item").elements()
+                .map { it.getAttribute("android:drawable").removePrefix("@drawable/") })
+            assertEquals(icon, LuxTikIcon.of(" ${icon.label} "))
+        }
+        assertEquals("an id names one icon only", pickerIconKeys(true).size, pickerIconKeys(true).map(::iconId).toSet().size)
+        assertEquals(null, LuxTikIcon.of("tiktok"))
+    }
+
+    @Test
+    fun `the picker is there unless it's switched off`() {
         val option = customLauncherIconPatch.options["iconPicker"]
-        assertEquals(false, option.default)
+        assertEquals(true, option.default)
         assertFalse(option.required)
         assertTrue(option.description!!.contains("Android 8"))
     }

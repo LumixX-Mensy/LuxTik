@@ -143,7 +143,7 @@ public class FeedLockTest {
 
             PausedProcess.set(false);
             SessionLockOverlay.sync();
-            assertNotNull("the lock did not come back with Hushfeed", overlay());
+            assertNotNull("the lock did not come back with LuxTik", overlay());
 
             Settings.FEED_LOCK.save(false);
             SessionLockOverlay.onForeground();

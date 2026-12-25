@@ -118,7 +118,7 @@ public final class FollowerSearchPreference extends Preference {
             return;
         }
         WeakReference<Rows> shown = new WeakReference<>(rows);
-        if (!Utils.runOnOwnThread("Hushfeed-follower-search", () -> read(owner, stopped, shown))) {
+        if (!Utils.runOnOwnThread("LuxTik-follower-search", () -> read(owner, stopped, shown))) {
             FollowListExportPreference.RUNNING.set(false);
             rows.finish(End.FAILED, -1);
         }

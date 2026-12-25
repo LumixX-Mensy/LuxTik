@@ -542,7 +542,7 @@ public final class FollowListExport {
         if (app == null && activity != null) app = activity.getApplicationContext();
         Context writer = app;
         WeakReference<Activity> shown = new WeakReference<>(activity);
-        boolean started = writer != null && Utils.runOnOwnThread("Hushfeed-follow-list-export", () -> {
+        boolean started = writer != null && Utils.runOnOwnThread("LuxTik-follow-list-export", () -> {
             String message;
             try {
                 message = FollowListExportPreference.saveShown(writer, kind, format, owner, result, wanted);

@@ -233,7 +233,7 @@ public class FeatureSwitchesTest {
         assertFalse(FeatureControls.hideFeedSidebarButtonEnabled(false));
 
         PausedProcess.set(true);
-        assertTrue("Pause Hushfeed leaves the button to TikTok",
+        assertTrue("Pause LuxTik leaves the button to TikTok",
                 FeatureControls.hideFeedSidebarButtonEnabled(true));
     }
 
@@ -253,7 +253,7 @@ public class FeatureSwitchesTest {
         assertTrue(FeatureControls.hideFeedSidebarButtonView());
 
         PausedProcess.set(true);
-        assertFalse("Pause Hushfeed leaves the button to TikTok",
+        assertFalse("Pause LuxTik leaves the button to TikTok",
                 FeatureControls.hideFeedSidebarButtonView());
     }
 
@@ -282,7 +282,7 @@ public class FeatureSwitchesTest {
                 FeatureControls.hideFeedSidebarButtonView());
 
         PausedProcess.set(true);
-        assertFalse("Pause Hushfeed leaves the swipe to TikTok", FeatureControls.sidebarSwipeOff());
+        assertFalse("Pause LuxTik leaves the swipe to TikTok", FeatureControls.sidebarSwipeOff());
         assertTrue("paused, TikTok's yes stands", FeatureControls.sidebarSwipeOffered(true));
         PausedProcess.set(false);
         Settings.DISABLE_FEED_SIDEBAR_SWIPE.save(false);

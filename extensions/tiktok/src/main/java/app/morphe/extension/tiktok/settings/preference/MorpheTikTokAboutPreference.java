@@ -19,7 +19,7 @@ public final class MorpheTikTokAboutPreference extends Preference
      * "version" found nothing even though the row carries it.
      */
     public static final String KEY = "action_about";
-    public static final String SOURCE_URL = "https://github.com/SysAdminDoc/hushfeed";
+    public static final String SOURCE_URL = "https://github.com/LumixX-Mensy/LuxTik";
 
     public MorpheTikTokAboutPreference(Context context) {
         this(context, Utils.getPatchesReleaseVersion(), Utils.getAppVersionName());
@@ -29,7 +29,7 @@ public final class MorpheTikTokAboutPreference extends Preference
     MorpheTikTokAboutPreference(Context context, String bundleVersion, String appVersion) {
         super(context);
         setKey(KEY);
-        setTitle("Hushfeed");
+        setTitle("LuxTik");
         setSummary(summaryFor(context, bundleVersion, appVersion));
         setOnPreferenceClickListener(preference -> {
             Utils.openLink(SOURCE_URL);

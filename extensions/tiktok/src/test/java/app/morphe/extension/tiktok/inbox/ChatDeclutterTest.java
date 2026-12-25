@@ -180,7 +180,7 @@ public class ChatDeclutterTest {
         Settings.HIDE_CHAT_TIPS.save(true);
         assertTrue(ChatTips.hideStickerHint());
         PausedProcess.set(true);
-        assertFalse("hidden while Hushfeed is paused", ChatTips.hideStickerHint());
+        assertFalse("hidden while LuxTik is paused", ChatTips.hideStickerHint());
     }
 
     @Test public void theShortcutRowIsKeptOutOfSightOnlyWhileItsSwitchIsOn() {

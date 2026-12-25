@@ -394,7 +394,7 @@ val autoAdvancePatch = bytecodePatch(
     description = "Moves on to the next video by itself when one ends, so you can watch " +
         "hands-free. It can also turn on TikTok's auto scroll in search results, or only put TikTok's " +
         "Auto scroll in the press-and-hold menu, and it can slow down the slide to the next video " +
-        "after a swipe. Starts off. Turn it on in Hushfeed settings > Playback.",
+        "after a swipe. Starts off. Turn it on in LuxTik settings > Playback.",
 ) {
     category("Playback")
     dependsOn(settingsPatch, sharedExtensionPatch)

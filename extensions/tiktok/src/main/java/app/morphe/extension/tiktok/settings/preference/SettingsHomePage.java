@@ -338,7 +338,7 @@ final class SettingsHomePage {
         steps.setPersistent(false);
         steps.setSelectable(false);
         steps.setTitle(L10n.t(context, "What to do"));
-        steps.setSummary(L10n.t(context, "Open the ban notice in TikTok and tap Appeal. If it's gone, go to Settings and privacy, then Report a problem, and ask for a review. Pause Hushfeed while you wait."));
+        steps.setSummary(L10n.t(context, "Open the ban notice in TikTok and tap Appeal. If it's gone, go to Settings and privacy, then Report a problem, and ask for a review. Pause LuxTik while you wait."));
         // An icon like every row in a category, so the two line up (HushGram's first step wears PHONE).
         mark(steps, SettingsIcons.PHONE);
         steps.setOrder(0);

@@ -163,7 +163,7 @@ public class BuiltInFontPickTest {
             Preference row = screen.findPreference(ImportedFontPreference.BUILT_IN_KEY);
             assertNotNull(row);
             assertEquals("Pick a built-in font", String.valueOf(row.getTitle()));
-            assertEquals("Pick one of 2 fonts that come with Hushfeed. Each is shown in its own style.",
+            assertEquals("Pick one of 2 fonts that come with LuxTik. Each is shown in its own style.",
                     String.valueOf(row.getSummary()));
             int pick = screen.findPreference("action_import_font").getOrder();
             int remove = screen.findPreference("action_remove_imported_font").getOrder();

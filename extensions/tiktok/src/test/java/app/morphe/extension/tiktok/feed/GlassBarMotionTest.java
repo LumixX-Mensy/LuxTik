@@ -74,7 +74,7 @@ public class GlassBarMotionTest {
         Settings.GLASS_BAR_MOTION.save(true);
         assertTrue(GlassBarMotion.wanted());
         PausedProcess.set(true);
-        assertFalse("Pause Hushfeed turns it off", GlassBarMotion.wanted());
+        assertFalse("Pause LuxTik turns it off", GlassBarMotion.wanted());
     }
 
     @Test

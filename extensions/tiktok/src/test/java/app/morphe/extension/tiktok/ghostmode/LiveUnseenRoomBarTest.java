@@ -666,7 +666,7 @@ public class LiveUnseenRoomBarTest {
             SettingsStatus.liveControlsEnabled = true;
             LiveUnseenRoomBar.refresh(activity, page);
             assertEquals(View.VISIBLE, menu.getVisibility());
-            assertEquals("Hushfeed menu", menu.getContentDescription().toString());
+            assertEquals("LuxTik menu", menu.getContentDescription().toString());
             assertTrue(menu.performClick());
             Shadows.shadowOf(Looper.getMainLooper()).idle();
             Dialog dialog = ShadowDialog.getLatestDialog();

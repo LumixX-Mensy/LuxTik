@@ -153,7 +153,7 @@ val liftLengthLimitsPatch = bytecodePatch(
     description = "Lets you write longer comments, repost notes and bios than the app " +
         "normally allows, and put more hashtags in a post's caption than its cap. TikTok can " +
         "still refuse a text that's too long or a post with too many hashtags. Starts off. Turn " +
-        "it on in Hushfeed settings > Comments.",
+        "it on in LuxTik settings > Comments.",
     default = true,
 ) {
     category("Comments")

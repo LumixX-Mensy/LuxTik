@@ -1,5 +1,5 @@
 {
-  "version": "v0.90.0",
+  "version": "v1.0.0",
   "appNames": {
     "com.zhiliaoapp.musically": "TikTok",
     "com.zhiliaoapp.musically.go": "TikTok Lite"
@@ -7,7 +7,7 @@
   "patches": [
     {
       "name": "AMOLED dark theme",
-      "description": "Makes TikTok's dark mode backgrounds pure black, or a dark color you pick in this patch's options. Black lets OLED screens switch those pixels off. Light mode doesn't change. Turn it on with the AMOLED dark mode switch in Hushfeed settings > App. It starts off, so TikTok keeps its own dark grays until you do, and a phone that already had it on keeps it on.",
+      "description": "Makes TikTok's dark mode backgrounds pure black, or a dark color you pick in this patch's options. Black lets OLED screens switch those pixels off. Light mode doesn't change. Turn it on with the AMOLED dark mode switch in LuxTik settings > App. It starts off, so TikTok keeps its own dark grays until you do, and a phone that already had it on keeps it on.",
       "category": "Interface",
       "use": true,
       "dependencies": [
@@ -44,8 +44,8 @@
       "options": [
         {
           "key": "inAppSwitch",
-          "title": "Switch in Hushfeed settings",
-          "description": "Adds AMOLED dark mode to Hushfeed settings > App, so you can go back to TikTok's own dark grays without patching again. Turn this off if a 32-bit Morphe Manager runs out of memory: AMOLED then stays on, and the switch is left out.",
+          "title": "Switch in LuxTik settings",
+          "description": "Adds AMOLED dark mode to LuxTik settings > App, so you can go back to TikTok's own dark grays without patching again. Turn this off if a 32-bit Morphe Manager runs out of memory: AMOLED then stays on, and the switch is left out.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -77,7 +77,7 @@
     },
     {
       "name": "Accent color",
-      "description": "Swaps the red of TikTok's main buttons and red text for blue, green, purple, orange, teal or a color code you type in this patch's options, or for the color of the phone's wallpaper theme on Android 12 and up. Unread dots and counts change with it. Warnings stay red, and so can icons with the red drawn in. The feed's like heart and save bookmark can take colors of their own. The buttons and red text can switch between TikTok's red, the five colors and a color of your own later in Hushfeed settings > App, without patching again, and so can the follow plus, the unread dots, the like heart, the save bookmark and the text on Lynx pages.",
+      "description": "Swaps the red of TikTok's main buttons and red text for blue, green, purple, orange, teal or a color code you type in this patch's options, or for the color of the phone's wallpaper theme on Android 12 and up. Unread dots and counts change with it. Warnings stay red, and so can icons with the red drawn in. The feed's like heart and save bookmark can take colors of their own. The buttons and red text can switch between TikTok's red, the five colors and a color of your own later in LuxTik settings > App, without patching again, and so can the follow plus, the unread dots, the like heart, the save bookmark and the text on Lynx pages.",
       "category": "Interface",
       "use": false,
       "dependencies": [
@@ -172,8 +172,8 @@
         },
         {
           "key": "inAppPicker",
-          "title": "Picker in Hushfeed settings",
-          "description": "Adds Accent color, Lynx text color, Like color and Save color to Hushfeed settings > App, so the buttons, the red text, the follow plus, the unread dots, the text on Lynx pages, the like heart and the save bookmark can take TikTok's red, one of the five colors or a color of your own without patching again. Turn this off if a 32-bit Morphe Manager runs out of memory: the colors above then stay.",
+          "title": "Picker in LuxTik settings",
+          "description": "Adds Accent color, Lynx text color, Like color and Save color to LuxTik settings > App, so the buttons, the red text, the follow plus, the unread dots, the text on Lynx pages, the like heart and the save bookmark can take TikTok's red, one of the five colors or a color of your own without patching again. Turn this off if a 32-bit Morphe Manager runs out of memory: the colors above then stay.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
@@ -228,7 +228,7 @@
     },
     {
       "name": "Account cleanup",
-      "description": "Adds Remove all reposts, Remove all likes, Clear Favorites, Remove all comments, Remove selected comments, Remove all notifications and Unfollow accounts that don't follow you back to Hushfeed settings > Privacy. Each one takes items off your account one at a time through TikTok's own requests, with a pause between them, and stops on the first error. A switch there also lets one tap remove a video from your own Liked videos, Favorites or Reposts.",
+      "description": "Adds Remove all reposts, Remove all likes, Clear Favorites, Remove all comments, Remove selected comments, Remove all notifications and Unfollow accounts that don't follow you back to LuxTik settings > Privacy. Each one takes items off your account one at a time through TikTok's own requests, with a pause between them, and stops on the first error. A switch there also lets one tap remove a video from your own Liked videos, Favorites or Reposts.",
       "category": "Privacy",
       "use": true,
       "dependencies": [
@@ -286,7 +286,7 @@
     },
     {
       "name": "Activity status log",
-      "description": "Keeps a log of when TikTok showed people in your inbox as active, on this phone only, so you can look back at it. TikTok only shows this for people who share their activity status with you. Starts off. Turn it on in Hushfeed settings > Inbox.",
+      "description": "Keeps a log of when TikTok showed people in your inbox as active, on this phone only, so you can look back at it. TikTok only shows this for people who share their activity status with you. Starts off. Turn it on in LuxTik settings > Inbox.",
       "category": "Inbox",
       "use": true,
       "dependencies": [
@@ -335,7 +335,7 @@
     },
     {
       "name": "Advanced downloads",
-      "description": "Adds more ways to save: pick the video quality, save full-size photos, the sound on its own or a photo post as one video, hold a profile picture or story to save it, save a story, a video's cover or a mini drama's episodes from the share sheet, put a save button on the video, and pick videos on a profile grid to save in one run (or delete your own picked posts). A video already on the phone saves with no connection. Starts off. Turn it on in Hushfeed settings > Downloads. The save button's switch is in Feed screen > Buttons on videos.",
+      "description": "Adds more ways to save: pick the video quality, save full-size photos, the sound on its own or a photo post as one video, hold a profile picture or story to save it, save a story, a video's cover or a mini drama's episodes from the share sheet, put a save button on the video, and pick videos on a profile grid to save in one run (or delete your own picked posts). A video already on the phone saves with no connection. Starts off. Turn it on in LuxTik settings > Downloads. The save button's switch is in Feed screen > Buttons on videos.",
       "category": "Downloads",
       "use": true,
       "dependencies": [
@@ -871,7 +871,7 @@
     },
     {
       "name": "Allow Duet and Stitch",
-      "description": "Shows the Duet and Stitch buttons on videos whose creator turned them off, so you can still make one, and Add to Story in the share sheet and on stories when the creator turned off content reuse. TikTok may still refuse some videos or the upload. Starts off. Turn it on in Hushfeed settings > Share sheet.",
+      "description": "Shows the Duet and Stitch buttons on videos whose creator turned them off, so you can still make one, and Add to Story in the share sheet and on stories when the creator turned off content reuse. TikTok may still refuse some videos or the upload. Starts off. Turn it on in LuxTik settings > Share sheet.",
       "category": "Downloads",
       "use": true,
       "dependencies": [
@@ -929,7 +929,7 @@
     },
     {
       "name": "Allow screenshots and Circle to Search",
-      "description": "Lets screenshots, screen recordings and Circle to Search work on TikTok screens that would otherwise come out black. Starts off. Turn it on in Hushfeed settings > App, then restart TikTok.",
+      "description": "Lets screenshots, screen recordings and Circle to Search work on TikTok screens that would otherwise come out black. Starts off. Turn it on in LuxTik settings > App, then restart TikTok.",
       "category": "Downloads",
       "use": true,
       "dependencies": [
@@ -978,7 +978,7 @@
     },
     {
       "name": "Always show publish date",
-      "description": "Shows the date a video was posted next to the creator's name, so you can tell how old it is. It can also show the exact time, dates and lengths on profile grids, hide the view counts there, sort the videos a grid has loaded, start your Liked grid at a year or month you pick, or add a drag handle and jump buttons to long grids. Its date options can cover the dates on comments, chats and search results too. On by default. Turn it off in Hushfeed settings > Feed screen.",
+      "description": "Shows the date a video was posted next to the creator's name, so you can tell how old it is. It can also show the exact time, dates and lengths on profile grids, hide the view counts there, sort the videos a grid has loaded, start your Liked grid at a year or month you pick, or add a drag handle and jump buttons to long grids. Its date options can cover the dates on comments, chats and search results too. On by default. Turn it off in LuxTik settings > Feed screen.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -1285,7 +1285,7 @@
     },
     {
       "name": "Always upload in HD",
-      "description": "Posts every video you upload in HD, as if you'd turned on TikTok's own HD upload setting each time. Videos TikTok doesn't count as high quality post as usual. You can also keep the original frame rate up to 120 fps on supported phones. Both switches start off in Hushfeed settings > App.",
+      "description": "Posts every video you upload in HD, as if you'd turned on TikTok's own HD upload setting each time. Videos TikTok doesn't count as high quality post as usual. You can also keep the original frame rate up to 120 fps on supported phones. Both switches start off in LuxTik settings > App.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -1343,7 +1343,7 @@
     },
     {
       "name": "App lock",
-      "description": "Asks for your fingerprint, face or PIN before TikTok opens, and again when you come back after a time you pick, so nobody else can open it on your phone. Starts off. Turn it on in Hushfeed settings > Privacy.",
+      "description": "Asks for your fingerprint, face or PIN before TikTok opens, and again when you come back after a time you pick, so nobody else can open it on your phone. Starts off. Turn it on in LuxTik settings > Privacy.",
       "category": "Privacy",
       "use": true,
       "dependencies": [
@@ -1401,7 +1401,7 @@
     },
     {
       "name": "Automatic video advance",
-      "description": "Moves on to the next video by itself when one ends, so you can watch hands-free. It can also turn on TikTok's auto scroll in search results, or only put TikTok's Auto scroll in the press-and-hold menu, and it can slow down the slide to the next video after a swipe. Starts off. Turn it on in Hushfeed settings > Playback.",
+      "description": "Moves on to the next video by itself when one ends, so you can watch hands-free. It can also turn on TikTok's auto scroll in search results, or only put TikTok's Auto scroll in the press-and-hold menu, and it can slow down the slide to the next video after a swipe. Starts off. Turn it on in LuxTik settings > Playback.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -1542,7 +1542,7 @@
     },
     {
       "name": "Block author button",
-      "description": "Adds buttons on videos to block the creator, hide them only on your phone, or block the sound, so you can get rid of what you don't want in one tap. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+      "description": "Adds buttons on videos to block the creator, hide them only on your phone, or block the sound, so you can get rid of what you don't want in one tap. Starts off. Turn it on in LuxTik settings > Feed screen.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -1834,7 +1834,7 @@
     },
     {
       "name": "Block contact list access",
-      "description": "Gives TikTok an empty contact list when it tries to read your phone's contacts, so it can't use them to suggest friends. Starts off. Turn it on in Hushfeed settings > Privacy.",
+      "description": "Gives TikTok an empty contact list when it tries to read your phone's contacts, so it can't use them to suggest friends. Starts off. Turn it on in LuxTik settings > Privacy.",
       "category": "Privacy",
       "use": true,
       "dependencies": [
@@ -1907,7 +1907,7 @@
     },
     {
       "name": "Block installed app scanning",
-      "description": "Gives TikTok an empty list when it asks which apps are on your phone, so it learns less about you. Opening another app from TikTok still works. Starts off. Turn it on in Hushfeed settings > Privacy.",
+      "description": "Gives TikTok an empty list when it asks which apps are on your phone, so it learns less about you. Opening another app from TikTok still works. Starts off. Turn it on in LuxTik settings > Privacy.",
       "category": "Privacy",
       "use": true,
       "dependencies": [
@@ -1980,7 +1980,7 @@
     },
     {
       "name": "Block popups",
-      "description": "Lets you stop TikTok's popups, like friend suggestions and offers. Each one joins a checklist after it first appears, and once ticked it won't come back. Sign-in, age and verification screens are never blocked. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+      "description": "Lets you stop TikTok's popups, like friend suggestions and offers. Each one joins a checklist after it first appears, and once ticked it won't come back. Sign-in, age and verification screens are never blocked. Starts off. Turn it on in LuxTik settings > Feed screen.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -2056,7 +2056,7 @@
     },
     {
       "name": "Block sound on sound pages",
-      "description": "Adds a Block sound button under Save on a sound's page, the one the spinning record on a video opens, so you can skip every video using that sound from the sound itself. Needs Feed filter. On by default. Turn it off in Hushfeed settings > Feed screen.",
+      "description": "Adds a Block sound button under Save on a sound's page, the one the spinning record on a video opens, so you can skip every video using that sound from the sound itself. Needs Feed filter. On by default. Turn it off in LuxTik settings > Feed screen.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -2105,7 +2105,7 @@
     },
     {
       "name": "Block suggested video notifications",
-      "description": "Stops TikTok's \"Videos you might like\" notifications about popular videos it picked for you. Messages, comments, likes and posts from people you follow still come through. On by default. Turn it off in Hushfeed settings > Inbox.",
+      "description": "Stops TikTok's \"Videos you might like\" notifications about popular videos it picked for you. Messages, comments, likes and posts from people you follow still come through. On by default. Turn it off in LuxTik settings > Inbox.",
       "category": "Inbox",
       "use": true,
       "dependencies": [
@@ -2154,7 +2154,7 @@
     },
     {
       "name": "Camera and microphone indicator",
-      "description": "Shows a small mark in the top corner while TikTok is using the camera or microphone, so you always know when it is. Starts off. Turn it on in Hushfeed settings > Privacy.",
+      "description": "Shows a small mark in the top corner while TikTok is using the camera or microphone, so you always know when it is. Starts off. Turn it on in LuxTik settings > Privacy.",
       "category": "Privacy",
       "use": true,
       "dependencies": [
@@ -2229,7 +2229,7 @@
       "name": "Change app name",
       "description": "Shows a name you choose under the app icon, so the patched TikTok is easy to tell apart from another copy. Type the name in this patch's options. Inside the app it still says TikTok.",
       "category": "Interface",
-      "use": false,
+      "use": true,
       "dependencies": [
         "Patch"
       ],
@@ -2292,14 +2292,14 @@
           "description": "The name shown under the app icon, up to 50 characters.",
           "required": true,
           "type": "kotlin.String",
-          "default": "Hushfeed",
+          "default": "LuxTik",
           "values": null
         }
       ]
     },
     {
       "name": "Comment publish diagnostics",
-      "description": "Adds a note to Hushfeed's diagnostic report about how far a comment got when it fails to post, which helps track down comments that vanish without an error. Works as soon as you patch it in, with no switch.",
+      "description": "Adds a note to LuxTik's diagnostic report about how far a comment got when it fails to post, which helps track down comments that vanish without an error. Works as soon as you patch it in, with no switch.",
       "category": "Comments",
       "use": true,
       "dependencies": [
@@ -2376,7 +2376,7 @@
     },
     {
       "name": "Comment sort controls",
-      "description": "Shows TikTok's full comment sort menu on every video, with hot, newest, media and creator options, even when your account only got a cut-down version. Starts off. Turn it on in Hushfeed settings > Comments.",
+      "description": "Shows TikTok's full comment sort menu on every video, with hot, newest, media and creator options, even when your account only got a cut-down version. Starts off. Turn it on in LuxTik settings > Comments.",
       "category": "Comments",
       "use": true,
       "dependencies": [
@@ -2425,7 +2425,7 @@
     },
     {
       "name": "Comment tools",
-      "description": "Hides comments with words you pick or from accounts you pick, and adds a search box for a video's comments. It can also make links tappable and show poll results before you vote. Starts off. Turn it on in Hushfeed settings > Comments.",
+      "description": "Hides comments with words you pick or from accounts you pick, and adds a search box for a video's comments. It can also make links tappable and show poll results before you vote. Starts off. Turn it on in LuxTik settings > Comments.",
       "category": "Comments",
       "use": true,
       "dependencies": [
@@ -2916,7 +2916,7 @@
     },
     {
       "name": "Confirm feed interactions",
-      "description": "Asks for a second tap before Follow, a like, or a quick repost goes through, so a stray tap doesn't count, and can ask if you're sure before Not interested, an unfollow or a block. It can also count the likes, follows and comments you send each day, warn you about a burst in the last hour, keep a history of each day you can export, and hold a like or follow that comes too soon after the last. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+      "description": "Asks for a second tap before Follow, a like, or a quick repost goes through, so a stray tap doesn't count, and can ask if you're sure before Not interested, an unfollow or a block. It can also count the likes, follows and comments you send each day, warn you about a burst in the last hour, keep a history of each day you can export, and hold a like or follow that comes too soon after the last. Starts off. Turn it on in LuxTik settings > Feed screen.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -3102,7 +3102,7 @@
     },
     {
       "name": "Copy bio and IDs",
-      "description": "Lets you long-press a bio to copy it, makes the @names in a bio open those profiles on a tap, and adds share sheet buttons that copy a display name, username, user ID or video ID. On a profile card inside a LIVE room, long-press the bio or the name to copy it, long-press the username for the user ID, or tap the copy mark by the username. On by default. Turn it off in Hushfeed settings > App.",
+      "description": "Lets you long-press a bio to copy it, makes the @names in a bio open those profiles on a tap, and adds share sheet buttons that copy a display name, username, user ID or video ID. On a profile card inside a LIVE room, long-press the bio or the name to copy it, long-press the username for the user ID, or tap the copy mark by the username. On by default. Turn it off in LuxTik settings > App.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -3349,7 +3349,7 @@
     },
     {
       "name": "Copy comments without username",
-      "description": "When you copy a comment, you get just its text, without the username in front. On by default. Turn it off in Hushfeed settings > Comments.",
+      "description": "When you copy a comment, you get just its text, without the username in front. On by default. Turn it off in LuxTik settings > Comments.",
       "category": "Comments",
       "use": true,
       "dependencies": [
@@ -3436,9 +3436,9 @@
     },
     {
       "name": "Custom launcher icon",
-      "description": "Gives TikTok's home screen icon a themed version that takes your wallpaper's color on Android 13 and up. The options can also make it black, plain, Material You, any background color or your own picture, and put Hushfeed's H in the status bar. Only patching again without it puts the old icons back.",
+      "description": "Puts LuxTik's flame or one of ten foxes on the home screen, and a row in LuxTik's settings to switch between them. TikTok's own icon gets a themed version that takes your wallpaper's color on Android 13 and up. The options can also make it black, plain, Material You, any background color or your own picture, and put LuxTik's flame in the status bar. Only patching again without it puts the old icons back.",
       "category": "Interface",
-      "use": false,
+      "use": true,
       "dependencies": [
         "BytecodePatch",
         "Patch"
@@ -3475,11 +3475,22 @@
         {
           "key": "iconStyle",
           "title": "Icon style",
-          "description": "TikTok colors keeps the icon as it is. Black background puts TikTok's note on pure black, and the two plain styles draw only the note in one color. Material You colors the note and its background from your wallpaper on Android 12 and up, light or dark with the system, even with themed icons off, and is white on black before that. Every style gets the themed icon.",
+          "description": "Flame and the foxes are LuxTik's own. TikTok colors keeps the icon as it is. Black background puts TikTok's note on pure black, and the two plain styles draw only the note in one color. Material You colors the note and its background from your wallpaper on Android 12 and up, light or dark with the system, even with themed icons off, and is white on black before that. Every style gets the themed icon.",
           "required": true,
           "type": "kotlin.String",
-          "default": "tiktok",
+          "default": "flame",
           "values": {
+            "Flame": "flame",
+            "DJ fox": "fox-dj",
+            "Spy fox": "fox-spy",
+            "Bandit fox": "fox-bandit",
+            "Fox tail note": "fox-note",
+            "Fox sign": "fox-sign",
+            "Play button fox": "fox-play",
+            "Rapper fox": "fox-rapper",
+            "Neon fox": "fox-neon",
+            "Fox on a record": "fox-record",
+            "Fox around a record": "fox-hug",
             "TikTok colors": "tiktok",
             "Black background": "black",
             "White on black": "white-on-black",
@@ -3508,29 +3519,29 @@
         {
           "key": "notificationIcon",
           "title": "Notification icon",
-          "description": "The small icon TikTok's notifications show in the status bar. TikTok's note keeps it as it is. Hushfeed's H swaps it for a sharp H on every screen.",
+          "description": "The small icon TikTok's notifications show in the status bar. TikTok's note keeps it as it is. LuxTik's flame swaps it for a sharp flame on every screen.",
           "required": false,
           "type": "kotlin.String",
-          "default": "tiktok",
+          "default": "luxtik",
           "values": {
             "TikTok's note": "tiktok",
-            "Hushfeed's H": "hushfeed"
+            "LuxTik's flame": "luxtik"
           }
         },
         {
           "key": "iconPicker",
-          "title": "Pick the icon in Hushfeed",
-          "description": "Puts every icon style in Hushfeed's settings under Appearance, so you can switch the home screen icon without patching again. A picture or background color you set here shows up there as Your icon and starts as the one in use. Android 8 and up. Some home screens drop the icon when it changes, so add it back from the app list.",
+          "title": "Pick the icon in LuxTik",
+          "description": "Puts every icon style in LuxTik's settings under Appearance, so you can switch the home screen icon without patching again. A picture or background color you set here shows up there as Your icon and starts as the one in use. Android 8 and up. Some home screens drop the icon when it changes, so add it back from the app list.",
           "required": false,
           "type": "kotlin.Boolean",
-          "default": false,
+          "default": true,
           "values": null
         }
       ]
     },
     {
       "name": "Custom offline videos limit",
-      "description": "Lets you pick how many videos TikTok saves for watching offline, from 1 to 10,000, and keep them until you delete them. Handy when you're often without internet. Starts off. Turn it on in Hushfeed settings > Downloads.",
+      "description": "Lets you pick how many videos TikTok saves for watching offline, from 1 to 10,000, and keep them until you delete them. Handy when you're often without internet. Starts off. Turn it on in LuxTik settings > Downloads.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -3633,7 +3644,7 @@
     },
     {
       "name": "Dark mode",
-      "description": "Turns on the dark theme TikTok Lite carries but never lets you pick. Starts off. Turn it on in Hushfeed settings > App, then restart TikTok Lite.",
+      "description": "Turns on the dark theme TikTok Lite carries but never lets you pick. Starts off. Turn it on in LuxTik settings > App, then restart TikTok Lite.",
       "category": "Interface",
       "use": true,
       "dependencies": [
@@ -3682,7 +3693,7 @@
     },
     {
       "name": "Device privacy guard",
-      "description": "Stops TikTok reading what you copied and gives it a blank advertising ID. Can also hide a VPN connection and root status with details about root tools, and give TikTok a new device identity. Each switch starts off in Hushfeed settings > Privacy. Changing Hide root needs a restart. TikTok can see a new device identity.",
+      "description": "Stops TikTok reading what you copied and gives it a blank advertising ID. Can also hide a VPN connection and root status with details about root tools, and give TikTok a new device identity. Each switch starts off in LuxTik settings > Privacy. Changing Hide root needs a restart. TikTok can see a new device identity.",
       "category": "Privacy",
       "use": true,
       "dependencies": [
@@ -3758,7 +3769,7 @@
     },
     {
       "name": "Diagnostic tools",
-      "description": "Adds logs and reports you can save or share when something goes wrong, so a problem is easier to report and fix. Starts off. Turn it on in Hushfeed settings > Diagnostics.",
+      "description": "Adds logs and reports you can save or share when something goes wrong, so a problem is easier to report and fix. Starts off. Turn it on in LuxTik settings > Diagnostics.",
       "category": "Settings",
       "use": true,
       "dependencies": [
@@ -3976,7 +3987,7 @@
     },
     {
       "name": "Disable telemetry",
-      "description": "Stops TikTok sending usage statistics and crash reports to TikTok and the tracking services it uses, so less of what you do in the app leaves your phone. Starts off. Turn it on in Hushfeed settings > Privacy. TikTok can see this one.",
+      "description": "Stops TikTok sending usage statistics and crash reports to TikTok and the tracking services it uses, so less of what you do in the app leaves your phone. Starts off. Turn it on in LuxTik settings > Privacy. TikTok can see this one.",
       "category": "Privacy",
       "use": true,
       "dependencies": [
@@ -4025,7 +4036,7 @@
     },
     {
       "name": "Disable the long press quick share",
-      "description": "Stops a long press on Share from opening TikTok's quick share, so you don't send a video by accident. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+      "description": "Stops a long press on Share from opening TikTok's quick share, so you don't send a video by accident. Starts off. Turn it on in LuxTik settings > Feed screen.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -4074,7 +4085,7 @@
     },
     {
       "name": "Disable the long press repost",
-      "description": "Stops a long press on Like from opening TikTok's repost option, so you don't repost by accident. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+      "description": "Stops a long press on Like from opening TikTok's repost option, so you don't repost by accident. Starts off. Turn it on in LuxTik settings > Feed screen.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -4123,7 +4134,7 @@
     },
     {
       "name": "Double-tap controls",
-      "description": "Lets a double tap on a video do nothing, open its comments, copy the link, save the sound or the frame on screen, name the song with Shazam, speed the video up, jump back or forward, or set a sleep timer instead of liking it, so you don't like videos by accident. Each corner of the video can get its own action too. In TikTok Lite, a double tap can do nothing instead of liking. Starts off. Pick an action in Hushfeed settings > Feed screen.",
+      "description": "Lets a double tap on a video do nothing, open its comments, copy the link, save the sound or the frame on screen, name the song with Shazam, speed the video up, jump back or forward, or set a sleep timer instead of liking it, so you don't like videos by accident. Each corner of the video can get its own action too. In TikTok Lite, a double tap can do nothing instead of liking. Starts off. Pick an action in LuxTik settings > Feed screen.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -4269,7 +4280,7 @@
     },
     {
       "name": "Downloads",
-      "description": "Saves videos and photos without TikTok's watermark, even when the creator turned downloads off. You can also choose the folders and file names. In TikTok Lite, Lite's own save works on those videos too, and its copies come without the watermark. On by default. Turn it off in Hushfeed settings > Downloads.",
+      "description": "Saves videos and photos without TikTok's watermark, even when the creator turned downloads off. You can also choose the folders and file names. In TikTok Lite, Lite's own save works on those videos too, and its copies come without the watermark. On by default. Turn it off in LuxTik settings > Downloads.",
       "category": "Downloads",
       "use": true,
       "dependencies": [
@@ -4486,7 +4497,7 @@
     },
     {
       "name": "Drop the animated image cache",
-      "description": "Lets you make TikTok decode animated stickers and GIFs one frame at a time as they play, instead of a few frames ahead, so they use a little less memory. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Lets you make TikTok decode animated stickers and GIFs one frame at a time as they play, instead of a few frames ahead, so they use a little less memory. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Performance",
       "use": true,
       "dependencies": [
@@ -4535,7 +4546,7 @@
     },
     {
       "name": "Enable creator playlists",
-      "description": "Lets you turn on TikTok's own playlists, so you can group your videos into playlists on your profile, for accounts TikTok hasn't offered them to yet. TikTok's servers may still refuse to save one. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Lets you turn on TikTok's own playlists, so you can group your videos into playlists on your profile, for accounts TikTok hasn't offered them to yet. TikTok's servers may still refuse to save one. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -4584,7 +4595,7 @@
     },
     {
       "name": "Enable voice comments",
-      "description": "Lets you turn on TikTok's voice comments, so you can record and post a spoken comment, for accounts that don't have them yet. Other people can play the ones you post. Starts off. Turn it on in Hushfeed settings > Comments.",
+      "description": "Lets you turn on TikTok's voice comments, so you can record and post a spoken comment, for accounts that don't have them yet. Other people can play the ones you post. Starts off. Turn it on in LuxTik settings > Comments.",
       "category": "Comments",
       "use": true,
       "dependencies": [
@@ -4633,7 +4644,7 @@
     },
     {
       "name": "Expand activity list",
-      "description": "Shows the whole Activity and New followers lists in the Inbox, so you don't have to tap View all. Starts off. Turn it on in Hushfeed settings > Inbox.",
+      "description": "Shows the whole Activity and New followers lists in the Inbox, so you don't have to tap View all. Starts off. Turn it on in LuxTik settings > Inbox.",
       "category": "Inbox",
       "use": true,
       "dependencies": [
@@ -4691,7 +4702,7 @@
     },
     {
       "name": "Feature Gate Lab",
-      "description": "Adds an advanced page that lists the hidden settings TikTok uses to test features and lets you change them. It's for people who like to experiment. Starts off. Turn it on in Hushfeed settings > Diagnostics.",
+      "description": "Adds an advanced page that lists the hidden settings TikTok uses to test features and lets you change them. It's for people who like to experiment. Starts off. Turn it on in LuxTik settings > Diagnostics.",
       "category": "Settings",
       "use": true,
       "dependencies": [
@@ -4729,7 +4740,7 @@
     },
     {
       "name": "Feature Gate Recorder",
-      "description": "Records which hidden TikTok settings the app reads while you use it, and which ones changed. It's a research tool and changes nothing in TikTok. Start a recording in Hushfeed settings > Diagnostics.",
+      "description": "Records which hidden TikTok settings the app reads while you use it, and which ones changed. It's a research tool and changes nothing in TikTok. Start a recording in LuxTik settings > Diagnostics.",
       "category": "Settings",
       "use": false,
       "dependencies": [
@@ -4768,7 +4779,7 @@
     },
     {
       "name": "Feed filter",
-      "description": "Hides ads in the feed, and lets you hide other things you don't want to see, like LIVEs, Shop posts, AI videos or videos with words, creators or sounds you pick. Hiding ads and creator commission posts is on by default. Everything else starts off in Hushfeed settings > Feed filter.",
+      "description": "Hides ads in the feed, and lets you hide other things you don't want to see, like LIVEs, Shop posts, AI videos or videos with words, creators or sounds you pick. Hiding ads and creator commission posts is on by default. Everything else starts off in LuxTik settings > Feed filter.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -5462,7 +5473,7 @@
     },
     {
       "name": "Feed tab navigation",
-      "description": "Lets you hide feed and bottom tabs you don't use, put Discover, Community or Shop in the bottom bar and Friends in the top tabs, rename the bottom tabs, pick the bottom bar's icons and height, choose the tab TikTok opens on, stop For You reloading when you tap Home and hold Profile to open your Watch history. In TikTok Lite, it can hide feed and bottom tabs. Starts off, except holding Home to open Hushfeed settings. Find it in Hushfeed settings > Feed tabs.",
+      "description": "Lets you hide feed and bottom tabs you don't use, put Discover, Community or Shop in the bottom bar and Friends in the top tabs, rename the bottom tabs, pick the bottom bar's icons and height, choose the tab TikTok opens on, stop For You reloading when you tap Home and hold Profile to open your Watch history. In TikTok Lite, it can hide feed and bottom tabs. Starts off, except holding Home to open LuxTik settings. Find it in LuxTik settings > Feed tabs.",
       "category": "Settings",
       "use": true,
       "dependencies": [
@@ -6030,7 +6041,7 @@
     },
     {
       "name": "Feed text sizes",
-      "description": "Lets you make video descriptions, creator names and post dates bigger or smaller, or give them a color and a backdrop, so they're easier to read. Starts off. Pick them in Hushfeed settings > Feed screen.",
+      "description": "Lets you make video descriptions, creator names and post dates bigger or smaller, or give them a color and a backdrop, so they're easier to read. Starts off. Pick them in LuxTik settings > Feed screen.",
       "category": "Interface",
       "use": true,
       "dependencies": [
@@ -6115,7 +6126,7 @@
     },
     {
       "name": "Fit the video to the screen",
-      "description": "Shows the whole video instead of cutting off its sides on folding phones, squarer screens and split screen, and fits photo slideshows whole on squarer screens. Four more switches cover the whole screen instead. One crops the video, one stretches it, one does a little of each and one keeps the middle at its own shape and stretches only the top and bottom. Two more are for landscape and square videos on OLED screens: one shifts each video a little and one puts a blurred still of it in the black space. Starts off. Turn it on in Hushfeed settings > Playback.",
+      "description": "Shows the whole video instead of cutting off its sides on folding phones, squarer screens and split screen, and fits photo slideshows whole on squarer screens. Four more switches cover the whole screen instead. One crops the video, one stretches it, one does a little of each and one keeps the middle at its own shape and stretches only the top and bottom. Two more are for landscape and square videos on OLED screens: one shifts each video a little and one puts a blurred still of it in the black space. Starts off. Turn it on in LuxTik settings > Playback.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -6369,7 +6380,7 @@
     },
     {
       "name": "Foldable split comment view",
-      "description": "On a folding phone or tablet, shows comments beside the video instead of over it when the screen is wide enough. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "On a folding phone or tablet, shows comments beside the video instead of over it when the screen is wide enough. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Comments",
       "use": true,
       "dependencies": [
@@ -6483,7 +6494,7 @@
     },
     {
       "name": "Freeze TikTok's experiments",
-      "description": "Lets you keep the settings TikTok's servers sent it so far. TikTok tests new layouts and features on people by sending new ones all the time, and with this on it ignores them. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Lets you keep the settings TikTok's servers sent it so far. TikTok tests new layouts and features on people by sending new ones all the time, and with this on it ignores them. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Settings",
       "use": true,
       "dependencies": [
@@ -6581,7 +6592,7 @@
     },
     {
       "name": "Ghost mode",
-      "description": "Stops TikTok telling people you viewed their story or profile, or that you're typing. What TikTok already recorded stays. Each of the three has its own switch under it, and separate ones hide your online status, let you watch LIVEs unseen, keep your likes on the phone and open shared links without saying who shared them. Starts off. Turn it on in Hushfeed settings > Privacy. TikTok can see all of these but keeping your likes on the phone.",
+      "description": "Stops TikTok telling people you viewed their story or profile, or that you're typing. What TikTok already recorded stays. Each of the three has its own switch under it, and separate ones hide your online status, let you watch LIVEs unseen, keep your likes on the phone and open shared links without saying who shared them. Starts off. Turn it on in LuxTik settings > Privacy. TikTok can see all of these but keeping your likes on the phone.",
       "category": "Privacy",
       "use": true,
       "dependencies": [
@@ -6735,7 +6746,7 @@
     },
     {
       "name": "Group likes per comment",
-      "description": "Shows one row in the Inbox's Likes list for each comment or video people liked, with everyone counted, instead of a new row every few likes. Starts off. Turn it on in Hushfeed settings > Inbox.",
+      "description": "Shows one row in the Inbox's Likes list for each comment or video people liked, with everyone counted, instead of a new row every few likes. Starts off. Turn it on in LuxTik settings > Inbox.",
       "category": "Inbox",
       "use": true,
       "dependencies": [
@@ -6784,7 +6795,7 @@
     },
     {
       "name": "Hide CAPTCHA popups",
-      "description": "Skips the puzzle TikTok shows while you're just browsing. A puzzle right after you like, follow, comment or repost still shows, and so do sign-in, SMS and two-step checks. Starts off. Turn it on in Hushfeed settings > Feed screen, then restart TikTok.",
+      "description": "Skips the puzzle TikTok shows while you're just browsing. A puzzle right after you like, follow, comment or repost still shows, and so do sign-in, SMS and two-step checks. Starts off. Turn it on in LuxTik settings > Feed screen, then restart TikTok.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -6871,7 +6882,7 @@
     },
     {
       "name": "Hide TikTok's sticker sets",
-      "description": "Hides TikTok's own sticker sets in the sticker panel in comments and chats, the ones it adds for you and any from its sticker store. Sets you made stay. Starts off. Turn it on in Hushfeed settings > Comments.",
+      "description": "Hides TikTok's own sticker sets in the sticker panel in comments and chats, the ones it adds for you and any from its sticker store. Sets you made stay. Starts off. Turn it on in LuxTik settings > Comments.",
       "category": "Comments",
       "use": true,
       "dependencies": [
@@ -6920,7 +6931,7 @@
     },
     {
       "name": "Hide already seen videos",
-      "description": "Remembers the videos you've watched and hides them when the feed sends them again, so you only see new ones. It can also keep a watch history you can search and reopen videos from. Both stay on your phone. Starts off. Turn them on in Hushfeed settings > Feed filter.",
+      "description": "Remembers the videos you've watched and hides them when the feed sends them again, so you only see new ones. It can also keep a watch history you can search and reopen videos from. Both stay on your phone. Starts off. Turn them on in LuxTik settings > Feed filter.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -7015,7 +7026,7 @@
     },
     {
       "name": "Hide caption extras",
-      "description": "Turns the words TikTok marks for a search in a caption back into plain text, and can leave out the hashtags and the See translation link, on videos and photo posts. All three switches start off in Hushfeed settings > Feed screen.",
+      "description": "Turns the words TikTok marks for a search in a caption back into plain text, and can leave out the hashtags and the See translation link, on videos and photo posts. All three switches start off in LuxTik settings > Feed screen.",
       "category": "Interface",
       "use": true,
       "dependencies": [
@@ -7082,7 +7093,7 @@
     },
     {
       "name": "Hide comment popup ads",
-      "description": "Stops the brand animation that pops up over the comments when someone types a word or emoji an advertiser paid for. Starts off. Turn it on in Hushfeed settings > Comments.",
+      "description": "Stops the brand animation that pops up over the comments when someone types a word or emoji an advertiser paid for. Starts off. Turn it on in LuxTik settings > Comments.",
       "category": "Comments",
       "use": true,
       "dependencies": [
@@ -7131,7 +7142,7 @@
     },
     {
       "name": "Hide comment typing suggestions",
-      "description": "Hides the emoji and sticker suggestions that pop up above the comment box while you type. The emoji and sticker buttons still work. Starts off. Turn it on in Hushfeed settings > Comments.",
+      "description": "Hides the emoji and sticker suggestions that pop up above the comment box while you type. The emoji and sticker buttons still work. Starts off. Turn it on in LuxTik settings > Comments.",
       "category": "Comments",
       "use": true,
       "dependencies": [
@@ -7180,7 +7191,7 @@
     },
     {
       "name": "Hide feed LIVE button",
-      "description": "Removes the LIVE button and the side menu button from the top left of the feed, for a cleaner screen, and can stop a right swipe on For You from opening the side menu. Each has its own switch, and all start off. Turn them on in Hushfeed settings > Feed screen.",
+      "description": "Removes the LIVE button and the side menu button from the top left of the feed, for a cleaner screen, and can stop a right swipe on For You from opening the side menu. Each has its own switch, and all start off. Turn them on in LuxTik settings > Feed screen.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -7247,7 +7258,7 @@
     },
     {
       "name": "Hide feed follow button",
-      "description": "Removes the + follow button under creators' pictures on the feed, so you don't follow someone by accident. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+      "description": "Removes the + follow button under creators' pictures on the feed, so you don't follow someone by accident. Starts off. Turn it on in LuxTik settings > Feed screen.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -7296,7 +7307,7 @@
     },
     {
       "name": "Hide feed save button",
-      "description": "Removes the save button from the right side of the feed, for a cleaner screen. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+      "description": "Removes the save button from the right side of the feed, for a cleaner screen. Starts off. Turn it on in LuxTik settings > Feed screen.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -7345,7 +7356,7 @@
     },
     {
       "name": "Hide feed search button",
-      "description": "Removes the search button from the top right of the feed and the one over the video while comments are open. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+      "description": "Removes the search button from the top right of the feed and the one over the video while comments are open. Starts off. Turn it on in LuxTik settings > Feed screen.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -7394,7 +7405,7 @@
     },
     {
       "name": "Hide floating promotions",
-      "description": "Hides the floating promotion badges, coins and timers on the feed, and can hide the rewards button on your profile. Starts off. Turn it on in Hushfeed settings > Feed screen, and App for the rewards button.",
+      "description": "Hides the floating promotion badges, coins and timers on the feed, and can hide the rewards button on your profile. Starts off. Turn it on in LuxTik settings > Feed screen, and App for the rewards button.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -7452,7 +7463,7 @@
     },
     {
       "name": "Hide inbox items",
-      "description": "Lets you hide Inbox rows you don't use, like message requests, TikTok Shop, the stories row and the On this day memory and Thoughts in it, call buttons, sticker suggestions, TikTok's tips and the shortcuts above the message box in chats. One switch hides both Create a story and Add close friends after the last story. Notifications you pick, like LIVE or system notices, can stay out of the Inbox. The stories trays at the top of the Inbox and the Following feed can show only stories or only LIVEs, with smaller or larger circles, and the ring around an unseen story can take another color. Also offers search in loaded Activity notifications and TikTok's Main, Requests, Unread and Starred tabs on any account, a way to rebuild message search, room to pin more than 5 chats, local unread counts, separate cards for shared posts, the time under each chat message and a way to keep your place in a chat you scrolled up in. Starts off. Turn it on in Hushfeed settings > Inbox.",
+      "description": "Lets you hide Inbox rows you don't use, like message requests, TikTok Shop, the stories row and the On this day memory and Thoughts in it, call buttons, sticker suggestions, TikTok's tips and the shortcuts above the message box in chats. One switch hides both Create a story and Add close friends after the last story. Notifications you pick, like LIVE or system notices, can stay out of the Inbox. The stories trays at the top of the Inbox and the Following feed can show only stories or only LIVEs, with smaller or larger circles, and the ring around an unseen story can take another color. Also offers search in loaded Activity notifications and TikTok's Main, Requests, Unread and Starred tabs on any account, a way to rebuild message search, room to pin more than 5 chats, local unread counts, separate cards for shared posts, the time under each chat message and a way to keep your place in a chat you scrolled up in. Starts off. Turn it on in LuxTik settings > Inbox.",
       "category": "Inbox",
       "use": true,
       "dependencies": [
@@ -7943,7 +7954,7 @@
     },
     {
       "name": "Hide inbox stories",
-      "description": "Hides the row of stories at the top of the Inbox. It uses the same switch as Hide inbox items. Starts off. Turn it on in Hushfeed settings > Inbox.",
+      "description": "Hides the row of stories at the top of the Inbox. It uses the same switch as Hide inbox items. Starts off. Turn it on in LuxTik settings > Inbox.",
       "category": "Inbox",
       "use": true,
       "dependencies": [
@@ -7992,7 +8003,7 @@
     },
     {
       "name": "Hide profile shortcuts",
-      "description": "Hides the shortcuts you pick from the row under a profile's bio, like TikTok Studio or Your orders, and the profile tabs you pick, like Reposts or Liked videos, with the tabs that stay in your order. It can hide the Thoughts bubble, the Add bio, Add college and post idea prompts and the tip bubbles on your own profile, plus Balance and the TikTok Minis icons in your profile's menu, and close the Get Coins page and coin package sheets as they open. It can also turn Thoughts on for accounts TikTok left out. Starts off. Turn it on in Hushfeed settings > App, then restart TikTok.",
+      "description": "Hides the shortcuts you pick from the row under a profile's bio, like TikTok Studio or Your orders, and the profile tabs you pick, like Reposts or Liked videos, with the tabs that stay in your order. It can hide the Thoughts bubble, the Add bio, Add college and post idea prompts and the tip bubbles on your own profile, plus Balance and the TikTok Minis icons in your profile's menu, and close the Get Coins page and coin package sheets as they open. It can also turn Thoughts on for accounts TikTok left out. Starts off. Turn it on in LuxTik settings > App, then restart TikTok.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -8149,7 +8160,7 @@
     },
     {
       "name": "Hide read receipts",
-      "description": "Stops TikTok telling people you've read their messages. Your own unread badges still clear as usual. Starts off. Turn it on in Hushfeed settings > Inbox. TikTok can see this one.",
+      "description": "Stops TikTok telling people you've read their messages. Your own unread badges still clear as usual. Starts off. Turn it on in LuxTik settings > Inbox. TikTok can see this one.",
       "category": "Inbox",
       "use": true,
       "dependencies": [
@@ -8198,7 +8209,7 @@
     },
     {
       "name": "Hide search suggestions",
-      "description": "Hides the searches TikTok suggests before you type, and can hide the Popular LIVE list and the search rewards banner. Your own search history stays. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Hides the searches TikTok suggests before you type, and can hide the Popular LIVE list and the search rewards banner. Your own search history stays. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Search",
       "use": true,
       "dependencies": [
@@ -8274,7 +8285,7 @@
     },
     {
       "name": "Hide sound page buttons",
-      "description": "Hide Jam Sound and Use sound on sound pages or Join this hashtag on hashtag pages. Both switches start off in Hushfeed settings > Feed screen.",
+      "description": "Hide Jam Sound and Use sound on sound pages or Join this hashtag on hashtag pages. Both switches start off in LuxTik settings > Feed screen.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -8332,7 +8343,7 @@
     },
     {
       "name": "Hide suggested accounts",
-      "description": "Hides TikTok's People you may like suggestions in the Inbox, on profiles, on the Friends tab and in the feed, and the Trending creators grid on an empty Following tab. It uses the same switch as Hide inbox items. Starts off. Turn it on in Hushfeed settings > Inbox.",
+      "description": "Hides TikTok's People you may like suggestions in the Inbox, on profiles, on the Friends tab and in the feed, and the Trending creators grid on an empty Following tab. It uses the same switch as Hide inbox items. Starts off. Turn it on in LuxTik settings > Inbox.",
       "category": "Inbox",
       "use": true,
       "dependencies": [
@@ -8390,7 +8401,7 @@
     },
     {
       "name": "Hide the launcher shortcuts",
-      "description": "Empties the menu that pops up when you press and hold TikTok's icon on your home screen. Tapping the icon still opens the app. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Empties the menu that pops up when you press and hold TikTok's icon on your home screen. Tapping the icon still opens the app. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Interface",
       "use": true,
       "dependencies": [
@@ -8487,7 +8498,7 @@
     },
     {
       "name": "Hide video overlays",
-      "description": "Lets you hide clutter over videos, like the caption, the music line, buttons on the right, surveys and location labels, so you see more of the video. It can also make the music disc spin again or keep it still. Each has its own switch. In TikTok Lite, it can hide the buttons on the right, their counts, the caption and the search suggestion under a video. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+      "description": "Lets you hide clutter over videos, like the caption, the music line, buttons on the right, surveys and location labels, so you see more of the video. It can also make the music disc spin again or keep it still. Each has its own switch. In TikTok Lite, it can hide the buttons on the right, their counts, the caption and the search suggestion under a video. Starts off. Turn it on in LuxTik settings > Feed screen.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -9415,7 +9426,7 @@
     },
     {
       "name": "Hold-and-slide 2x lock",
-      "description": "Turns on TikTok's own gesture where you hold a video, slide down and let go to keep it playing fast without holding. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+      "description": "Turns on TikTok's own gesture where you hold a video, slide down and let go to keep it playing fast without holding. Starts off. Turn it on in LuxTik settings > Feed screen.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -9473,7 +9484,7 @@
     },
     {
       "name": "In-app browser privacy guard",
-      "description": "Stops websites you open in TikTok's built-in browser from reaching into the TikTok app. TikTok's own pages, like Watch history and checkout, keep working. Starts off. Turn it on in Hushfeed settings > Privacy.",
+      "description": "Stops websites you open in TikTok's built-in browser from reaching into the TikTok app. TikTok's own pages, like Watch history and checkout, keep working. Starts off. Turn it on in LuxTik settings > Privacy.",
       "category": "Privacy",
       "use": true,
       "dependencies": [
@@ -9546,7 +9557,7 @@
     },
     {
       "name": "Keep a streak going",
-      "description": "Sends a daily message you choose, or TikTok's own spark, to people you pick, at a time you set, so your message streaks keep going on days you don't open TikTok. Starts off. Turn it on in Hushfeed settings > Inbox.",
+      "description": "Sends a daily message you choose, or TikTok's own spark, to people you pick, at a time you set, so your message streaks keep going on days you don't open TikTok. Starts off. Turn it on in LuxTik settings > Inbox.",
       "category": "Inbox",
       "use": true,
       "dependencies": [
@@ -9601,6 +9612,15 @@
           "values": null
         },
         {
+          "key": "auto_streak_everyone",
+          "title": "Default: auto streak everyone",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
           "key": "auto_streak_minute",
           "title": "Default: auto streak minute",
           "description": null,
@@ -9634,6 +9654,33 @@
           "required": false,
           "type": "kotlin.Boolean",
           "default": false,
+          "values": null
+        },
+        {
+          "key": "auto_streak_interval_hours",
+          "title": "Default: auto streak interval hours",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 22,
+          "values": null
+        },
+        {
+          "key": "auto_streak_random_emoji",
+          "title": "Default: auto streak random emoji",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "auto_streak_emojis",
+          "title": "Default: auto streak emojis",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "🔥 ❤️ 😂 😎 👋 ✨ 💯 🥰 🙌 😜",
           "values": null
         },
         {
@@ -9685,7 +9732,7 @@
     },
     {
       "name": "Keep playing in the background",
-      "description": "Keeps the video playing when you leave TikTok or turn the screen off, with a notification to pause it. It can also start the video over when it ends. Handy for music and talks. If you only want it on some videos, a second switch adds TikTok's own row to the long-press menu. TikTok Lite gets the main switch and a notification of Hushfeed's own. Starts off. Turn it on in Hushfeed settings > Playback, then restart TikTok.",
+      "description": "Keeps the video playing when you leave TikTok or turn the screen off, with a notification to pause it. It can also start the video over when it ends. Handy for music and talks. If you only want it on some videos, a second switch adds TikTok's own row to the long-press menu. TikTok Lite gets the main switch and a notification of LuxTik's own. Starts off. Turn it on in LuxTik settings > Playback, then restart TikTok.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -9776,7 +9823,7 @@
     },
     {
       "name": "Keep pulled sounds",
-      "description": "Plays the sound on videos TikTok muted for copyright or because of where you live. TikTok may still say the sound isn't available. Starts off. Turn it on in Hushfeed settings > Playback.",
+      "description": "Plays the sound on videos TikTok muted for copyright or because of where you live. TikTok may still say the sound isn't available. Starts off. Turn it on in LuxTik settings > Playback.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -9863,7 +9910,7 @@
     },
     {
       "name": "Keep the Favorites tab",
-      "description": "Keeps the Favorites tab and your saved videos on your profile when TikTok tries out a version of the app that hides them, and makes the collections popup you get by holding the Favorites button dark when TikTok is. Both are on by default. Turn them off in Hushfeed settings > App, where you can also add a search field to the Add to collection sheet.",
+      "description": "Keeps the Favorites tab and your saved videos on your profile when TikTok tries out a version of the app that hides them, and makes the collections popup you get by holding the Favorites button dark when TikTok is. Both are on by default. Turn them off in LuxTik settings > App, where you can also add a search field to the Add to collection sheet.",
       "category": "Settings",
       "use": true,
       "dependencies": [
@@ -9966,7 +10013,7 @@
     },
     {
       "name": "Keep the app language",
-      "description": "Lets you keep the language you picked in TikTok's own settings. When TikTok starts and decides the phone's language changed, it drops that pick and follows the phone, which can leave it in the wrong language after a reboot. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Lets you keep the language you picked in TikTok's own settings. When TikTok starts and decides the phone's language changed, it drops that pick and follows the phone, which can leave it in the wrong language after a reboot. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Settings",
       "use": true,
       "dependencies": [
@@ -10015,7 +10062,7 @@
     },
     {
       "name": "Keep the next videos in full screen",
-      "description": "From most pages, TikTok's full screen view opens with only the video you were on, so there's nothing to swipe to and it can't move on by itself. This brings the videos after it along. Starts off. Turn it on in Hushfeed settings > Playback.",
+      "description": "From most pages, TikTok's full screen view opens with only the video you were on, so there's nothing to swipe to and it can't move on by itself. This brings the videos after it along. Starts off. Turn it on in LuxTik settings > Playback.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -10109,7 +10156,7 @@
     },
     {
       "name": "Keep the screen's brightness in the camera",
-      "description": "Stops TikTok from turning your screen brighter while you film, edit or post a video. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Stops TikTok from turning your screen brighter while you film, edit or post a video. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Interface",
       "use": true,
       "dependencies": [
@@ -10158,7 +10205,7 @@
     },
     {
       "name": "Keep the screen's refresh rate",
-      "description": "Stops TikTok slowing your screen down to the video's frame rate, so scrolling stays smooth on 90 or 120 Hz phones. TikTok doesn't ask on every phone, and where it doesn't, this changes nothing. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Stops TikTok slowing your screen down to the video's frame rate, so scrolling stays smooth on 90 or 120 Hz phones. TikTok doesn't ask on every phone, and where it doesn't, this changes nothing. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -10207,7 +10254,7 @@
     },
     {
       "name": "Keep unsent messages",
-      "description": "Keeps a message in your chat when the other person unsends it, instead of removing it, and can mark it as unsent. A button removes the kept messages. Messages you unsend yourself are still removed. Starts off. Turn it on in Hushfeed settings > Inbox.",
+      "description": "Keeps a message in your chat when the other person unsends it, instead of removing it, and can mark it as unsent. A button removes the kept messages. Messages you unsend yourself are still removed. Starts off. Turn it on in LuxTik settings > Inbox.",
       "category": "Inbox",
       "use": true,
       "dependencies": [
@@ -10265,7 +10312,7 @@
     },
     {
       "name": "Keep your LIVE's quality up",
-      "description": "Keeps a LIVE you broadcast from your phone at the quality it started with. TikTok makes the picture smaller or rougher when your upload slows down or your phone works too hard. Needs a fast, steady upload. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Keeps a LIVE you broadcast from your phone at the quality it started with. TikTok makes the picture smaller or rougher when your upload slows down or your phone works too hard. Needs a fast, steady upload. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Interface",
       "use": true,
       "dependencies": [
@@ -10314,7 +10361,7 @@
     },
     {
       "name": "LIVE controls",
-      "description": "Stops a LIVE in the feed from opening by itself after a countdown. It can show a LIVE's exact viewer count and battle scores instead of rounded ones, offer a quality choice and clear screen in more LIVE rooms, hide the chat that scrolls over a LIVE, keep your quality pick after TikTok restarts, and line up the LIVEs you swipe to after one from the Following row in that row's order. Starts off. Turn it on in Hushfeed settings > Playback. It also keeps a LIVE in the feed from showing the Service+ row of the LIVE before it (or hides that row altogether), can hide the AI summary on LIVE previews, can have a LIVE preview play the stream instead of a highlight from earlier in it, and can add a Record button to a LIVE room that saves what you watch from when you tap it.",
+      "description": "Stops a LIVE in the feed from opening by itself after a countdown. It can show a LIVE's exact viewer count and battle scores instead of rounded ones, offer a quality choice and clear screen in more LIVE rooms, hide the chat that scrolls over a LIVE, keep your quality pick after TikTok restarts, and line up the LIVEs you swipe to after one from the Following row in that row's order. Starts off. Turn it on in LuxTik settings > Playback. It also keeps a LIVE in the feed from showing the Service+ row of the LIVE before it (or hides that row altogether), can hide the AI summary on LIVE previews, can have a LIVE preview play the stream instead of a highlight from earlier in it, and can add a Record button to a LIVE room that saves what you watch from when you tap it.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -10804,7 +10851,7 @@
     },
     {
       "name": "Lift text length limits",
-      "description": "Lets you write longer comments, repost notes and bios than the app normally allows, and put more hashtags in a post's caption than its cap. TikTok can still refuse a text that's too long or a post with too many hashtags. Starts off. Turn it on in Hushfeed settings > Comments.",
+      "description": "Lets you write longer comments, repost notes and bios than the app normally allows, and put more hashtags in a post's caption than its cap. TikTok can still refuse a text that's too long or a post with too many hashtags. Starts off. Turn it on in LuxTik settings > Comments.",
       "category": "Comments",
       "use": true,
       "dependencies": [
@@ -10853,7 +10900,7 @@
     },
     {
       "name": "Limit background traffic",
-      "description": "Lets you stop TikTok loading upcoming videos ahead of time, which uses less data in the background, but videos may take a moment longer to start. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Lets you stop TikTok loading upcoming videos ahead of time, which uses less data in the background, but videos may take a moment longer to start. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Performance",
       "use": true,
       "dependencies": [
@@ -10892,7 +10939,7 @@
         {
           "key": "skipPushSetup",
           "title": "Skip notification setup",
-          "description": "With this on, the Limit background traffic switch in Hushfeed settings also stops TikTok setting up notifications, so you won't get any, messages included. Turn the switch off or pause Hushfeed to get them back.",
+          "description": "With this on, the Limit background traffic switch in LuxTik settings also stops TikTok setting up notifications, so you won't get any, messages included. Turn the switch off or pause LuxTik to get them back.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": false,
@@ -10949,7 +10996,7 @@
     },
     {
       "name": "Location access governor",
-      "description": "Gives TikTok no location when it asks, so it can't see where you are from your phone's location services. Starts off. Turn it on in Hushfeed settings > Privacy.",
+      "description": "Gives TikTok no location when it asks, so it can't see where you are from your phone's location services. Starts off. Turn it on in LuxTik settings > Privacy.",
       "category": "Privacy",
       "use": true,
       "dependencies": [
@@ -10998,7 +11045,7 @@
     },
     {
       "name": "Long-press controls",
-      "description": "Lets a long press on a video like it, open the comments, copy the link, save the sound or the frame on screen, name the song with Shazam, or set a sleep timer, and can give a creator's videos For You's full long-press menu. Starts off. Pick an action in Hushfeed settings > Feed screen.",
+      "description": "Lets a long press on a video like it, open the comments, copy the link, save the sound or the frame on screen, name the song with Shazam, or set a sleep timer, and can give a creator's videos For You's full long-press menu. Starts off. Pick an action in LuxTik settings > Feed screen.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -11148,7 +11195,7 @@
     },
     {
       "name": "Look like the store app",
-      "description": "Makes the patched app answer TikTok's checks as if it came from the Play Store, which can help when follows or likes undo themselves. TikTok has other checks, so it may not be enough. On once picked. Turn it off in Hushfeed settings > App.",
+      "description": "Makes the patched app answer TikTok's checks as if it came from the Play Store, which can help when follows or likes undo themselves. TikTok has other checks, so it may not be enough. On once picked. Turn it off in LuxTik settings > App.",
       "category": "Privacy",
       "use": false,
       "dependencies": [
@@ -11206,7 +11253,7 @@
     },
     {
       "name": "Mute feed videos",
-      "description": "Mutes feed videos without changing your phone's volume, so music from another app keeps playing. You can also add a mute button on videos, or keep the sound and let other apps play until a video starts and after you leave it. Starts off. Turn it on in Hushfeed settings > Playback.",
+      "description": "Mutes feed videos without changing your phone's volume, so music from another app keeps playing. You can also add a mute button on videos, or keep the sound and let other apps play until a video starts and after you leave it. Starts off. Turn it on in LuxTik settings > Playback.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -11310,7 +11357,7 @@
     },
     {
       "name": "Network proxy",
-      "description": "Sends TikTok's feed, search and comments through a proxy server you set up. Videos and LIVEs still load directly, and so do Hushfeed's own saves and short-link lookups. HTTP and SOCKS5 both work, with or without a password. Other apps aren't affected. You can also turn off QUIC without a proxy. Both switches start off. Choose them in Hushfeed settings > Region, then restart TikTok.",
+      "description": "Sends TikTok's feed, search and comments through a proxy server you set up. Videos and LIVEs still load directly, and so do LuxTik's own saves and short-link lookups. HTTP and SOCKS5 both work, with or without a password. Other apps aren't affected. You can also turn off QUIC without a proxy. Both switches start off. Choose them in LuxTik settings > Region, then restart TikTok.",
       "category": "Settings",
       "use": true,
       "dependencies": [
@@ -11475,7 +11522,7 @@
     },
     {
       "name": "Not interested button",
-      "description": "Adds a button on videos that tells TikTok you're not interested in one tap, so it can show you fewer like it. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+      "description": "Adds a button on videos that tells TikTok you're not interested in one tap, so it can show you fewer like it. Starts off. Turn it on in LuxTik settings > Feed screen.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -11561,7 +11608,7 @@
     },
     {
       "name": "Notification controls",
-      "description": "Lets you turn off new follower notifications and streak reminders, which TikTok has no switch for, or turn off TikTok's notifications altogether. Starts off. Turn it on in Hushfeed settings > Inbox.",
+      "description": "Lets you turn off new follower notifications and streak reminders, which TikTok has no switch for, or turn off TikTok's notifications altogether. Starts off. Turn it on in LuxTik settings > Inbox.",
       "category": "Inbox",
       "use": true,
       "dependencies": [
@@ -11655,7 +11702,7 @@
     },
     {
       "name": "Open external links directly",
-      "description": "Opens website links from profiles, stories, chats and videos in your phone's own browser instead of TikTok's built-in one. On by default. Turn it off in Hushfeed settings > Privacy.",
+      "description": "Opens website links from profiles, stories, chats and videos in your phone's own browser instead of TikTok's built-in one. On by default. Turn it off in LuxTik settings > Privacy.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -11704,7 +11751,7 @@
     },
     {
       "name": "Open the comments at full height",
-      "description": "Opens the comment sheet at the full height of the screen instead of part way up, or at a height you pick from 40 to 90 percent of it. Starts off. Turn it on in Hushfeed settings > Comments.",
+      "description": "Opens the comment sheet at the full height of the screen instead of part way up, or at a height you pick from 40 to 90 percent of it. Starts off. Turn it on in LuxTik settings > Comments.",
       "category": "Comments",
       "use": true,
       "dependencies": [
@@ -11762,7 +11809,7 @@
     },
     {
       "name": "Paused video buttons",
-      "description": "Adds Find song and Translate buttons on either side of the play icon while a video is paused. Find song names the song with Shazam. Translate opens the picture in Google Translate or Google Lens, and the screen where you crop a picture gets a Translate button too. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+      "description": "Adds Find song and Translate buttons on either side of the play icon while a video is paused. Find song names the song with Shazam. Translate opens the picture in Google Translate or Google Lens, and the screen where you crop a picture gets a Translate button too. Starts off. Turn it on in LuxTik settings > Feed screen.",
       "category": "Interface",
       "use": true,
       "dependencies": [
@@ -11821,7 +11868,7 @@
     },
     {
       "name": "Picture-in-picture",
-      "description": "Keeps the video playing in a small window when you leave TikTok, so you can keep watching while you use other apps. Starts off. Turn it on in Hushfeed settings > Playback.",
+      "description": "Keeps the video playing in a small window when you leave TikTok, so you can keep watching while you use other apps. Starts off. Turn it on in LuxTik settings > Playback.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -11888,7 +11935,7 @@
     },
     {
       "name": "Play SDR instead of HDR",
-      "description": "Plays the normal version of HDR videos, so your screen doesn't suddenly jump to full brightness. Starts off. Turn it on in Hushfeed settings > Playback.",
+      "description": "Plays the normal version of HDR videos, so your screen doesn't suddenly jump to full brightness. Starts off. Turn it on in LuxTik settings > Playback.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -11955,7 +12002,7 @@
     },
     {
       "name": "Play original audio",
-      "description": "Plays videos and mini dramas with their original audio instead of TikTok's AI dub in your app language. Captions and translations stay as they are. Starts off. Turn it on in Hushfeed settings > Playback.",
+      "description": "Plays videos and mini dramas with their original audio instead of TikTok's AI dub in your app language. Captions and translations stay as they are. Starts off. Turn it on in LuxTik settings > Playback.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -12004,7 +12051,7 @@
     },
     {
       "name": "Playback quality",
-      "description": "Lets you choose the video quality, like highest, lowest or 720p, and set a lower quality for mobile data to use less data. Starts off. Pick a quality in Hushfeed settings > Playback.",
+      "description": "Lets you choose the video quality, like highest, lowest or 720p, and set a lower quality for mobile data to use less data. Starts off. Pick a quality in LuxTik settings > Playback.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -12080,7 +12127,7 @@
     },
     {
       "name": "Playback speed",
-      "description": "Remembers the speed you picked for the next video, and lets you set a default speed, add speeds up to 3x to the menu and choose the speed for press and hold. On by default. Turn it off in Hushfeed settings > Playback.",
+      "description": "Remembers the speed you picked for the next video, and lets you set a default speed, add speeds up to 3x to the menu and choose the speed for press and hold. On by default. Turn it off in LuxTik settings > Playback.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -12237,7 +12284,7 @@
     },
     {
       "name": "Prefer H.264 playback",
-      "description": "Plays videos in an older format your phone decodes more easily, which can help older phones play smoothly and run cooler. Videos without it play as before. Starts off. Turn it on in Hushfeed settings > Playback.",
+      "description": "Plays videos in an older format your phone decodes more easily, which can help older phones play smoothly and run cooler. Videos without it play as before. Starts off. Turn it on in LuxTik settings > Playback.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -12286,7 +12333,7 @@
     },
     {
       "name": "Profile background",
-      "description": "Opens TikTok's own profile background editor in Edit profile on accounts TikTok hasn't offered it to yet, and shows the backgrounds other profiles have set. TikTok's servers may still refuse to save one for such an account. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Opens TikTok's own profile background editor in Edit profile on accounts TikTok hasn't offered it to yet, and shows the backgrounds other profiles have set. TikTok's servers may still refuse to save one for such an account. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -12334,8 +12381,57 @@
       ]
     },
     {
+      "name": "Read all chats",
+      "description": "Press and hold the Inbox tab and tap Mark all chats as read to clear every unread chat at once, with TikTok's own batch action. Starts on. The switch is in LuxTik settings > Inbox.",
+      "category": "Inbox",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.zhiliaoapp.musically": [
+          "48.3.3"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "TikTok",
+          "packageName": "com.zhiliaoapp.musically",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+          ],
+          "targets": [
+            {
+              "version": "48.3.3",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "hold_inbox_read_all",
+          "title": "Default: hold inbox read all",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Region spoof",
-      "description": "Makes TikTok's region and time zone match the country you set for SIM spoof. It changes every region check, sign-in included, and its store region switch is experimental, so it isn't picked for you. Starts off. Turn it on in Hushfeed settings > Region. TikTok can see this one.",
+      "description": "Makes TikTok's region and time zone match the country you set for SIM spoof. It changes every region check, sign-in included, and its store region switch is experimental, so it isn't picked for you. Starts off. Turn it on in LuxTik settings > Region. TikTok can see this one.",
       "category": "Settings",
       "use": false,
       "dependencies": [
@@ -12475,7 +12571,7 @@
     },
     {
       "name": "Remember clear display",
-      "description": "Keeps clear display, TikTok's mode that hides the buttons over a video, on as you swipe to the next video (`Keep Clear display across videos` turns that part off). It can also turn on by itself after a delay you pick, which starts off in Hushfeed settings > Feed screen. When clear display ends, the Following stories bubble TikTok hid comes back too. In TikTok Lite, it keeps clear display on as you swipe.",
+      "description": "Keeps clear display, TikTok's mode that hides the buttons over a video, on as you swipe to the next video (`Keep Clear display across videos` turns that part off). It can also turn on by itself after a delay you pick, which starts off in LuxTik settings > Feed screen. When clear display ends, the Following stories bubble TikTok hid comes back too. In TikTok Lite, it keeps clear display on as you swipe.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -12631,7 +12727,7 @@
     },
     {
       "name": "Remove avatar rings",
-      "description": "Takes the story and LIVE rings off profile pictures, so tapping a picture opens the profile instead of a story or LIVE. It can also open a LIVE creator's Story from their profile picture or their chat in the Inbox. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+      "description": "Takes the story and LIVE rings off profile pictures, so tapping a picture opens the profile instead of a story or LIVE. It can also open a LIVE creator's Story from their profile picture or their chat in the Inbox. Starts off. Turn it on in LuxTik settings > Feed screen.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -12887,7 +12983,7 @@
     },
     {
       "name": "Report a newer phone to effects",
-      "description": "Tells TikTok's effects server you have a newer phone, so effects it turns down on older phones get another chance. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Tells TikTok's effects server you have a newer phone, so effects it turns down on older phones get another chance. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Interface",
       "use": true,
       "dependencies": [
@@ -12945,7 +13041,7 @@
     },
     {
       "name": "Report a newer phone to game LIVE",
-      "description": "Tells TikTok's LIVE server you have a newer phone while you set up a LIVE, so a game LIVE can offer qualities it holds back from some phones. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Tells TikTok's LIVE server you have a newer phone while you set up a LIVE, so a game LIVE can offer qualities it holds back from some phones. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Interface",
       "use": true,
       "dependencies": [
@@ -13033,7 +13129,7 @@
     },
     {
       "name": "Resource and battery governor",
-      "description": "Stops TikTok reading your phone's motion sensors, which it can use to identify your phone, and stops a background speed test that can use a lot of memory. Starts off. Turn it on in Hushfeed settings > Privacy.",
+      "description": "Stops TikTok reading your phone's motion sensors, which it can use to identify your phone, and stops a background speed test that can use a lot of memory. Starts off. Turn it on in LuxTik settings > Privacy.",
       "category": "Privacy",
       "use": true,
       "dependencies": [
@@ -13091,7 +13187,7 @@
     },
     {
       "name": "Resume videos after scrolling",
-      "description": "When you scroll back to a video, it picks up where you left off instead of starting over. On by default. Turn it off in Hushfeed settings > Playback.",
+      "description": "When you scroll back to a video, it picks up where you left off instead of starting over. On by default. Turn it off in LuxTik settings > Playback.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -13205,7 +13301,7 @@
     },
     {
       "name": "SIM spoof",
-      "description": "Makes TikTok see the SIM country and carrier you choose. It may not change your region, since TikTok also goes by your internet connection and account. Starts off. Turn it on in Hushfeed settings > Region. TikTok can see this one.",
+      "description": "Makes TikTok see the SIM country and carrier you choose. It may not change your region, since TikTok also goes by your internet connection and account. Starts off. Turn it on in LuxTik settings > Region. TikTok can see this one.",
       "category": "Settings",
       "use": true,
       "dependencies": [
@@ -13332,7 +13428,7 @@
     },
     {
       "name": "Sanitize sharing links",
-      "description": "Removes the tracking codes from TikTok links you share, so the link carries less about you. It can also swap tiktok.com for another site. On by default. Turn it off in Hushfeed settings > Privacy.",
+      "description": "Removes the tracking codes from TikTok links you share, so the link carries less about you. It can also swap tiktok.com for another site. On by default. Turn it off in LuxTik settings > Privacy.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -13422,8 +13518,57 @@
       ]
     },
     {
+      "name": "Say when your message is read",
+      "description": "Tells you when somebody read the last message you sent them, while TikTok is running. Starts off. Turn it on in LuxTik settings > Inbox.",
+      "category": "Inbox",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.zhiliaoapp.musically": [
+          "48.3.3"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "TikTok",
+          "packageName": "com.zhiliaoapp.musically",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+          ],
+          "targets": [
+            {
+              "version": "48.3.3",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "read_alerts",
+          "title": "Default: read alerts",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Schedule posts",
-      "description": "Shows TikTok's own Schedule option on the post page for accounts TikTok hasn't offered it to, so you can pick a date and time for a post. TikTok's servers still decide whether a scheduled post goes up. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Shows TikTok's own Schedule option on the post page for accounts TikTok hasn't offered it to, so you can pick a date and time for a post. TikTok's servers still decide whether a scheduled post goes up. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -13472,7 +13617,7 @@
     },
     {
       "name": "Settings",
-      "description": "Adds the Hushfeed settings page to TikTok, at the top of Settings and privacy. Pressing and holding For You at the top of the feed opens it too. In TikTok Lite, it's the first row in the menu at the top of your profile, and pressing and holding the app's icon offers Open Hushfeed settings. That page is where you turn Hushfeed's features on and off, and pick any of TikTok's own Settings and privacy rows to hide. Works as soon as you patch it in, with no switch.",
+      "description": "Adds the LuxTik settings page to TikTok, at the top of Settings and privacy. Pressing and holding For You at the top of the feed opens it too. In TikTok Lite, it's the first row in the menu at the top of your profile, and pressing and holding the app's icon offers Open LuxTik settings. That page is where you turn LuxTik's features on and off, and pick any of TikTok's own Settings and privacy rows to hide. Works as soon as you patch it in, with no switch.",
       "category": "Settings",
       "use": true,
       "dependencies": [
@@ -13785,7 +13930,7 @@
           "description": null,
           "required": false,
           "type": "kotlin.Boolean",
-          "default": false,
+          "default": true,
           "values": null
         },
         {
@@ -13810,7 +13955,7 @@
     },
     {
       "name": "Share sheet tools",
-      "description": "Lets you hide people, apps and buttons you don't use from the share sheet, add apps you do use, and copy a video's link with one press on Share. Starts off. Turn it on in Hushfeed settings > Share sheet.",
+      "description": "Lets you hide people, apps and buttons you don't use from the share sheet, add apps you do use, and copy a video's link with one press on Share. Starts off. Turn it on in LuxTik settings > Share sheet.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -14011,8 +14156,57 @@
       ]
     },
     {
+      "name": "Share with more people at once",
+      "description": "Lets you send a post to up to 50 people in one go, where TikTok stops at about 10. Starts on. The switch is in LuxTik settings > Share sheet.",
+      "category": "Interaction",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.zhiliaoapp.musically": [
+          "48.3.3"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "TikTok",
+          "packageName": "com.zhiliaoapp.musically",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+          ],
+          "targets": [
+            {
+              "version": "48.3.3",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "share_more_people",
+          "title": "Default: share more people",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Show LIVE search",
-      "description": "Adds TikTok's search button inside the LIVE section where TikTok supports it, so you can look for LIVEs. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Adds TikTok's search button inside the LIVE section where TikTok supports it, so you can look for LIVEs. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Search",
       "use": true,
       "dependencies": [
@@ -14060,7 +14254,7 @@
     },
     {
       "name": "Show author region",
-      "description": "Shows the country a video was posted from next to the creator's name. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+      "description": "Shows the country a video was posted from next to the creator's name. Starts off. Turn it on in LuxTik settings > Feed screen.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -14223,7 +14417,7 @@
     },
     {
       "name": "Show commenter handle and region",
-      "description": "Shows a commenter's @username in place of their display name and the country their account is set to after the comment's time. It can also give each commenter's name a color of its own. Each starts off. Turn them on in Hushfeed settings > Comments.",
+      "description": "Shows a commenter's @username in place of their display name and the country their account is set to after the comment's time. It can also give each commenter's name a color of its own. Each starts off. Turn them on in LuxTik settings > Comments.",
       "category": "Comments",
       "use": true,
       "dependencies": [
@@ -14326,7 +14520,7 @@
     },
     {
       "name": "Show engagement rate",
-      "description": "Shows how many people liked, commented on, shared or saved a video compared with how many watched it, next to the creator's name. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+      "description": "Shows how many people liked, commented on, shared or saved a video compared with how many watched it, next to the creator's name. Starts off. Turn it on in LuxTik settings > Feed screen.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -14375,7 +14569,7 @@
     },
     {
       "name": "Show exact counts",
-      "description": "Shows likes, comments and other counts as full numbers, like 1,234,567 instead of 1.2M. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+      "description": "Shows likes, comments and other counts as full numbers, like 1,234,567 instead of 1.2M. Starts off. Turn it on in LuxTik settings > Feed screen.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -14424,7 +14618,7 @@
     },
     {
       "name": "Show follow status",
-      "description": "Shows on a profile whether that person follows you back, and marks accounts in your follow lists that don't. On by default. Turn it off in Hushfeed settings > App. Separate switches add the month an account was made and what changed on a profile since your last visit. Optional local counts and appearance controls apply to your own profile, and local edits to other people's profiles show only on this phone.",
+      "description": "Shows on a profile whether that person follows you back, and marks accounts in your follow lists that don't. On by default. Turn it off in LuxTik settings > App. Separate switches add the month an account was made and what changed on a profile since your last visit. Optional local counts and appearance controls apply to your own profile, and local edits to other people's profiles show only on this phone.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -14644,7 +14838,7 @@
     },
     {
       "name": "Show the progress bar",
-      "description": "Shows the progress bar on videos where TikTok hides it, so you can see how long a video is and skip around. On by default. Turn it off in Hushfeed settings > Playback, where you can also show the time beside the bar or give it a bigger handle. Seek bars for video stories and sound previews are there too.",
+      "description": "Shows the progress bar on videos where TikTok hides it, so you can see how long a video is and skip around. On by default. Turn it off in LuxTik settings > Playback, where you can also show the time beside the bar or give it a bigger handle. Seek bars for video stories and sound previews are there too.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -14747,7 +14941,7 @@
     },
     {
       "name": "Show the progress bar thumbnail",
-      "description": "Shows a small preview picture while you drag the progress bar, so you can find the part you want. On by default. Turn it off in Hushfeed settings > Playback.",
+      "description": "Shows a small preview picture while you drag the progress bar, so you can find the part you want. On by default. Turn it off in LuxTik settings > Playback.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -14795,7 +14989,7 @@
     },
     {
       "name": "Skip content warnings",
-      "description": "Plays videos without the warning screen you'd have to tap through first, and can hide the Check sources and Check your sources banners. Starts off. Turn it on in Hushfeed settings > Feed screen.",
+      "description": "Plays videos without the warning screen you'd have to tap through first, and can hide the Check sources and Check your sources banners. Starts off. Turn it on in LuxTik settings > Feed screen.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -14862,7 +15056,7 @@
     },
     {
       "name": "Skip first-launch setup",
-      "description": "Skips TikTok's setup screens on a fresh install, like the interest picker and the swipe tutorial. Sign-in and age screens still show. Its switch is on once picked, since setup runs before you can reach settings. Turn it off in Hushfeed settings > App.",
+      "description": "Skips TikTok's setup screens on a fresh install, like the interest picker and the swipe tutorial. Sign-in and age screens still show. Its switch is on once picked, since setup runs before you can reach settings. Turn it off in LuxTik settings > App.",
       "category": "Settings",
       "use": false,
       "dependencies": [
@@ -14911,7 +15105,7 @@
     },
     {
       "name": "Skip passkey sign-in",
-      "description": "Lets you sign in another way, like your password or a code by email or text, when TikTok wants a passkey. Password managers won't hand a passkey to a patched app, so that step can't finish here. With the switch on, TikTok treats your phone as one without passkeys. Starts on. Turn it off in Hushfeed settings > App.",
+      "description": "Lets you sign in another way, like your password or a code by email or text, when TikTok wants a passkey. Password managers won't hand a passkey to a patched app, so that step can't finish here. With the switch on, TikTok treats your phone as one without passkeys. Starts on. Turn it off in LuxTik settings > App.",
       "category": "Settings",
       "use": true,
       "dependencies": [
@@ -14960,7 +15154,7 @@
     },
     {
       "name": "Skip the splash ad",
-      "description": "Lets you stop the full-screen ad TikTok can show while it starts up. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Lets you stop the full-screen ad TikTok can show while it starts up. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Performance",
       "use": true,
       "dependencies": [
@@ -15009,7 +15203,7 @@
     },
     {
       "name": "Skip update checks",
-      "description": "Lets you stop two background tasks TikTok uses to check for updates, one of them when your phone starts. Some in-app update prompts may stop. Play Store updates still work. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Lets you stop two background tasks TikTok uses to check for updates, one of them when your phone starts. Some in-app update prompts may stop. Play Store updates still work. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Performance",
       "use": true,
       "dependencies": [
@@ -15058,7 +15252,7 @@
     },
     {
       "name": "Smaller text sizes",
-      "description": "Adds three stops below the smallest size on TikTok's own Text size slider, for smaller text and more on screen. Starts off. Turn it on in Hushfeed settings > App, then pick a stop in Settings and privacy > Accessibility > Text size and restart TikTok.",
+      "description": "Adds three stops below the smallest size on TikTok's own Text size slider, for smaller text and more on screen. Starts off. Turn it on in LuxTik settings > App, then pick a stop in Settings and privacy > Accessibility > Text size and restart TikTok.",
       "category": "Interface",
       "use": true,
       "dependencies": [
@@ -15116,7 +15310,7 @@
     },
     {
       "name": "Split activity list",
-      "description": "Shows the Inbox's Activity page as two lists, your newest comments on top and likes below, each scrolling on its own, with a bar between them that swaps them or hides the lower one. Starts off. Turn it on in Hushfeed settings > Inbox.",
+      "description": "Shows the Inbox's Activity page as two lists, your newest comments on top and likes below, each scrolling on its own, with a bar between them that swaps them or hides the lower one. Starts off. Turn it on in LuxTik settings > Inbox.",
       "category": "Inbox",
       "use": true,
       "dependencies": [
@@ -15165,7 +15359,7 @@
     },
     {
       "name": "Stay on the video in full screen",
-      "description": "When a video ends in TikTok's full screen view, it stays on that video instead of moving to the next one. Swiping still moves on. Starts off. Turn it on in Hushfeed settings > Playback.",
+      "description": "When a video ends in TikTok's full screen view, it stays on that video instead of moving to the next one. Swiping still moves on. Starts off. Turn it on in LuxTik settings > Playback.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -15214,7 +15408,7 @@
     },
     {
       "name": "Stop on-device AI profiling",
-      "description": "Lets you stop TikTok's built-in AI engine from starting, so it doesn't get a copy of everything TikTok logs about your use. TikTok works as if the engine weren't there. Starts off. Turn it on in Hushfeed settings > Privacy.",
+      "description": "Lets you stop TikTok's built-in AI engine from starting, so it doesn't get a copy of everything TikTok logs about your use. TikTok works as if the engine weren't there. Starts off. Turn it on in LuxTik settings > Privacy.",
       "category": "Privacy",
       "use": true,
       "dependencies": [
@@ -15263,7 +15457,7 @@
     },
     {
       "name": "Stop recording watch history",
-      "description": "Stops TikTok adding the videos you watch to your Watch history. The catch: your views stop counting, and For You learns less about what you like. Starts off. Turn it on in Hushfeed settings > Privacy. TikTok can see this one.",
+      "description": "Stops TikTok adding the videos you watch to your Watch history. The catch: your views stop counting, and For You learns less about what you like. Starts off. Turn it on in LuxTik settings > Privacy. TikTok can see this one.",
       "category": "Privacy",
       "use": true,
       "dependencies": [
@@ -15312,7 +15506,7 @@
     },
     {
       "name": "Stop saving search history",
-      "description": "Stops TikTok saving your new searches on your phone. Older searches stay until you delete them, and TikTok's servers may keep their own record. Starts off. Turn it on in Hushfeed settings > Privacy.",
+      "description": "Stops TikTok saving your new searches on your phone. Older searches stay until you delete them, and TikTok's servers may keep their own record. Starts off. Turn it on in LuxTik settings > Privacy.",
       "category": "Privacy",
       "use": true,
       "dependencies": [
@@ -15361,7 +15555,7 @@
     },
     {
       "name": "Stop search autoplay",
-      "description": "Stops videos in search results from playing by themselves. Each one shows its cover until you open it, so searching stays quiet. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Stops videos in search results from playing by themselves. Each one shows its cover until you open it, so searching stays quiet. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Search",
       "use": true,
       "dependencies": [
@@ -15410,7 +15604,7 @@
     },
     {
       "name": "Stop video looping",
-      "description": "Stops a video at its end instead of playing it again. Starts off. Turn it on in Hushfeed settings > Playback.",
+      "description": "Stops a video at its end instead of playing it again. Starts off. Turn it on in LuxTik settings > Playback.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -15459,7 +15653,7 @@
     },
     {
       "name": "Story controls",
-      "description": "Lets a story replay when it ends instead of moving on and keeps a photo story on screen until you tap or swipe. It can also show the like count under the like button on someone else's story. Starts off. Turn it on in Hushfeed settings > Playback.",
+      "description": "Lets a story replay when it ends instead of moving on and keeps a photo story on screen until you tap or swipe. It can also show the like count under the like button on someone else's story. Starts off. Turn it on in LuxTik settings > Playback.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -15526,7 +15720,7 @@
     },
     {
       "name": "Subtitle tools",
-      "description": "Lets you make captions bigger, change their background and keep them in clear display, bring back TikTok's captions switch where it's missing, skip the part of a video whose caption has a promo word you list, and save subtitle files with downloaded videos. Starts off. Turn it on in Hushfeed settings > Feed screen, Feed filter for promo words, and Downloads for subtitle files.",
+      "description": "Lets you make captions bigger, change their background and keep them in clear display, bring back TikTok's captions switch where it's missing, skip the part of a video whose caption has a promo word you list, and save subtitle files with downloaded videos. Starts off. Turn it on in LuxTik settings > Feed screen, Feed filter for promo words, and Downloads for subtitle files.",
       "category": "Playback",
       "use": true,
       "dependencies": [
@@ -15712,7 +15906,7 @@
     },
     {
       "name": "Swipe-left controls",
-      "description": "Lets a left swipe on a video open its comments, open the popup that saves it to one of your collections, or do nothing, instead of opening the creator's profile. Starts off. Pick an action in Hushfeed settings > Feed screen.",
+      "description": "Lets a left swipe on a video open its comments, open the popup that saves it to one of your collections, or do nothing, instead of opening the creator's profile. Starts off. Pick an action in LuxTik settings > Feed screen.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -15790,7 +15984,7 @@
     },
     {
       "name": "Translate comments",
-      "description": "Translates comments as they load, using TikTok's own translator, so you don't have to tap Translate on each one. Starts off. Turn it on in Hushfeed settings > Comments, where more rows list languages TikTok's automatic translation should leave alone, keep videos in the language they were made in, pick the language translations come out in, and add TikTok's translate button beside the comment count.",
+      "description": "Translates comments as they load, using TikTok's own translator, so you don't have to tap Translate on each one. Starts off. Turn it on in LuxTik settings > Comments, where more rows list languages TikTok's automatic translation should leave alone, keep videos in the language they were made in, pick the language translations come out in, and add TikTok's translate button beside the comment count.",
       "category": "Comments",
       "use": true,
       "dependencies": [
@@ -16013,7 +16207,7 @@
     },
     {
       "name": "Turn off haptics",
-      "description": "Stops the little vibrations TikTok makes when you tap or hold things. Your keyboard and your phone's own vibrations stay. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Stops the little vibrations TikTok makes when you tap or hold things. Your keyboard and your phone's own vibrations stay. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -16062,7 +16256,7 @@
     },
     {
       "name": "Turn off screen transitions",
-      "description": "Opens and closes TikTok's screens without the sliding animation, so moving around feels quicker. Swipes still follow your finger. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Opens and closes TikTok's screens without the sliding animation, so moving around feels quicker. Swipes still follow your finger. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Interface",
       "use": true,
       "dependencies": [
@@ -16150,7 +16344,7 @@
     },
     {
       "name": "UI scale",
-      "description": "Makes TikTok's whole interface smaller, text and buttons alike, so more fits on screen. Starts at 100%, which changes nothing. Pick a size in Hushfeed settings > App, then restart TikTok.",
+      "description": "Makes TikTok's whole interface smaller, text and buttons alike, so more fits on screen. Starts at 100%, which changes nothing. Pick a size in LuxTik settings > App, then restart TikTok.",
       "category": "Interface",
       "use": true,
       "dependencies": [
@@ -16199,7 +16393,7 @@
     },
     {
       "name": "Use non-personalized search",
-      "description": "Shows search results that aren't tailored to your account. Starts off. Turn it on in Hushfeed settings > App.",
+      "description": "Shows search results that aren't tailored to your account. Starts off. Turn it on in LuxTik settings > App.",
       "category": "Search",
       "use": true,
       "dependencies": [
@@ -16248,7 +16442,7 @@
     },
     {
       "name": "Use system font",
-      "description": "Shows TikTok's text in your phone's own font, in one of 26 fonts that come with Hushfeed or in a .ttf or .otf font file you import, instead of TikTok's, and can use your phone's emoji too. Starts off. Turn it on in Hushfeed settings > App, then restart TikTok.",
+      "description": "Shows TikTok's text in your phone's own font, in one of 26 fonts that come with LuxTik or in a .ttf or .otf font file you import, instead of TikTok's, and can use your phone's emoji too. Starts off. Turn it on in LuxTik settings > App, then restart TikTok.",
       "category": "Interface",
       "use": true,
       "dependencies": [

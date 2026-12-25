@@ -153,6 +153,7 @@ final class StreakMessenger {
 
     /** How a key reads in a message: "@handle", or the group's name. */
     static String labelOf(String key) {
+        if (StreakFriends.isChatKey(key)) return StreakFriends.nameOf(key);
         return isGroupKey(key) ? key.substring(GROUP_PREFIX.length()) : "@" + key;
     }
 
@@ -187,6 +188,10 @@ final class StreakMessenger {
      * friend entered as the Inbox shows them ("Lina 🌸") is found too.
      */
     static Target resolve(Context context, String selfUid, String key) {
+        // LuxTik: found by its streak, so TikTok already said which chat it is.
+        if (StreakFriends.isChatKey(key)) {
+            return new Target(StreakFriends.conversationOf(key), StreakFriends.nameOf(key));
+        }
         if (!isGroupKey(key)) {
             Contact peer = findContact(context, selfUid, key);
             if (peer != null) return new Target(conversationId(selfUid, peer.uid), peer.name);
@@ -615,7 +620,7 @@ final class StreakMessenger {
                 switch (method.getName()) {
                     case "equals": return proxy == arguments[0];
                     case "hashCode": return System.identityHashCode(proxy);
-                    default: return "Hushfeed streak spark listener";
+                    default: return "LuxTik streak spark listener";
                 }
             }
             waiter.heard(arguments == null ? new Object[0] : arguments);

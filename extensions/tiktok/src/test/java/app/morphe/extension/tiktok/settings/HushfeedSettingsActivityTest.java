@@ -63,7 +63,7 @@ public class HushfeedSettingsActivityTest {
         assertEquals(1, shortcuts.size());
         ShortcutInfo shortcut = shortcuts.get(0);
         assertEquals(LauncherSettingsShortcut.ID, shortcut.getId());
-        assertEquals("Open Hushfeed settings", String.valueOf(shortcut.getLongLabel()));
+        assertEquals("Open LuxTik settings", String.valueOf(shortcut.getLongLabel()));
         Intent opens = shortcut.getIntent();
         assertEquals(LauncherSettingsShortcut.ACTION, opens.getAction());
         assertEquals(HushfeedSettingsActivity.class.getName(), opens.getComponent().getClassName());

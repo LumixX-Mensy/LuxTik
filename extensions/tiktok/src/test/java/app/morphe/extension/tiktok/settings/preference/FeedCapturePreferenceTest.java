@@ -78,7 +78,7 @@ public class FeedCapturePreferenceTest {
         try {
             assertTrue(saved.getName(), saved.getName().matches("hushfeed-feed-capture-\\d{8}-\\d{6}(-\\d+)?\\.txt"));
             String text = new String(Files.readAllBytes(saved.toPath()), StandardCharsets.UTF_8);
-            assertTrue(text, text.startsWith("Hushfeed feed capture\nRead this file before you share it."));
+            assertTrue(text, text.startsWith("LuxTik feed capture\nRead this file before you share it."));
         } finally {
             assertTrue(saved.delete());
         }

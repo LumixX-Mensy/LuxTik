@@ -47,7 +47,7 @@ import java.util.List;
 @Config(manifest = Config.NONE, sdk = {29, 30})
 public class MediaCachePendingSweepTest {
     private static final Uri COLLECTION = MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
-    private static final String FOLDER = "Pictures/Hushfeed";
+    private static final String FOLDER = "Pictures/LuxTik";
 
     private Context context;
 

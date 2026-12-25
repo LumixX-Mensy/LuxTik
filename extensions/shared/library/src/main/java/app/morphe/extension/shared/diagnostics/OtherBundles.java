@@ -374,9 +374,9 @@ public final class OtherBundles {
     /** Whose code a class name is, for one stack frame, with the APK's scan when there is one. */
     static String owner(String className, Scan scan) {
         String descriptor = "L" + className.replace('.', '/') + ";";
-        if (isOwn(descriptor)) return "Hushfeed";
+        if (isOwn(descriptor)) return "LuxTik";
         for (String library : OWN_LIBRARIES) {
-            if (className.startsWith(library)) return "Hushfeed";
+            if (className.startsWith(library)) return "LuxTik";
         }
         if (className.startsWith("app.") && className.indexOf('.', 4) > 0) {
             String group = group(descriptor);
@@ -384,7 +384,7 @@ public final class OtherBundles {
             // had and this one renamed, which no list holds. When no bundle in this APK has
             // classes under that name, it was Hushfeed's.
             if (scan != null && scan.failure == null && !scan.packages.containsKey(group) && ownByName(descriptor)) {
-                return "Hushfeed (an earlier build)";
+                return "LuxTik (an earlier build)";
             }
             return "another patch bundle (" + group + ")";
         }

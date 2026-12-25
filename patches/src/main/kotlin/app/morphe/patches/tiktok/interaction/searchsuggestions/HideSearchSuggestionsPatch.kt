@@ -391,7 +391,7 @@ val hideSearchSuggestionsPatch = bytecodePatch(
     name = "Hide search suggestions",
     description = "Hides the searches TikTok suggests before you type, and can hide the " +
         "Popular LIVE list and the search rewards banner. Your own search history stays. Starts " +
-        "off. Turn it on in Hushfeed settings > App.",
+        "off. Turn it on in LuxTik settings > App.",
 ) {
     category("Search")
     dependsOn(settingsPatch, sharedExtensionPatch)

@@ -237,7 +237,7 @@ public class ReleaseNotesTest {
     public void settingNamesLoseTheirBackticks() {
         String shown = ReleaseNotes.text(
                 "## 0.60.0 (date)\n\n* Turn `Hide series` back on.\n", "0.60.0", null);
-        assertEquals("Hushfeed 0.60.0 (date)\n\n• Turn Hide series back on.", shown);
+        assertEquals("LuxTik 0.60.0 (date)\n\n• Turn Hide series back on.", shown);
     }
 
     /**
@@ -279,7 +279,7 @@ public class ReleaseNotesTest {
         assertEquals(label, texts.get(0).getText().toString());
         android.widget.TextView body = texts.get(1);
         assertTrue("the notes are missing: " + body.getText(),
-                body.getText().toString().startsWith("Hushfeed 0.68.0"));
+                body.getText().toString().startsWith("LuxTik 0.68.0"));
         android.text.Spanned notes = (android.text.Spanned) body.getText();
         android.text.style.LocaleSpan[] spans = notes.getSpans(0, notes.length(), android.text.style.LocaleSpan.class);
         assertEquals("the notes are not marked as English for a screen reader", 1, spans.length);
@@ -335,7 +335,7 @@ public class ReleaseNotesTest {
                     .getNextStartedActivity();
             assertNotNull(opened);
             assertEquals(Intent.ACTION_VIEW, opened.getAction());
-            assertEquals("https://github.com/SysAdminDoc/hushfeed/blob/main/CHANGELOG.md", opened.getDataString());
+            assertEquals("https://github.com/LumixX-Mensy/LuxTik/blob/main/CHANGELOG.md", opened.getDataString());
             assertTrue(ReleaseNotes.pending(activity, newest));
             assertFalse(rowRemoved.get());
             assertEquals(null, activity.getSharedPreferences(ReleaseNotes.PREFS_NAME, Context.MODE_PRIVATE)
@@ -433,9 +433,9 @@ public class ReleaseNotesTest {
         String german = "## 0.61.0 (date)\n\n* Neuer.\n";
         java.util.List<ReleaseNotes.Section> shown = ReleaseNotes.sections(english, german, "0.61.0", "0.59.0");
         assertEquals(2, shown.size());
-        assertEquals("Hushfeed 0.61.0 (date)\n\n• Neuer.\n", shown.get(0).text);
+        assertEquals("LuxTik 0.61.0 (date)\n\n• Neuer.\n", shown.get(0).text);
         assertFalse(shown.get(0).english);
-        assertTrue(shown.get(1).text, shown.get(1).text.startsWith("Hushfeed 0.60.0 (date)\n\n• Older."));
+        assertTrue(shown.get(1).text, shown.get(1).text.startsWith("LuxTik 0.60.0 (date)\n\n• Older."));
         assertTrue(shown.get(1).english);
         // The English text the row and the pending check read doesn't change.
         assertTrue(ReleaseNotes.text(english, "0.61.0", "0.59.0").contains("Newer."));
@@ -466,7 +466,7 @@ public class ReleaseNotesTest {
         java.util.List<TextView> texts = dialogTexts(newest, null, null, null);
         assertEquals("a translated release needs no English label", 1, texts.size());
         android.text.Spanned notes = (android.text.Spanned) texts.get(0).getText();
-        assertTrue(notes.toString(), notes.toString().startsWith("Hushfeed " + newest));
+        assertTrue(notes.toString(), notes.toString().startsWith("LuxTik " + newest));
         assertFalse("the German phone got the English notes",
                 notes.toString().equals(ReleaseNotes.text(newest, null)));
         android.text.style.LocaleSpan[] spans = notes.getSpans(0, notes.length(), android.text.style.LocaleSpan.class);
@@ -481,14 +481,14 @@ public class ReleaseNotesTest {
         assertEquals("expected the label, then the notes", 2, texts.size());
         assertEquals("Ein Teil dieser Hinweise ist auf Englisch.", texts.get(0).getText().toString());
         android.text.Spanned notes = (android.text.Spanned) texts.get(1).getText();
-        assertTrue(notes.toString().contains("Hushfeed 0.67.0"));
+        assertTrue(notes.toString().contains("LuxTik 0.67.0"));
         android.text.style.LocaleSpan[] spans = notes.getSpans(0, notes.length(), android.text.style.LocaleSpan.class);
         assertEquals("one run per language", 2, spans.length);
         java.util.Arrays.sort(spans, java.util.Comparator.comparingInt(notes::getSpanStart));
         assertEquals("de", spans[0].getLocale().getLanguage());
         assertEquals(0, notes.getSpanStart(spans[0]));
         assertEquals(java.util.Locale.ENGLISH, spans[1].getLocale());
-        assertEquals(notes.toString().indexOf("Hushfeed 0.67.0"), notes.getSpanStart(spans[1]));
+        assertEquals(notes.toString().indexOf("LuxTik 0.67.0"), notes.getSpanStart(spans[1]));
         assertEquals(notes.length(), notes.getSpanEnd(spans[1]));
     }
 

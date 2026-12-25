@@ -375,7 +375,7 @@ public class GestureActionsTest {
                 assertEquals(value, !"default".equals(value), seek
                         ? GestureActions.onDoubleTap(tapAt(width - 1f, 10f, 9_000L))
                         : GestureActions.onDoubleTap());
-                assertEquals(value + " is Hushfeed's on one gesture and TikTok's on the other",
+                assertEquals(value + " is LuxTik's on one gesture and TikTok's on the other",
                         GestureActions.takesLongPress(value), !"default".equals(value) && !seek);
                 org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
             }
@@ -593,7 +593,7 @@ public class GestureActionsTest {
             assertEquals("every value needs a label to pick it by",
                     choice.getEntryValues().length, choice.getEntries().length);
             assertEquals(L10n.t("Like the video"), String.valueOf(choice.getEntries()[2]));
-            assertTrue("a like is Hushfeed's press, not TikTok's hold", GestureActions.takesLongPress("like"));
+            assertTrue("a like is LuxTik's press, not TikTok's hold", GestureActions.takesLongPress("like"));
             // The edge seek rides on the same patch, so its two controls come with it.
             assertNotNull(screen.findPreference("edge_seek"));
             assertNotNull(screen.findPreference("edge_seek_seconds"));

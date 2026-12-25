@@ -160,7 +160,7 @@ public class CommentExportTest {
         assertEquals("=HYPERLINK(\"x\")", whole.getJSONArray("comments").getJSONObject(0).getString("text"));
         JSONObject cut = new JSONObject(CommentExport.toJson(rows, "2026-10-07T00:00:00Z", true));
         assertEquals(true, cut.getBoolean("truncated"));
-        assertTrue(cut.getString("note"), cut.getString("note").contains("more comments loaded than Hushfeed keeps"));
+        assertTrue(cut.getString("note"), cut.getString("note").contains("more comments loaded than LuxTik keeps"));
     }
 
     @Test public void csvFileLeadsWithAByteOrderMarkAndJsonDoesNot() throws Exception {
@@ -299,7 +299,7 @@ public class CommentExportTest {
         JSONObject cut = new JSONObject(CommentExport.toJson(rows, "2026-11-14T00:00:00Z", true, false));
         assertFalse(cut.getBoolean("replies_complete"));
         assertTrue(cut.getString("note"), cut.getString("note").contains("Some replies couldn't be loaded"));
-        assertTrue(cut.getString("note"), cut.getString("note").contains("more comments loaded than Hushfeed keeps"));
+        assertTrue(cut.getString("note"), cut.getString("note").contains("more comments loaded than LuxTik keeps"));
     }
 
     @Test public void aModelThatCannotBeReadStillExportsAnEmptyRowRatherThanFailing() {

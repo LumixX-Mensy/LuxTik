@@ -199,7 +199,7 @@ public final class VideoStore {
     // file. If a long batch fills the line, its existing background worker takes the next upload.
     private static final ThreadPoolExecutor UPLOADS = new ThreadPoolExecutor(0, 1, 10, TimeUnit.SECONDS,
             new ArrayBlockingQueue<>(3), work -> {
-                Thread thread = new Thread(work, "Hushfeed-WebDAV");
+                Thread thread = new Thread(work, "LuxTik-WebDAV");
                 thread.setDaemon(true);
                 return thread;
             }, new ThreadPoolExecutor.CallerRunsPolicy());

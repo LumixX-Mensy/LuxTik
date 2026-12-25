@@ -134,7 +134,7 @@ class BuildDetailsPatchTest {
 
     @Test fun `provenance keeps exact hashes and distinguishes dirty and legacy bundles`() {
         val first = record("clean")
-        val dirty = manifest().apply { putValue("Hushfeed-Source-Clean", "false"); putValue("Hushfeed-Source-End", "D".repeat(64)) }
+        val dirty = manifest().apply { putValue("LuxTik-Source-Clean", "false"); putValue("LuxTik-Source-End", "D".repeat(64)) }
         val second = record("dirty", facts = dirty)
         assertNotEquals(first.readText(), second.readText())
         assertEquals("false", second.facts()["source_clean"])
@@ -144,8 +144,8 @@ class BuildDetailsPatchTest {
         assertEquals("1.14.2", second.facts()["patcher_applying_engine"])
         val invalid = manifest().apply {
             putValue("Version", "https://SOURCE_SENTINEL.invalid/")
-            putValue("Hushfeed-Source-Commit", "account=SOURCE_SENTINEL")
-            putValue("Hushfeed-Source-End", "bad")
+            putValue("LuxTik-Source-Commit", "account=SOURCE_SENTINEL")
+            putValue("LuxTik-Source-End", "bad")
         }
         val third = record("invalid", facts = invalid)
         assertEquals("unknown", third.facts()["source_clean"])
@@ -316,8 +316,8 @@ class BuildDetailsPatchTest {
 
     private fun manifest() = Attributes().apply {
         putValue("Version", "0.66.0"); putValue("Patcher-Version", "1.14.1")
-        putValue("Hushfeed-Source-Commit", "a".repeat(40)); putValue("Hushfeed-Source-Clean", "true")
-        putValue("Hushfeed-Source-Start", fingerprint); putValue("Hushfeed-Source-End", fingerprint)
+        putValue("LuxTik-Source-Commit", "a".repeat(40)); putValue("LuxTik-Source-Clean", "true")
+        putValue("LuxTik-Source-Start", fingerprint); putValue("LuxTik-Source-End", fingerprint)
     }
 
     private fun File.facts() = readLines().associate { it.substringBefore('=') to it.substringAfter('=') }

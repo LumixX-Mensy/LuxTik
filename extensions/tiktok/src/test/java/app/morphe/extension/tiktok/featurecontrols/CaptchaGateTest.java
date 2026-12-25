@@ -535,14 +535,14 @@ public class CaptchaGateTest {
         PausedProcess.set(true);
         assertFalse(CaptchaGate.shouldHideTuringDialog(null, new VerifyRequest("slide")));
         Shadows.shadowOf(Looper.getMainLooper()).idle();
-        assertEquals("paused, Hushfeed stays quiet", 0, ShadowToast.shownToastCount());
+        assertEquals("paused, LuxTik stays quiet", 0, ShadowToast.shownToastCount());
         PausedProcess.set(false);
 
         assertFalse("the switch is off, so the puzzle shows",
                 CaptchaGate.shouldHideTuringDialog(null, new VerifyRequest("slide")));
         Shadows.shadowOf(Looper.getMainLooper()).idle();
         assertEquals(1, ShadowToast.shownToastCount());
-        assertEquals("Hide CAPTCHA popups in Hushfeed skips these", ShadowToast.getTextOfLatestToast());
+        assertEquals("Hide CAPTCHA popups in LuxTik skips these", ShadowToast.getTextOfLatestToast());
         assertNull("nothing was hidden", CaptchaGate.recentlySuppressedCheckId());
 
         assertFalse(CaptchaGate.shouldHideCaptchaPopup(null, "{\"subtype\":\"slide\"}"));

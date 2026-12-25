@@ -312,12 +312,12 @@ group = "app.morphe"
 
 patches {
     about {
-        name = "Hushfeed"
-        description = "Hushfeed patches for TikTok 48.3.3 and a first few for TikTok Lite 47.8.2, built for Morphe. Fewer accidental taps, less noise, more control over the feed, inbox, comments and downloads."
-        source = "https://github.com/SysAdminDoc/hushfeed"
-        author = "SysAdminDoc"
-        contact = "https://github.com/SysAdminDoc/hushfeed/issues"
-        website = "https://github.com/SysAdminDoc/hushfeed"
+        name = "LuxTik"
+        description = "LuxTik patches for TikTok 48.3.3 and a first few for TikTok Lite 47.8.2, built for Morphe. Fewer accidental taps, less noise, more control over the feed, inbox, comments and downloads."
+        source = "https://github.com/LumixX-Mensy/LuxTik"
+        author = "LumixX-Mensy, built on Hushfeed by SysAdminDoc"
+        contact = "https://github.com/LumixX-Mensy/LuxTik/issues"
+        website = "https://github.com/LumixX-Mensy/LuxTik"
         license = "GNU General Public License v3.0, with additional GPL section 7 requirements"
     }
 }
@@ -994,7 +994,9 @@ tasks {
             // Before the checksum, so what is recorded is what a rebuild will produce.
             BundleRelease.pinBundleTimestamp(releaseBundle, pinnedEpoch, BundleSource.manifestFacts(start, end))
             // Signed before the checksum too: the bundle a release publishes is the signed file.
-            BundleRelease.signBundle(releaseBundle, signingKey.orNull, publicKeyFile.asFile.readText().trim())
+            // LuxTik publishes no signing key yet, so there is no morphe-signing.pub until one is made.
+            BundleRelease.signBundle(releaseBundle, signingKey.orNull,
+                publicKeyFile.asFile.takeIf(File::exists)?.readText()?.trim().orEmpty())
             // Record only at the producer boundary. Standalone verification must not
             // bless a modified bundle by generating its own expected checksum.
             val digest = MessageDigest.getInstance("SHA-256")

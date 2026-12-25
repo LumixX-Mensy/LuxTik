@@ -116,7 +116,7 @@ final class LiveChatLog {
         }
         log.saving = true;
         String contents = text(row.value);
-        if (contents == null || !Utils.runOnOwnThread("Hushfeed-LIVE-chat", () -> log.save(context, contents))) {
+        if (contents == null || !Utils.runOnOwnThread("LuxTik-LIVE-chat", () -> log.save(context, contents))) {
             log.saving = false;
             Utils.showToastShort(L10n.t("Couldn't save this one. Try again."));
         }

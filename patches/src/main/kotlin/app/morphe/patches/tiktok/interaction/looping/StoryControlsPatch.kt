@@ -97,7 +97,7 @@ val storyControlsPatch = bytecodePatch(
     name = "Story controls",
     description = "Lets a story replay when it ends instead of moving on and keeps a photo " +
         "story on screen until you tap or swipe. It can also show the like count under the like " +
-        "button on someone else's story. Starts off. Turn it on in Hushfeed settings > Playback.",
+        "button on someone else's story. Starts off. Turn it on in LuxTik settings > Playback.",
     default = true,
 ) {
     category("Playback")

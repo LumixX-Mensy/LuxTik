@@ -74,7 +74,7 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                             + "screen-time holds stop it. Restart TikTok to apply this.",
                     Settings.AUTO_ADVANCE));
             addPreference(new NumberInputPreference(context, "Auto-advance session limit",
-                    "Zero means no limit. Counts the videos Hushfeed advanced past for you, "
+                    "Zero means no limit. Counts the videos LuxTik advanced past for you, "
                             + "not the ones you swiped yourself, and starts again when the feed "
                             + "is rebuilt or you change this number.",
                     Settings.AUTO_ADVANCE_LIMIT, "%1$s video", "%1$s videos").zeroMeansOff());
@@ -327,13 +327,13 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                     "Takes the Record and Auto tap buttons and Ghost mode's eye off the video and puts "
                             + "them in the menu you get by holding the middle of a LIVE.",
                     Settings.LIVE_BUTTONS_IN_MENU));
-            addPreference(new TogglePreference(context, "Hushfeed menu in a LIVE's share panel",
-                    "Adds a Hushfeed menu row to the panel a LIVE's share button opens. It shows the "
+            addPreference(new TogglePreference(context, "LuxTik menu in a LIVE's share panel",
+                    "Adds a LuxTik menu row to the panel a LIVE's share button opens. It shows the "
                             + "small window's menu over the room, so you can change quality, record or "
                             + "share without leaving full screen.",
                     Settings.LIVE_SHARE_MENU));
             addPreference(new TogglePreference(context, "Share in a LIVE's small window",
-                    "Adds a button to a LIVE's small window that opens Hushfeed's menu or your phone's "
+                    "Adds a button to a LIVE's small window that opens LuxTik's menu or your phone's "
                             + "share sheet while the LIVE keeps playing in the window. Nothing goes to "
                             + "TikTok, so it works with Ghost mode on.",
                     Settings.LIVE_WINDOW_SHARE));
@@ -341,7 +341,7 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                     Settings.LIVE_WINDOW_SHARE_OPENS,
                     app.morphe.extension.tiktok.live.LivePipRecord.OPENS_LABELS,
                     app.morphe.extension.tiktok.live.LivePipRecord.OPENS_VALUES)
-                    .withNote("Hushfeed's menu switches the stream quality, records, copies the host's "
+                    .withNote("LuxTik's menu switches the stream quality, records, copies the host's "
                             + "username, shares the LIVE and sets the recording quality. The share sheet "
                             + "has Record too on Android 14 or later."));
             addPreference(new TogglePreference(context, "LIVE name alerts",
@@ -637,8 +637,8 @@ public final class PlaybackPreferenceCategory extends ConditionalPreferenceCateg
                             + "on videos you open from a profile, search or a sound. Needs Android 8 "
                             + "or later.",
                     Settings.PICTURE_IN_PICTURE));
-            addPreference(new TogglePreference(context, "Hushfeed menu in the small window",
-                    "Puts a button in a video's small window that opens Hushfeed's menu with Save "
+            addPreference(new TogglePreference(context, "LuxTik menu in the small window",
+                    "Puts a button in a video's small window that opens LuxTik's menu with Save "
                             + "video, Copy username and Share. Previous moves into the menu, and Next "
                             + "too while the window is at its smallest. The video keeps playing in the "
                             + "window.",

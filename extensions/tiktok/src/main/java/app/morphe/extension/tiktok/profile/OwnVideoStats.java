@@ -220,7 +220,7 @@ public final class OwnVideoStats {
             if (flushQueued) return;
             flushQueued = true;
         }
-        boolean started = Utils.runOnOwnThread("Hushfeed-video-stats", () -> {
+        boolean started = Utils.runOnOwnThread("LuxTik-video-stats", () -> {
             try {
                 Thread.sleep(FLUSH_DELAY_MS);
             } catch (InterruptedException interrupted) {

@@ -388,7 +388,7 @@ public class LiveWindowMenuTest {
         assertEquals("menu", Settings.LIVE_WINDOW_SHARE_OPENS.defaultValue);
         List<Object> actions = tiktoks();
         LivePipRecord.addTo(actions);
-        assertEquals(List.of("Previous LIVE", "Hushfeed menu", "Next LIVE"), titles(actions));
+        assertEquals(List.of("Previous LIVE", "LuxTik menu", "Next LIVE"), titles(actions));
         assertTrue(((RemoteAction) actions.get(1)).isEnabled());
 
         // #413: the menu kept turning into Stop while a recording ran. It keeps the middle, with
@@ -410,10 +410,10 @@ public class LiveWindowMenuTest {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
         RemoteAction idle = LivePipRecord.shareButton(activity, LivePipRecord.RECORD);
         RemoteAction recording = LivePipRecord.shareButton(activity, LivePipRecord.STOP);
-        assertEquals("Hushfeed menu", idle.getContentDescription().toString());
-        assertEquals("Hushfeed menu", recording.getTitle().toString());
-        assertEquals("Hushfeed menu, recording", recording.getContentDescription().toString());
-        assertEquals("Hushfeed menu, recording",
+        assertEquals("LuxTik menu", idle.getContentDescription().toString());
+        assertEquals("LuxTik menu", recording.getTitle().toString());
+        assertEquals("LuxTik menu, recording", recording.getContentDescription().toString());
+        assertEquals("LuxTik menu, recording",
                 LivePipRecord.shareButton(activity, LivePipRecord.SAVING).getContentDescription().toString());
     }
 
@@ -489,7 +489,7 @@ public class LiveWindowMenuTest {
         LivePipRecord.update(activity);
         assertEquals(1, activity.sent);
         List<RemoteAction> sent = ReflectionHelpers.callInstanceMethod(activity.last, "getActions");
-        assertEquals(List.of("Previous LIVE", "Hushfeed menu", "Next LIVE"), titles(new ArrayList<>(sent)));
+        assertEquals(List.of("Previous LIVE", "LuxTik menu", "Next LIVE"), titles(new ArrayList<>(sent)));
     }
 
     /**
@@ -511,7 +511,7 @@ public class LiveWindowMenuTest {
         Shadows.shadowOf(Looper.getMainLooper()).idle();
         assertEquals(2, activity.sent);
         List<RemoteAction> menu = ReflectionHelpers.callInstanceMethod(activity.last, "getActions");
-        assertEquals(List.of("Previous LIVE", "Hushfeed menu", "Next LIVE"), titles(new ArrayList<>(menu)));
+        assertEquals(List.of("Previous LIVE", "LuxTik menu", "Next LIVE"), titles(new ArrayList<>(menu)));
     }
 
     @Test public void theButtonWithNoRoomInTheWindowSaysToReopenTheLive() {

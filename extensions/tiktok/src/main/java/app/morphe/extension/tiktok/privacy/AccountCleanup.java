@@ -187,7 +187,7 @@ public final class AccountCleanup {
             executor.execute(work);
             return;
         }
-        Thread thread = new Thread(work, "Hushfeed account cleanup");
+        Thread thread = new Thread(work, "LuxTik account cleanup");
         thread.setDaemon(true);
         thread.start();
     }

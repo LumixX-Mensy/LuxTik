@@ -625,9 +625,9 @@ public class Settings extends BaseSettings {
             "startup_message_hidden", "", false, false);
     /**
      * Asks GitHub, once a day when TikTok opens, whether a newer Hushfeed release is out, and shows
-     * a card when it is (#377). The only request Hushfeed makes for itself, so it starts off.
+     * a card when it is (#377). LuxTik starts with it on, so updates reach everyone.
      */
-    public static final BooleanSetting CHECK_FOR_UPDATES = new BooleanSetting("check_for_updates", FALSE);
+    public static final BooleanSetting CHECK_FOR_UPDATES = new BooleanSetting("check_for_updates", TRUE);
     /** When the last update check went out, kept before it does. Not in backups. */
     public static final LongSetting UPDATE_CHECKED_AT = new LongSetting(
             "update_checked_at", 0L, false, false);
@@ -700,6 +700,12 @@ public class Settings extends BaseSettings {
     /** Handles or profile links, separated by commas or lines. */
     public static final StringSetting AUTO_STREAK_RECIPIENT =
             new StringSetting("auto_streak_recipient", "", false, Setting.parent(AUTO_STREAK));
+    /**
+     * LuxTik: also messages everyone TikTok itself counts a streak with, without entering them. On
+     * by default. See StreakFriends.
+     */
+    public static final BooleanSetting AUTO_STREAK_EVERYONE = new BooleanSetting(
+            "auto_streak_everyone", TRUE, false, Setting.parent(AUTO_STREAK));
     /** The time of day to send, in minutes after midnight. Noon leaves room for retries. */
     public static final IntegerSetting AUTO_STREAK_MINUTE = new IntegerSetting(
             "auto_streak_minute", 12 * 60, false, Setting.parent(AUTO_STREAK)).withRange(0, 24 * 60 - 1);
@@ -732,6 +738,18 @@ public class Settings extends BaseSettings {
      */
     public static final BooleanSetting AUTO_STREAK_RANDOM_EACH = new BooleanSetting(
             "auto_streak_random_each", FALSE, false, streakAnd(AUTO_STREAK_RANDOM));
+    /**
+     * LuxTik: how many hours go by between two messages, or 0 for one a day at
+     * {@link #AUTO_STREAK_MINUTE}. Never a full day, so no day is left without a message.
+     */
+    public static final IntegerSetting AUTO_STREAK_INTERVAL = new IntegerSetting(
+            "auto_streak_interval_hours", 22, false, Setting.parent(AUTO_STREAK)).withRange(0, 23);
+    /** LuxTik: sends one of {@link #AUTO_STREAK_EMOJIS}, picked at random each time, as the message. */
+    public static final BooleanSetting AUTO_STREAK_RANDOM_EMOJI = new BooleanSetting(
+            "auto_streak_random_emoji", TRUE, false, Setting.parent(AUTO_STREAK));
+    /** LuxTik: the emojis to pick from, up to ten, separated by spaces. */
+    public static final StringSetting AUTO_STREAK_EMOJIS = new StringSetting(
+            "auto_streak_emojis", "🔥 ❤️ 😂 😎 👋 ✨ 💯 🥰 🙌 😜", false, streakAnd(AUTO_STREAK_RANDOM_EMOJI));
     public static final StringSetting AUTO_STREAK_MESSAGE = new StringSetting(
             "auto_streak_message", "🔥", false, Setting.parent(AUTO_STREAK));
     /**
@@ -1030,6 +1048,11 @@ public class Settings extends BaseSettings {
      */
     public static final BooleanSetting HOLD_HOME_HIDDEN_TABS = new BooleanSetting("hold_home_hidden_tabs", FALSE, true);
     public static final BooleanSetting HOLD_INBOX_READ_RECEIPTS = new BooleanSetting("hold_inbox_read_receipts", TRUE);
+    /**
+     * LuxTik: a held Inbox tab offers to mark every chat as read, with or without the menu above.
+     * The older switch that flips read receipts on that hold keeps it while the menu is off.
+     */
+    public static final BooleanSetting HOLD_INBOX_READ_ALL = new BooleanSetting("hold_inbox_read_all", TRUE);
     public static final BooleanSetting HOLD_PROFILE_SETTINGS = new BooleanSetting("hold_profile_settings", TRUE);
     public static final BooleanSetting HOLD_PROFILE_WATCH_HISTORY = new BooleanSetting("hold_profile_watch_history", TRUE);
     public static final BooleanSetting HOLD_PROFILE_ACTIVITY_CENTER = new BooleanSetting("hold_profile_activity_center", TRUE);
@@ -2314,6 +2337,13 @@ public class Settings extends BaseSettings {
      */
     public static final BooleanSetting SHOW_SEEN_TIMES =
             new BooleanSetting("show_seen_times", FALSE);
+    /** LuxTik: says when somebody read the last message you sent them. See ReadAlerts. */
+    public static final BooleanSetting READ_ALERTS = new BooleanSetting("read_alerts", FALSE);
+    /**
+     * LuxTik: raises how many people one share can go to. TikTok reads the number as it starts. See
+     * ShareMorePeople.
+     */
+    public static final BooleanSetting SHARE_MORE_PEOPLE = new BooleanSetting("share_more_people", TRUE, true);
     /**
      * Keeps a chat you scrolled up in where it is when TikTok would move it to the newest message
      * on its own, like coming back from a video or sending a reply. Read on each change to the

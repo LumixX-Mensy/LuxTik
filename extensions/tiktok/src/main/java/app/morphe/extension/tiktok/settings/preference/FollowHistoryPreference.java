@@ -161,7 +161,7 @@ public final class FollowHistoryPreference extends Preference {
         boolean first = owner != null && FollowHistory.summary(owner).empty();
         SettingsActionBanner.showProgress(window, FollowListExportPreference.progressText(window, Kind.FOLLOWERS, 0),
                 L10n.t(window, "Stop"), STOP, true);
-        boolean started = Utils.runOnOwnThread("Hushfeed-follow-history", () -> {
+        boolean started = Utils.runOnOwnThread("LuxTik-follow-history", () -> {
             String notice;
             boolean reopen = false;
             try {
@@ -220,7 +220,7 @@ public final class FollowHistoryPreference extends Preference {
         Context app = window.getApplicationContext() != null ? window.getApplicationContext() : window;
         WeakReference<Context> shown = new WeakReference<>(window);
         String handle = SignedInUser.handle();
-        boolean started = Utils.runOnOwnThread("Hushfeed-follow-history-save", () -> {
+        boolean started = Utils.runOnOwnThread("LuxTik-follow-history-save", () -> {
             String message;
             try {
                 int count = FollowHistory.size(owner);

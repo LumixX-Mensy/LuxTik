@@ -123,7 +123,7 @@ public class HushfeedLanguageTest {
         }
         language().save("de");
         assertEquals("Español", L10n.t(context, "Español"));
-        assertEquals("Hushfeed-Sprache", L10n.t(context, "Hushfeed language"));
+        assertEquals("LuxTik-Sprache", L10n.t(context, "LuxTik language"));
     }
 
     @Test public void theHomePageOffersTheChoiceAndRebuildsOnAPick() throws Exception {
@@ -136,9 +136,9 @@ public class HushfeedLanguageTest {
             Shadows.shadowOf(Looper.getMainLooper()).idle();
 
             Preference row = home.findPreference("hushfeed_language");
-            assertNotNull("the home page has no Hushfeed language row", row);
+            assertNotNull("the home page has no LuxTik language row", row);
             ChoicePreference choice = (ChoicePreference) row;
-            assertEquals("Hushfeed language", String.valueOf(choice.getTitle()));
+            assertEquals("LuxTik language", String.valueOf(choice.getTitle()));
             assertArrayEquals(pick("PICK_VALUES"), choice.getEntryValues());
             assertArrayEquals(pick("PICK_LABELS"), choice.getEntries());
             assertNotNull("the row has no icon beside Settings theme's", choice.getIcon());

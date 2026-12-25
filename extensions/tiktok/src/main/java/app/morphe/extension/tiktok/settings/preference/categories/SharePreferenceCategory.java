@@ -27,7 +27,8 @@ public final class SharePreferenceCategory extends ConditionalPreferenceCategory
 
     /** Whether this page has anything on it. The row into it asks the same question. */
     public static boolean isAvailable() {
-        return SettingsStatus.shareSheetEnabled || SettingsStatus.duetStitchEnabled;
+        return SettingsStatus.shareSheetEnabled || SettingsStatus.duetStitchEnabled
+                || SettingsStatus.shareMorePeopleEnabled;
     }
 
     @Override
@@ -37,6 +38,15 @@ public final class SharePreferenceCategory extends ConditionalPreferenceCategory
 
     @Override
     public void addPreferences(Context context) {
+        if (SettingsStatus.shareMorePeopleEnabled) {
+            addPreference(new TogglePreference(
+                    context,
+                    "Share with more people at once",
+                    "Pick up to 50 people for one share. TikTok stops at about 10. Sending to a lot of people "
+                            + "often can make TikTok limit your account for a while.",
+                    Settings.SHARE_MORE_PEOPLE
+            ));
+        }
         if (SettingsStatus.shareSheetEnabled) {
             addPreference(new TogglePreference(context, "Hide sharing apps", "Hide the Share via row.", Settings.HIDE_SHARE_CHANNELS));
             addPreference(new TogglePreference(

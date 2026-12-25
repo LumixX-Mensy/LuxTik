@@ -740,7 +740,7 @@ public final class RememberClearDisplayPatch {
         // Before TikTok handles it, ours included: what the faded Clear display keeps (#84).
         if ((Boolean) clear) VideoOverlayHider.beforeClearDisplay(event);
         Logger.printDebug(() -> "Clear display event: type " + type + ", clear " + clear
-                + (event == nativeEvent ? ", posted by Hushfeed" : ""));
+                + (event == nativeEvent ? ", posted by LuxTik" : ""));
         if (event == nativeEvent) return;
         if ((Boolean) clear) endPageHold();
         if (clearNow != (Boolean) clear) {

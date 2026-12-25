@@ -57,7 +57,7 @@ public final class GateReportExport {
             Utils.showToastShort(L10n.t("The last report is still being saved"));
             return;
         }
-        boolean started = Utils.runOnOwnThread("Hushfeed-gate-report", () -> {
+        boolean started = Utils.runOnOwnThread("LuxTik-gate-report", () -> {
             try {
                 Utils.showToastLong(L10n.f("Report saved to %1$s", write(app, report)));
             } catch (IOException | RuntimeException error) {
@@ -76,7 +76,7 @@ public final class GateReportExport {
     }
 
     /** The folder under Download the report lands in, spelt the way a file manager shows it. */
-    static final String FOLDER = "Download/Hushfeed";
+    static final String FOLDER = "Download/LuxTik";
 
     /**
      * A name two reports a second apart can be told apart by, the way the settings backup and the
@@ -102,7 +102,7 @@ public final class GateReportExport {
 
     public static String writeLiveChat(Context context, String report, String owner) throws IOException {
         if (owner == null || report.isEmpty()) throw new IOException("Missing chat");
-        String name = "Hushfeed-LIVE-" + LogBufferManager.fileTimestamp() + ".txt";
+        String name = "LuxTik-LIVE-" + LogBufferManager.fileTimestamp() + ".txt";
         return write(context, report, name, "text/plain", owner);
     }
 

@@ -208,7 +208,7 @@ public class ShortcutBottomTabTest {
 
         PausedProcess.set(true);
         layoutPass();
-        assertEquals("a paused Hushfeed kept the button", 3, bar.getChildCount());
+        assertEquals("a paused LuxTik kept the button", 3, bar.getChildCount());
         PausedProcess.set(false);
         layoutPass();
         assertEquals(4, bar.getChildCount());

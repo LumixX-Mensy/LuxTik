@@ -156,7 +156,7 @@ public class DeviceIdentityTest {
 
         int removed = DeviceIdentity.wipe(data);
 
-        for (File file : kept) assertTrue("the wipe took Hushfeed's " + file, file.isFile());
+        for (File file : kept) assertTrue("the wipe took LuxTik's " + file, file.isFile());
         for (File file : taken) assertFalse("the wipe left TikTok's " + file, file.exists());
         assertFalse("TikTok's directories go whole", new File(data, "files/keva").exists());
         assertFalse(new File(data, "app_webview").exists());

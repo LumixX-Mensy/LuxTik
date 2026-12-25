@@ -374,7 +374,7 @@ public final class CaptchaGate {
     private static void pointToTheSetting(String checkId) {
         if (!pointedThisSession.compareAndSet(false, true)) return;
         Logger.printInfo(() -> "Named Hide CAPTCHA popups on browsing check " + checkId);
-        Utils.showToastLong(L10n.t("Hide CAPTCHA popups in Hushfeed skips these"));
+        Utils.showToastLong(L10n.t("Hide CAPTCHA popups in LuxTik skips these"));
     }
 
     /**

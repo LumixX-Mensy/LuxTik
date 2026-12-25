@@ -57,7 +57,7 @@ public final class StreakCardVideo {
             encoder.write(staged);
             if (staged.length() == 0) throw new IOException("The streak video has no frames");
             return MediaFileWriter.publish(app, staged, "Streak_" + System.currentTimeMillis() + ".mp4",
-                    "video/mp4", Environment.DIRECTORY_MOVIES + "/Hushfeed", true);
+                    "video/mp4", Environment.DIRECTORY_MOVIES + "/LuxTik", true);
         } finally {
             if (!MediaCache.delete(staged)) Logger.printInfo(() -> "Could not remove the temporary streak video");
         }

@@ -158,11 +158,11 @@ public class FeedPresetsTest {
     }
 
     @Test public void aFileThatIsntAPresetSaysWhy() throws Exception {
-        assertRefused("{\"format\":\"hushfeed-settings\",\"settings\":{}}", "That file isn't a Hushfeed preset");
-        assertRefused("not json", "That file isn't a Hushfeed preset");
+        assertRefused("{\"format\":\"hushfeed-settings\",\"settings\":{}}", "That file isn't a LuxTik preset");
+        assertRefused("not json", "That file isn't a LuxTik preset");
         assertRefused(new JSONObject().put("format", FeedPresets.FORMAT).put("schema", 2)
                         .put("settings", new JSONObject().put(Settings.HIDE_SHOP.key, true)).toString(),
-                "That preset is from a newer Hushfeed. Update Hushfeed, then import it again.");
+                "That preset is from a newer LuxTik. Update LuxTik, then import it again.");
         assertRefused(new JSONObject().put("format", FeedPresets.FORMAT)
                         .put("settings", new JSONObject().put(Settings.SIM_SPOOF.key, true)).toString(),
                 "Nothing in that preset can be changed here");

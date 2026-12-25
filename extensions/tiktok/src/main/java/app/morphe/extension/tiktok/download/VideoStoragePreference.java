@@ -57,8 +57,8 @@ public final class VideoStoragePreference extends Preference {
         boolean enabled = vault ? store.locked() : !store.destination().isEmpty();
         setTitle(vault ? L10n.t(context, "Locked vault") : L10n.t(context, "Upload to WebDAV"));
         setSummary((enabled ? L10n.t(context, "On") : L10n.t(context, "Off")) + "\n" + (vault
-                ? L10n.t(context, "Encrypt Hushfeed videos here instead of saving to the gallery or WebDAV. LIVE recordings stay in the gallery. Export before uninstalling.")
-                : L10n.t(context, "Upload new gallery videos saved by Hushfeed to an HTTPS folder. Temporary failures get two retries.")));
+                ? L10n.t(context, "Encrypt LuxTik videos here instead of saving to the gallery or WebDAV. LIVE recordings stay in the gallery. Export before uninstalling.")
+                : L10n.t(context, "Upload new gallery videos saved by LuxTik to an HTTPS folder. Temporary failures get two retries.")));
     }
 
     private static EditText credentialInput(LinearLayout page, String hint, int type) {
@@ -119,7 +119,7 @@ public final class VideoStoragePreference extends Preference {
 
     private void change(Change task) {
         setEnabled(false);
-        if (!Utils.runOnOwnThread("Hushfeed-video-storage", () -> {
+        if (!Utils.runOnOwnThread("LuxTik-video-storage", () -> {
             try {
                 task.run();
                 Utils.runOnMainThread(() -> finish(true));
@@ -143,7 +143,7 @@ public final class VideoStoragePreference extends Preference {
         Context context = getContext();
         if (SettingsUi.dialogOpen(getKey(), context)) return;
         setEnabled(false);
-        if (!Utils.runOnOwnThread("Hushfeed-vault-list", () -> {
+        if (!Utils.runOnOwnThread("LuxTik-vault-list", () -> {
             try {
                 File[] entries = store.entries();
                 String[] labels = new String[entries.length];
@@ -235,7 +235,7 @@ public final class VideoStoragePreference extends Preference {
             leave();
             if (result != Activity.RESULT_OK || selected == null || owner == null) return;
             Context app = owner.getApplicationContext();
-            if (!Utils.runOnOwnThread("Hushfeed-vault-export", () -> {
+            if (!Utils.runOnOwnThread("LuxTik-vault-export", () -> {
                 try {
                     boolean copied = VideoStore.on(app).export(selected, result, (file, name) ->
                             MediaFileWriter.publishForResult(app, file, name, "video/mp4",

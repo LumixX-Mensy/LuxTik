@@ -314,7 +314,7 @@ public class PictureInPictureTest {
         List<RemoteAction> three = PictureInPicture.actions(activity, true, true, true, true, 3);
         assertEquals(3, three.size());
         assertEquals(PictureInPicture.ACTION_MENU, sentBy(three.get(0)).getAction());
-        assertEquals("Hushfeed menu", three.get(0).getTitle().toString());
+        assertEquals("LuxTik menu", three.get(0).getTitle().toString());
         assertTrue("the menu button carries the token", PictureInPicture.fromTheButton(sentBy(three.get(0))));
         assertEquals(PictureInPicture.ACTION_TOGGLE, sentBy(three.get(1)).getAction());
         assertEquals(PictureInPicture.ACTION_NEXT, sentBy(three.get(2)).getAction());

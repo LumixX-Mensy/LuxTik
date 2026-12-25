@@ -278,7 +278,7 @@ public class StoryLikeCountTest {
         StoryLikeCount.onBound(button, new VideoItemParams(new Story(new Stats(0), "7004")));
         frame();
         settle();
-        assertEquals("Hushfeed paused", 0, requests());
+        assertEquals("LuxTik paused", 0, requests());
         assertEquals(View.GONE, label().getVisibility());
     }
 

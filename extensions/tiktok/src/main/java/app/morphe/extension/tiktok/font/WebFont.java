@@ -40,8 +40,8 @@ import app.morphe.extension.tiktok.settings.Settings;
 public final class WebFont {
     private static final String HOOK_FAMILY = "web font";
     static final String STYLE_ID = "hushfeed-font";
-    static final String IMPORTED_FAMILY = "Hushfeed imported";
-    static final String PICKED_FAMILY = "Hushfeed picked";
+    static final String IMPORTED_FAMILY = "LuxTik imported";
+    static final String PICKED_FAMILY = "LuxTik picked";
     static final long MAX_INLINE_BYTES = 2L * 1024 * 1024;
 
     /** Every text element, leaving SVG and icon glyph elements in the page's own font. */

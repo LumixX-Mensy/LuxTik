@@ -59,13 +59,13 @@ public class FollowListExportPreferenceTest {
 
     @Test public void theNoticeSaysHowManyWereSavedWhereAndWhetherTheFileIsPartial() {
         Context context = context();
-        String where = "Download/Hushfeed/f.csv";
-        assertEquals("Saved one account to Download/Hushfeed/f.csv",
+        String where = "Download/LuxTik/f.csv";
+        assertEquals("Saved one account to Download/LuxTik/f.csv",
                 FollowListExportPreference.message(context, result(1, false, "{\"status_code\":0,\"followers\":[],\"has_more\":false}"), where));
-        assertEquals("Saved 3 accounts to Download/Hushfeed/f.csv\n"
+        assertEquals("Saved 3 accounts to Download/LuxTik/f.csv\n"
                         + "It stopped before the end of the list, so the file is partial.",
                 FollowListExportPreference.message(context, result(3, true, null), where));
-        assertEquals("Saved 2 accounts to Download/Hushfeed/f.csv\n"
+        assertEquals("Saved 2 accounts to Download/LuxTik/f.csv\n"
                         + "TikTok stopped answering before the end of the list, so the file is partial.",
                 FollowListExportPreference.message(context, result(2, false, "{\"status_code\":8}"), where));
     }

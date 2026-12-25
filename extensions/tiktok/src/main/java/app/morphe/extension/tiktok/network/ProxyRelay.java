@@ -52,7 +52,7 @@ import java.util.concurrent.atomic.AtomicLong;
  * domain TikTok starts using shows up in a debug log.
  */
 final class ProxyRelay {
-    private static final String THREAD_NAME = "Hushfeed proxy relay";
+    private static final String THREAD_NAME = "LuxTik proxy relay";
     private static final long THREAD_STACK_BYTES = 128 * 1024L;
     private static final int BACKLOG = 64;
     /**

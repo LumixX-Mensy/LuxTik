@@ -444,7 +444,7 @@ val commentSheetHeightPatch = bytecodePatch(
     name = "Open the comments at full height",
     description = "Opens the comment sheet at the full height of the screen instead of part " +
         "way up, or at a height you pick from 40 to 90 percent of it. Starts off. Turn it on in " +
-        "Hushfeed settings > Comments.",
+        "LuxTik settings > Comments.",
 ) {
     category("Comments")
     dependsOn(settingsPatch, sharedExtensionPatch)

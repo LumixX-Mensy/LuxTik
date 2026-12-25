@@ -45,6 +45,6 @@ public class OppoPushTest {
     @Test
     public void pauseLeavesOppoPushToTikTok() {
         PausedProcess.set(true);
-        assertFalse("a paused Hushfeed still skipped OPPO's push", OppoPush.skipOppoPush());
+        assertFalse("a paused LuxTik still skipped OPPO's push", OppoPush.skipOppoPush());
     }
 }

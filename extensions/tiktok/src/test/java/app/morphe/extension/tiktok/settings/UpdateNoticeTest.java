@@ -161,13 +161,13 @@ public class UpdateNoticeTest {
         try (ActivityController<Activity> controller = screen()) {
             assertTrue(open(controller.get(), "0.81.0"));
             assertEquals("one request, naming Hushfeed and its version",
-                    List.of("Hushfeed/0.81.0"), asked);
+                    List.of("LuxTik/0.81.0"), asked);
             assertEquals("the try is kept", now, (long) Settings.UPDATE_CHECKED_AT.get());
 
             AlertDialog card = ShadowAlertDialog.getLatestAlertDialog();
             assertNotNull("no card for a newer release", card);
             assertTrue(card.isShowing());
-            assertEquals("Hushfeed v0.82.0 is out", String.valueOf(shadowOf(card).getTitle()));
+            assertEquals("LuxTik v0.82.0 is out", String.valueOf(shadowOf(card).getTitle()));
             assertEquals("You have 0.81.0. Update the patches in Morphe Manager, then patch TikTok again.",
                     String.valueOf(shadowOf(card).getMessage()));
             assertEquals("Update", card.getButton(AlertDialog.BUTTON_POSITIVE).getText().toString());
@@ -263,7 +263,7 @@ public class UpdateNoticeTest {
             assertTrue(open(activity, "0.81.0"));
             AlertDialog next = ShadowAlertDialog.getLatestAlertDialog();
             assertNotNull("a newer release than the dismissed one stayed away", next);
-            assertEquals("Hushfeed v0.83.0 is out", String.valueOf(shadowOf(next).getTitle()));
+            assertEquals("LuxTik v0.83.0 is out", String.valueOf(shadowOf(next).getTitle()));
         }
     }
 
@@ -303,14 +303,14 @@ public class UpdateNoticeTest {
             // Robolectric only refuses an activity it can't resolve once it's asked to.
             shadowOf(activity.getApplication()).checkActivities(true);
             Intent page = new Intent(Intent.ACTION_VIEW,
-                    Uri.parse("https://github.com/SysAdminDoc/HushFeed/releases/tag/v0.82.0"));
+                    Uri.parse("https://github.com/LumixX-Mensy/LuxTik/releases/tag/v0.82.0"));
             ResolveInfo browser = new ResolveInfo();
             browser.activityInfo = new ActivityInfo();
             browser.activityInfo.packageName = "com.example.browser";
             browser.activityInfo.name = "com.example.browser.Main";
             shadowOf(activity.getPackageManager()).addResolveInfoForIntent(page, browser);
 
-            UpdateNotice.openUpdate(activity, "v0.82.0");
+            UpdateNotice.openUpdate(activity, "v0.82.0", false);
 
             Intent sent = shadowOf(activity).getNextStartedActivity();
             assertNotNull("no release page either", sent);
@@ -404,5 +404,43 @@ public class UpdateNoticeTest {
         } catch (IOException expected) {
             // The whole answer is refused, not cut short and parsed.
         }
+    }
+
+    private static String withFile(String name, String state) {
+        return "{\"tag_name\":\"v0.82.0\",\"assets\":[{\"name\":\"patches-0.82.0.mpp\",\"state\":\"uploaded\"},"
+                + "{\"name\":\"" + name + "\",\"state\":\"" + state + "\"}]}";
+    }
+
+    @Test public void onlyThisReleasesOwnFinishedApkCounts() {
+        assertTrue(UpdateNotice.hasReadyApk(withFile("LuxTik-0.82.0.apk", "uploaded"), "v0.82.0"));
+        assertFalse("still uploading", UpdateNotice.hasReadyApk(withFile("LuxTik-0.82.0.apk", "starter"), "v0.82.0"));
+        assertFalse("another version", UpdateNotice.hasReadyApk(withFile("LuxTik-0.81.0.apk", "uploaded"), "v0.82.0"));
+        assertFalse(UpdateNotice.hasReadyApk(latest, "v0.82.0"));
+        assertFalse(UpdateNotice.hasReadyApk("not json", "v0.82.0"));
+        assertFalse(UpdateNotice.hasReadyApk(null, "v0.82.0"));
+    }
+
+    @Test public void aReadyApkIsDownloadedFromLuxTiksOwnRelease() throws Exception {
+        latest = withFile("LuxTik-0.82.0.apk", "uploaded");
+        try (ActivityController<Activity> controller = screen()) {
+            Activity activity = controller.get();
+            assertTrue(open(activity, "0.81.0"));
+            AlertDialog card = ShadowAlertDialog.getLatestAlertDialog();
+            assertNotNull(card);
+            assertEquals("You have 0.81.0. Update downloads the new LuxTik. When it's done, open the file to "
+                    + "install it over this one. Your account and settings stay.",
+                    String.valueOf(shadowOf(card).getMessage()));
+            card.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+            shadowOf(Looper.getMainLooper()).idle();
+            Intent sent = shadowOf(activity).getNextStartedActivity();
+            assertNotNull("Update opened nothing", sent);
+            assertEquals(Intent.ACTION_VIEW, sent.getAction());
+            assertEquals("https://github.com/LumixX-Mensy/LuxTik/releases/download/v0.82.0/LuxTik-0.82.0.apk",
+                    sent.getDataString());
+        }
+    }
+
+    @Test public void luxTikChecksForUpdatesFromTheStart() {
+        assertTrue(Settings.CHECK_FOR_UPDATES.defaultValue);
     }
 }

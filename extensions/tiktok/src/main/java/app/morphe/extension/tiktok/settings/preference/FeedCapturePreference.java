@@ -75,7 +75,7 @@ public final class FeedCapturePreference extends Preference implements Immediate
         }
         Context application = context.getApplicationContext();
         Context app = application == null ? context : application;
-        boolean started = Utils.runOnOwnThread("Hushfeed-feed-capture", () -> {
+        boolean started = Utils.runOnOwnThread("LuxTik-feed-capture", () -> {
             try {
                 String saved = GateReportExport.write(app, recording.text(), fileName(), "text/plain");
                 if (unsaved == recording) unsaved = null;

@@ -224,7 +224,7 @@ public class SoundPageButtonsTest {
         assertEquals(View.VISIBLE, page.back.getVisibility());
         assertEquals("Save is in the header's row of buttons", View.VISIBLE, page.save.getVisibility());
         assertEquals("A button in the list of videos stays", View.VISIBLE, page.inList.getVisibility());
-        assertEquals("Hushfeed's own row stays", View.VISIBLE, page.ours.getVisibility());
+        assertEquals("LuxTik's own row stays", View.VISIBLE, page.ours.getVisibility());
         assertEquals("Plain text isn't a button", View.VISIBLE, page.caption.getVisibility());
     }
 

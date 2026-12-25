@@ -71,7 +71,7 @@ public class StreakCardVideoTest {
         });
         assertFalse(staged[0].exists());
         assertTrue(name.endsWith(".mp4"));
-        File gallery = new File(Environment.getExternalStorageDirectory(), "Movies/Hushfeed");
+        File gallery = new File(Environment.getExternalStorageDirectory(), "Movies/LuxTik");
         assertArrayEquals(encoded, Files.readAllBytes(new File(gallery, name).toPath()));
     }
 }

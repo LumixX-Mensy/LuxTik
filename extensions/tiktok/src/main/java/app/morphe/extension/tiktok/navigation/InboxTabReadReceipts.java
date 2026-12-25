@@ -51,7 +51,7 @@ public final class InboxTabReadReceipts {
             Haptics.performHapticFeedback(view, HapticFeedbackConstants.LONG_PRESS);
             // The menu picked for this tab (#762) comes first.
             if (TabHoldMenu.show(TabHoldMenu.Tab.INBOX)) return true;
-            if (!Settings.INBOX_TAB_FLIPS_READ_RECEIPTS.get()) return false;
+            if (!Settings.INBOX_TAB_FLIPS_READ_RECEIPTS.get() || !SettingsStatus.hideReadReceiptsEnabled) return false;
             flip(view);
         } catch (Throwable error) {
             Logger.printException(() -> "Could not flip Hide read receipts from the Inbox tab", error);
@@ -76,8 +76,8 @@ public final class InboxTabReadReceipts {
         try {
             View current = attached.get();
             // Off, or the patch for the receipts isn't in this build: the tab isn't even looked up.
-            if (!(Settings.INBOX_TAB_FLIPS_READ_RECEIPTS.get() || TabHoldMenu.isOn(TabHoldMenu.Tab.INBOX))
-                    || !SettingsStatus.hideReadReceiptsEnabled) {
+            if (!(Settings.INBOX_TAB_FLIPS_READ_RECEIPTS.get() && SettingsStatus.hideReadReceiptsEnabled
+                    || TabHoldMenu.isOn(TabHoldMenu.Tab.INBOX))) {
                 if (current != null) giveBack(current);
                 return;
             }

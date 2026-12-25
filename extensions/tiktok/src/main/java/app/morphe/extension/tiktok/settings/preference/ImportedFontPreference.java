@@ -410,7 +410,7 @@ public final class ImportedFontPreference extends Preference {
         if (builtIn) {
             setEnabled(!BUSY.get());
             setSummary(BUSY.get() ? L10n.t(context, "Reading the font file") : L10n.f(context,
-                    "Pick one of %1$s fonts that come with Hushfeed. Each is shown in its own style.",
+                    "Pick one of %1$s fonts that come with LuxTik. Each is shown in its own style.",
                     NumberFormat.getInstance().format(BuiltInFonts.names(context).size())));
             return;
         }

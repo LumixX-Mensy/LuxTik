@@ -301,6 +301,10 @@ android {
             // through and spent ten minutes collecting garbage before it died. A fresh worker
             // every hundred classes holds half as many, whatever the suite grows to.
             it.forkEvery = 100
+            // LuxTik: -PtestForks=3 runs that many workers at once.
+            it.maxParallelForks = providers.gradleProperty("testForks").orNull?.toInt() ?: 1
+            // LuxTik: Robolectric's native code can't open its files under a path with Cyrillic letters.
+            providers.environmentVariable("LUXTIK_TEST_TMP").orNull?.let { dir -> it.systemProperty("java.io.tmpdir", dir) }
             // The translation tables are read from disk at run time, by the test that compares
             // them against the generated table. Without this Gradle sees no input change when a
             // table is edited, calls the task up to date, and the comparison never runs.

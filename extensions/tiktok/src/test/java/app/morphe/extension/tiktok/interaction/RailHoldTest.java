@@ -149,7 +149,7 @@ public class RailHoldTest {
         Object[] reasons = reason.getEnumConstants();
         try {
             pauseNow.invoke(null, reasons[reasons.length - 1]);
-            assertFalse("a paused Hushfeed changed TikTok's answer", RailHold.likeChecksPress(0));
+            assertFalse("a paused LuxTik changed TikTok's answer", RailHold.likeChecksPress(0));
             assertTrue(RailHold.likeChecksPress(1));
         } finally {
             resume.invoke(null);
@@ -256,7 +256,7 @@ public class RailHoldTest {
         GestureActions.registerLikeView(owner, video.top);
         PausedProcess.set(true);
         try {
-            assertTrue("a paused Hushfeed changed TikTok's answer", video.holdsAt(1075));
+            assertTrue("a paused LuxTik changed TikTok's answer", video.holdsAt(1075));
         } finally {
             PausedProcess.set(false);
         }
@@ -636,12 +636,12 @@ public class RailHoldTest {
             RailHold.favoritesBound(favorites);
             assertFalse("the button takes long presses as it did before", favorites.isLongClickable());
             ShadowToast.reset();
-            assertFalse("and a long press saves nothing of Hushfeed's", favorites.performLongClick());
+            assertFalse("and a long press saves nothing of LuxTik's", favorites.performLongClick());
             assertNull(ShadowToast.getTextOfLatestToast());
 
             View tikToks = button();
             RailHold.favoritesBound(tikToks);
-            assertTrue("a button Hushfeed never touched keeps its own", tikToks.isLongClickable());
+            assertTrue("a button LuxTik never touched keeps its own", tikToks.isLongClickable());
         } finally {
             SettingsStatus.advancedDownloadsEnabled = wasEnabled;
         }
@@ -658,7 +658,7 @@ public class RailHoldTest {
     @Test public void theSwitchesGreyOutWhereTikToksHoldCantStart() {
         assertTrue(Settings.RAIL_HOLD_COMMENT.isAvailable());
         Settings.LONG_PRESS_ACTION.save("comments");
-        assertFalse("the long press is Hushfeed's", Settings.RAIL_HOLD_COMMENT.isAvailable());
+        assertFalse("the long press is LuxTik's", Settings.RAIL_HOLD_COMMENT.isAvailable());
         assertFalse(Settings.RAIL_HOLD_SHARE.isAvailable());
         assertFalse(Settings.RAIL_HOLD_FAVORITES.isAvailable());
         Settings.LONG_PRESS_ACTION.save("default");

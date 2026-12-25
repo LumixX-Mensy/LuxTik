@@ -289,15 +289,15 @@ public class SettingsSearchQueryTest {
 
     @Test public void theAboutRowIsFoundByItsNameAndByWhatItSays() throws Exception {
         // The row sits on the master menu, which the index never walked, and had no key besides,
-        // so "hushfeed" and "version" both answered "No matching settings" on a phone whose
+        // so "luxtik" and "version" both answered "No matching settings" on a phone whose
         // About row showed the version. The summary is what carries it, so the summary is the
         // half that has to match.
         TikTokPreferenceFragment search = attachSearch();
 
         assertTrue("the About row is not indexed by its name",
-                search(search, "hushfeed").contains("Hushfeed"));
+                search(search, "luxtik").contains("LuxTik"));
         assertTrue("the About row's summary is not searched",
-                search(search, "github").contains("Hushfeed"));
+                search(search, "github").contains("LuxTik"));
     }
 
     /**
@@ -308,10 +308,10 @@ public class SettingsSearchQueryTest {
     @Test public void handIndexedRowsAreFoundAndNameTheirPage() throws Exception {
         TikTokPreferenceFragment search = attachSearch();
         assertTrue("Build details is not indexed", search(search, "build details").contains("Build details"));
-        assertEquals("About Hushfeed", category(search, "Build details"));
-        assertEquals("About Hushfeed", category(search, "Hushfeed"));
+        assertEquals("About LuxTik", category(search, "Build details"));
+        assertEquals("About LuxTik", category(search, "LuxTik"));
         // Pause sits on Pause and diagnostics, so its line names that page.
-        assertEquals("Pause and diagnostics", category(search, "Pause Hushfeed"));
+        assertEquals("Pause and diagnostics", category(search, "Pause LuxTik"));
     }
 
     /**
@@ -364,7 +364,7 @@ public class SettingsSearchQueryTest {
             TikTokPreferenceFragment search = attachSearch();
             assertTrue("What's new is not indexed while pending",
                     search(search, "release notes").contains("What's new"));
-            assertEquals("About Hushfeed", category(search, "What's new"));
+            assertEquals("About LuxTik", category(search, "What's new"));
 
             Preference result = null;
             PreferenceScreen screen = search.getPreferenceScreen();

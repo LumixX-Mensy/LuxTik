@@ -1289,7 +1289,7 @@ public final class VideoFit {
                 lines.add("Center tall videos: on, " + MIDDLED.get() + " checks moved one to the middle");
             }
             if ((fit || fill || stretch || blend || middle) && mode() == Mode.LEAVE_ALONE) {
-                lines.add("Hushfeed is paused, so videos keep TikTok's size");
+                lines.add("LuxTik is paused, so videos keep TikTok's size");
             } else if (middle && mode() == Mode.BLEND && !blend) {
                 lines.add("Keep the middle needs Android 13, so videos are cropped and stretched instead");
             } else if (middle && mode() == Mode.KEEP_MIDDLE && !KeepMiddle.videoInWindow) {

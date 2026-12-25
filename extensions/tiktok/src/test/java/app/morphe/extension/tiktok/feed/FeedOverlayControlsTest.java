@@ -76,7 +76,7 @@ public class FeedOverlayControlsTest {
             assertFalse("the Footnotes switch closed the Report gate",
                     FeedOverlayControls.shouldHideReportButton());
             PausedProcess.set(true);
-            assertFalse("a paused Hushfeed still closed the gate", FeedOverlayControls.shouldHideFootnotes());
+            assertFalse("a paused LuxTik still closed the gate", FeedOverlayControls.shouldHideFootnotes());
             PausedProcess.set(false);
             assertTrue(String.join(" ", HookStatus.report()).contains("footnote banner"));
         } finally {
@@ -99,7 +99,7 @@ public class FeedOverlayControlsTest {
             assertTrue(FeedOverlayControls.shouldHideMayKnowTag());
             assertFalse("this switch closed the Footnotes gate", FeedOverlayControls.shouldHideFootnotes());
             PausedProcess.set(true);
-            assertFalse("a paused Hushfeed still closed the gate", FeedOverlayControls.shouldHideMayKnowTag());
+            assertFalse("a paused LuxTik still closed the gate", FeedOverlayControls.shouldHideMayKnowTag());
             PausedProcess.set(false);
             assertTrue(String.join(" ", HookStatus.report()).contains("may know tag"));
         } finally {
@@ -124,8 +124,8 @@ public class FeedOverlayControlsTest {
             assertTrue(FeedOverlayControls.shouldHideSearchCardPlace());
             assertFalse("this switch closed the may know gate", FeedOverlayControls.shouldHideMayKnowTag());
             PausedProcess.set(true);
-            assertFalse("a paused Hushfeed still closed the gate", FeedOverlayControls.shouldHideNearbyPlaceTag());
-            assertFalse("a paused Hushfeed still closed the card's gate", FeedOverlayControls.shouldHideSearchCardPlace());
+            assertFalse("a paused LuxTik still closed the gate", FeedOverlayControls.shouldHideNearbyPlaceTag());
+            assertFalse("a paused LuxTik still closed the card's gate", FeedOverlayControls.shouldHideSearchCardPlace());
             PausedProcess.set(false);
             assertTrue(String.join(" ", HookStatus.report()).contains("nearby place tag"));
             assertTrue(String.join(" ", HookStatus.report()).contains("search card place"));
@@ -155,7 +155,7 @@ public class FeedOverlayControlsTest {
             assertEquals(0f, FeedOverlayControls.pauseIconAlpha(1f), 0f);
             assertFalse("this switch closed the may know gate", FeedOverlayControls.shouldHideMayKnowTag());
             PausedProcess.set(true);
-            assertEquals("a paused Hushfeed still hid the icon", 0.3f, FeedOverlayControls.pauseIconAlpha(0.3f), 0f);
+            assertEquals("a paused LuxTik still hid the icon", 0.3f, FeedOverlayControls.pauseIconAlpha(0.3f), 0f);
             PausedProcess.set(false);
             assertTrue(String.join(" ", HookStatus.report()).contains("pause icon"));
         } finally {
@@ -181,7 +181,7 @@ public class FeedOverlayControlsTest {
             assertFalse(FeedOverlayControls.skylightShown(true));
             assertFalse(FeedOverlayControls.skylightShown(false));
             PausedProcess.set(true);
-            assertTrue("a paused Hushfeed still folded the row", FeedOverlayControls.skylightShown(true));
+            assertTrue("a paused LuxTik still folded the row", FeedOverlayControls.skylightShown(true));
             PausedProcess.set(false);
             assertTrue(String.join(" ", HookStatus.report()).contains("following live row"));
         } finally {
@@ -225,7 +225,7 @@ public class FeedOverlayControlsTest {
             assertEquals("a template that isn't the buttons was skipped", "hybrid", FeedOverlayControls.feedComponent("issue439_card", "hybrid"));
             assertNull(FeedOverlayControls.feedComponent("interest_feedback_button_group", null));
             PausedProcess.set(true);
-            assertEquals("a paused Hushfeed still skipped the buttons", "hybrid",
+            assertEquals("a paused LuxTik still skipped the buttons", "hybrid",
                     FeedOverlayControls.feedComponent("interest_feedback_button_group", "hybrid"));
             PausedProcess.set(false);
             String report = String.join("\n", HookStatus.report());
@@ -262,7 +262,7 @@ public class FeedOverlayControlsTest {
                     FeedOverlayControls.feedComponent("search_regular_user_card", "hybrid"));
             assertNull(FeedOverlayControls.feedComponent("search_regular_brand_zone", null));
             PausedProcess.set(true);
-            assertEquals("a paused Hushfeed still skipped the brand zone", "hybrid",
+            assertEquals("a paused LuxTik still skipped the brand zone", "hybrid",
                     FeedOverlayControls.feedComponent("search_regular_brand_zone", "hybrid"));
             PausedProcess.set(false);
             String report = String.join("\n", HookStatus.report());
@@ -292,7 +292,7 @@ public class FeedOverlayControlsTest {
             assertFalse(FeedOverlayControls.interestButtonsShown(1));
             assertFalse("another component turned into the button group", FeedOverlayControls.interestButtonsShown(0));
             PausedProcess.set(true);
-            assertTrue("a paused Hushfeed still dropped the buttons", FeedOverlayControls.interestButtonsShown(1));
+            assertTrue("a paused LuxTik still dropped the buttons", FeedOverlayControls.interestButtonsShown(1));
             PausedProcess.set(false);
             assertTrue(String.join(" ", HookStatus.report()).contains("interest buttons"));
         } finally {
@@ -315,7 +315,7 @@ public class FeedOverlayControlsTest {
             assertFalse(FeedOverlayControls.repostChipShown(1));
             assertFalse("a video with no chip got one", FeedOverlayControls.repostChipShown(0));
             PausedProcess.set(true);
-            assertTrue("a paused Hushfeed still dropped the chip", FeedOverlayControls.repostChipShown(1));
+            assertTrue("a paused LuxTik still dropped the chip", FeedOverlayControls.repostChipShown(1));
             PausedProcess.set(false);
             assertTrue(String.join(" ", HookStatus.report()).contains("repost chip"));
         } finally {
@@ -346,8 +346,8 @@ public class FeedOverlayControlsTest {
             // kamik-hub's pills on 0.86.0 came from the onboarding survey's early feedback trigger.
             assertTrue(FeedOverlayControls.feedbackButtonsHidden());
             PausedProcess.set(true);
-            assertFalse("a paused Hushfeed still dropped the buttons", FeedOverlayControls.relationButtonsHidden());
-            assertFalse("a paused Hushfeed still dropped the pills", FeedOverlayControls.feedbackButtonsHidden());
+            assertFalse("a paused LuxTik still dropped the buttons", FeedOverlayControls.relationButtonsHidden());
+            assertFalse("a paused LuxTik still dropped the pills", FeedOverlayControls.feedbackButtonsHidden());
             PausedProcess.set(false);
             assertTrue(String.join(" ", HookStatus.report()).contains("relation buttons"));
             assertTrue(String.join(" ", HookStatus.report()).contains("early feedback buttons"));
@@ -377,7 +377,7 @@ public class FeedOverlayControlsTest {
             Settings.HIDE_QUICK_COMMENT_BAR.save(true);
             assertTrue(FeedOverlayControls.quickCommentBarHidden());
             PausedProcess.set(true);
-            assertFalse("a paused Hushfeed still dropped the bar", FeedOverlayControls.quickCommentBarHidden());
+            assertFalse("a paused LuxTik still dropped the bar", FeedOverlayControls.quickCommentBarHidden());
             PausedProcess.set(false);
             assertTrue(String.join(" ", HookStatus.report()).contains("quick comment bar"));
         } finally {
@@ -404,8 +404,8 @@ public class FeedOverlayControlsTest {
             assertFalse("the AI label's switch dropped the Follow button", FeedOverlayControls.followButtonHidden());
             Settings.HIDE_FEED_SURVEYS.save(true);
             PausedProcess.set(true);
-            assertFalse("a paused Hushfeed still dropped the label", FeedOverlayControls.aiLabelHidden());
-            assertFalse("a paused Hushfeed still dropped the button", FeedOverlayControls.followButtonHidden());
+            assertFalse("a paused LuxTik still dropped the label", FeedOverlayControls.aiLabelHidden());
+            assertFalse("a paused LuxTik still dropped the button", FeedOverlayControls.followButtonHidden());
             PausedProcess.set(false);
             String report = String.join(" ", HookStatus.report());
             assertTrue(report, report.contains("AI label"));
@@ -434,7 +434,7 @@ public class FeedOverlayControlsTest {
             assertTrue(FeedOverlayControls.quickShareBarHidden());
             assertFalse("the Share with switch dropped the quick comment bar", FeedOverlayControls.quickCommentBarHidden());
             PausedProcess.set(true);
-            assertFalse("a paused Hushfeed still dropped the bar", FeedOverlayControls.quickShareBarHidden());
+            assertFalse("a paused LuxTik still dropped the bar", FeedOverlayControls.quickShareBarHidden());
             PausedProcess.set(false);
             assertTrue(String.join(" ", HookStatus.report()).contains("share with bar"));
         } finally {
@@ -454,7 +454,7 @@ public class FeedOverlayControlsTest {
             assertEquals("TikTok taking the bar down still does", View.GONE, FeedOverlayControls.repostBarVisibility(View.GONE));
             assertEquals(View.INVISIBLE, FeedOverlayControls.repostBarVisibility(View.INVISIBLE));
             PausedProcess.set(true);
-            assertEquals("a paused Hushfeed still kept the bar off", View.VISIBLE, FeedOverlayControls.repostBarVisibility(View.VISIBLE));
+            assertEquals("a paused LuxTik still kept the bar off", View.VISIBLE, FeedOverlayControls.repostBarVisibility(View.VISIBLE));
         } finally {
             PausedProcess.set(false);
             HookStatus.clear();

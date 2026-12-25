@@ -200,7 +200,7 @@ public class BuildDetailsPreferenceTest {
         settle(owner.get());
         TikTokPreferenceFragment home = page(owner.get());
         Preference about = home.findPreference("hub_about");
-        assertNotNull("the home menu has no About Hushfeed route", about);
+        assertNotNull("the home menu has no About LuxTik route", about);
         assertTrue(about.getOnPreferenceClickListener().onPreferenceClick(about));
         settle(owner.get());
         assertSame("About replaced the main settings list", home, page(owner.get()));

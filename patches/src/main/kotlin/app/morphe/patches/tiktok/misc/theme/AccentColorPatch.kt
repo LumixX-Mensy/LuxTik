@@ -52,7 +52,7 @@ val accentColorPatch = resourcePatch(
         "phone's wallpaper theme on Android 12 and up. Unread dots and counts change with it. " +
         "Warnings stay red, and so can icons with the red drawn in. The feed's like heart and save " +
         "bookmark can take colors of their own. The buttons and red text can switch between " +
-        "TikTok's red, the five colors and a color of your own later in Hushfeed settings > App, " +
+        "TikTok's red, the five colors and a color of your own later in LuxTik settings > App, " +
         "without patching again, and so can the follow plus, the unread dots, the like heart, the " +
         "save bookmark and the text on Lynx pages.",
     default = false,
@@ -97,8 +97,8 @@ val accentColorPatch = resourcePatch(
     val inAppPicker by booleanOption(
         key = "inAppPicker",
         default = true,
-        title = "Picker in Hushfeed settings",
-        description = "Adds Accent color, Lynx text color, Like color and Save color to Hushfeed " +
+        title = "Picker in LuxTik settings",
+        description = "Adds Accent color, Lynx text color, Like color and Save color to LuxTik " +
             "settings > App, so the buttons, the red text, the follow plus, the unread dots, the text " +
             "on Lynx pages, the like heart and the save bookmark can take TikTok's red, one of the five " +
             "colors or a color of your own without patching again. Turn this off if a 32-bit Morphe " +

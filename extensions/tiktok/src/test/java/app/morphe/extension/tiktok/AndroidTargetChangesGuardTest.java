@@ -179,8 +179,11 @@ public class AndroidTargetChangesGuardTest {
         REVIEWED_ADDRESSES.put("https://music.youtube.com/search?q=",
                 "not fetched: built for an ACTION_VIEW intent handed to the installed YouTube "
                         + "Music app, which opens it as its own search");
-        REVIEWED_ADDRESSES.put("https://github.com/SysAdminDoc/hushfeed",
+        REVIEWED_ADDRESSES.put("https://github.com/LumixX-Mensy/LuxTik",
                 "not fetched: the source link on the About row, opened in the reader's browser");
+        REVIEWED_ADDRESSES.put("https://github.com/LumixX-Mensy/LuxTik/releases/download/",
+                "not fetched: the ready app of a release, downloaded by the reader's browser when "
+                        + "Update is pressed on the update card");
         REVIEWED_ADDRESSES.put("http://",
                 "not a host: the scheme itself, which Network requests matches to find the "
                         + "string field of a request that holds its address; nothing is opened "
@@ -189,7 +192,7 @@ public class AndroidTargetChangesGuardTest {
                 "not a host: the scheme itself, put in front of an address that arrived without "
                         + "one before a browser is asked to open it, and asked about before a "
                         + "share link is reused");
-        REVIEWED_ADDRESSES.put("https://github.com/SysAdminDoc/hushfeed/blob/main/CHANGELOG.md",
+        REVIEWED_ADDRESSES.put("https://github.com/LumixX-Mensy/LuxTik/blob/main/CHANGELOG.md",
                 "not fetched: the full release history link, opened in the reader's browser");
         REVIEWED_ADDRESSES.put("https://github.com/SysAdminDoc/hushfeed/blob/main/LICENSE",
                 "not fetched: the button beside the notice, opened in the reader's browser");
@@ -201,7 +204,7 @@ public class AndroidTargetChangesGuardTest {
                 "not fetched: printed inside the notice the Licenses row shows");
         REVIEWED_ADDRESSES.put("https://www.gnu.org/licenses/lgpl-2.1.txt",
                 "not fetched: printed inside the notice the Licenses row shows (jump3r's license)");
-        REVIEWED_ADDRESSES.put("https://github.com/SysAdminDoc/HushFeed/issues/new",
+        REVIEWED_ADDRESSES.put("https://github.com/LumixX-Mensy/LuxTik/issues/new",
                 "not fetched: the bug form Report a problem fills in, opened in the reader's "
                         + "browser");
         REVIEWED_ADDRESSES.put("https://github.com/login?return_to=",
@@ -213,8 +216,8 @@ public class AndroidTargetChangesGuardTest {
                         + "content-violations-and-bans",
                 "not fetched: TikTok's help page for banned accounts under If your account gets "
                         + "suspended, opened in the reader's browser");
-        REVIEWED_ADDRESSES.put("https://api.github.com/repos/SysAdminDoc/HushFeed/releases/latest",
-                "fetched: the update check, only with Check for Hushfeed updates on, at most "
+        REVIEWED_ADDRESSES.put("https://api.github.com/repos/LumixX-Mensy/LuxTik/releases/latest",
+                "fetched: the update check, only with Check for LuxTik updates on, at most "
                         + "once a day, one GET with no redirect followed; GitHub's certificates "
                         + "are publicly logged, so CT enforcement passes it (#377)");
         REVIEWED_ADDRESSES.put("https://amp.shazam.com/discovery/v5/en/US/android/-/tag/",
@@ -233,7 +236,7 @@ public class AndroidTargetChangesGuardTest {
                         + "Disable telemetry on (#379), the phone itself, which has nothing "
                         + "listening there, so the connection is refused before any certificate "
                         + "is shown");
-        REVIEWED_ADDRESSES.put("https://github.com/SysAdminDoc/HushFeed/releases/tag/",
+        REVIEWED_ADDRESSES.put("https://github.com/LumixX-Mensy/LuxTik/releases/tag/",
                 "not fetched: the update card's release page, opened in the reader's browser "
                         + "when Morphe Manager isn't installed");
         REVIEWED_ADDRESSES.put("https://(?:(?:vm|vt)\\\\.tiktok\\\\.com/[A-Za-z0-9]+|(?:www\\\\.|m\\\\.)?"

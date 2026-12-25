@@ -776,10 +776,14 @@
     "Keep a streak going": [
       "auto_streak",
       "auto_streak_recipient",
+      "auto_streak_everyone",
       "auto_streak_minute",
       "auto_streak_random",
       "auto_streak_latest_minute",
       "auto_streak_random_each",
+      "auto_streak_interval_hours",
+      "auto_streak_random_emoji",
+      "auto_streak_emojis",
       "auto_streak_message",
       "auto_streak_mix",
       "auto_streak_built_in",
@@ -990,6 +994,9 @@
     "Profile background": [
       "profile_background"
     ],
+    "Read all chats": [
+      "hold_inbox_read_all"
+    ],
     "Region spoof": [
       "region_spoof",
       "region_store_spoof",
@@ -1050,6 +1057,9 @@
       "expand_short_share_links",
       "morphe_sanitize_sharing_links"
     ],
+    "Say when your message is read": [
+      "read_alerts"
+    ],
     "Schedule posts": [
       "schedule_posts"
     ],
@@ -1096,6 +1106,9 @@
       "share_hidden_items_profile",
       "share_hidden_items_live",
       "share_added_apps"
+    ],
+    "Share with more people at once": [
+      "share_more_people"
     ],
     "Show LIVE search": [
       "enable_live_search"
@@ -1546,6 +1559,26 @@
       "type": "boolean",
       "default": false
     },
+    "auto_streak_emojis": {
+      "field": "AUTO_STREAK_EMOJIS",
+      "key": "auto_streak_emojis",
+      "type": "string",
+      "default": "🔥 ❤️ 😂 😎 👋 ✨ 💯 🥰 🙌 😜"
+    },
+    "auto_streak_everyone": {
+      "field": "AUTO_STREAK_EVERYONE",
+      "key": "auto_streak_everyone",
+      "type": "boolean",
+      "default": true
+    },
+    "auto_streak_interval_hours": {
+      "field": "AUTO_STREAK_INTERVAL",
+      "key": "auto_streak_interval_hours",
+      "type": "integer",
+      "default": 22,
+      "minimum": 0,
+      "maximum": 23
+    },
     "auto_streak_latest_minute": {
       "field": "AUTO_STREAK_LATEST_MINUTE",
       "key": "auto_streak_latest_minute",
@@ -1585,6 +1618,12 @@
       "key": "auto_streak_random_each",
       "type": "boolean",
       "default": false
+    },
+    "auto_streak_random_emoji": {
+      "field": "AUTO_STREAK_RANDOM_EMOJI",
+      "key": "auto_streak_random_emoji",
+      "type": "boolean",
+      "default": true
     },
     "auto_streak_recipient": {
       "field": "AUTO_STREAK_RECIPIENT",
@@ -1974,7 +2013,7 @@
       "field": "CHECK_FOR_UPDATES",
       "key": "check_for_updates",
       "type": "boolean",
-      "default": false
+      "default": true
     },
     "check_saved_videos": {
       "field": "CHECK_SAVED_VIDEOS",
@@ -4604,6 +4643,12 @@
       "type": "boolean",
       "default": true
     },
+    "hold_inbox_read_all": {
+      "field": "HOLD_INBOX_READ_ALL",
+      "key": "hold_inbox_read_all",
+      "type": "boolean",
+      "default": true
+    },
     "hold_inbox_read_receipts": {
       "field": "HOLD_INBOX_READ_RECEIPTS",
       "key": "hold_inbox_read_receipts",
@@ -5992,6 +6037,12 @@
       "type": "boolean",
       "default": false
     },
+    "read_alerts": {
+      "field": "READ_ALERTS",
+      "key": "read_alerts",
+      "type": "boolean",
+      "default": false
+    },
     "received_dm_translation_preview": {
       "field": "RECEIVED_DM_TRANSLATION_PREVIEW",
       "key": "received_dm_translation_preview",
@@ -6481,6 +6532,12 @@
       "key": "share_hidden_items_profile",
       "type": "string",
       "default": "@video"
+    },
+    "share_more_people": {
+      "field": "SHARE_MORE_PEOPLE",
+      "key": "share_more_people",
+      "type": "boolean",
+      "default": true
     },
     "share_tap_copies_link": {
       "field": "SHARE_TAP_COPIES_LINK",

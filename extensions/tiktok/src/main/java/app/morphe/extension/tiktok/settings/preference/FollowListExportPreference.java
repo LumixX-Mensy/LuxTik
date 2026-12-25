@@ -35,7 +35,7 @@ import app.morphe.extension.tiktok.settings.L10n;
 public final class FollowListExportPreference extends Preference {
     static final String KEY = "action_export_follow_lists";
     static final String SUMMARY = "Saves the accounts that follow you, or the ones you follow, as a CSV, JSON or "
-            + "plain text file in Download/Hushfeed. They're read at about the pace of scrolling the list, up to "
+            + "plain text file in Download/LuxTik. They're read at about the pace of scrolling the list, up to "
             + "%1$s at a time.";
 
     /** A list being read, by this row or Follow history's Update now, which share it. */
@@ -113,7 +113,7 @@ public final class FollowListExportPreference extends Preference {
         WeakReference<Context> shown = new WeakReference<>(window);
         String handle = SignedInUser.handle();
         SettingsActionBanner.showProgress(window, progressText(window, kind, 0), L10n.t(window, "Stop"), STOP, true);
-        boolean started = Utils.runOnOwnThread("Hushfeed-follow-list", () -> {
+        boolean started = Utils.runOnOwnThread("LuxTik-follow-list", () -> {
             String notice;
             try {
                 FollowLists.Result result = FollowLists.read(kind, stopped, count -> Utils.runOnMainThread(() -> {

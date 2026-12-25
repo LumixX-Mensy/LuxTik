@@ -317,7 +317,7 @@ public class ReactionPickTest {
         ReactionPick.setPlanForTests(new ReactionPick.Plan(Collections.emptyMap(), Collections.emptyMap(),
                 new int[]{23}, BLUE));
         ReactionPick.tintBadges(resources);
-        assertTrue("a badge the build lacks stays in Hushfeed's report, not TikTok's crash",
+        assertTrue("a badge the build lacks stays in LuxTik's report, not TikTok's crash",
                 HookStatus.missing(ReactionPick.HOOK_FAMILY).toString().contains("'badges' hook"));
     }
 

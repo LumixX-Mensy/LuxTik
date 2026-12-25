@@ -211,7 +211,7 @@ public final class CommentMenuBlock {
                 else built.retired = true;
             }
             HookStatus.threw(FAMILY, "menu row", failure);
-            Logger.printException(() -> "Could not add Hushfeed's rows to the comment menu", failure);
+            Logger.printException(() -> "Could not add LuxTik's rows to the comment menu", failure);
             return sameRow(items, row) ? items : row;
         }
     }

@@ -46,7 +46,7 @@ public class CommentToPostPromptTest {
     @Test public void pausedTheBoxShowsAgain() {
         Settings.HIDE_COMMENT_TO_POST_PROMPT.save(true);
         PausedProcess.set(true);
-        assertFalse("Pause Hushfeed left the box hidden", CommentToPostPrompt.hide());
+        assertFalse("Pause LuxTik left the box hidden", CommentToPostPrompt.hide());
     }
 
     @Test public void theExportCountsTheSignUpAndTheBoxKeptAway() {

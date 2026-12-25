@@ -20,6 +20,7 @@ import android.text.format.DateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -204,7 +205,7 @@ public final class AutoStreak {
             if (record == null) {
                 record = new RecipientState();
                 record.activeSince = activeSince;
-                if (account.equals(owner) && sentOn(day(now()), handle)) {
+                if (account.equals(owner) && sentOn(times(activeSince).key(now()), handle)) {
                     record.dispatchDay = sentDay;
                     record.result = Result.DISPATCHED;
                     record.resultAt = resultAt;
@@ -312,6 +313,16 @@ public final class AutoStreak {
     interface Times {
         int minuteOn(String day);
 
+        /** Names the stretch of time {@code now} falls in, which gets one message: a day. */
+        default String key(long now) {
+            return day(now);
+        }
+
+        /** When the message of the stretch {@code now} falls in goes, {@code later} stretches on. */
+        default long at(long now, int later) {
+            return AutoStreak.at(now, minuteOn(day(AutoStreak.at(now, 0, later))), later);
+        }
+
         /** The times the chat {@code handle} gets: the same as everyone's unless each has its own. */
         default Times forChat(String handle) {
             return this;
@@ -323,12 +334,57 @@ public final class AutoStreak {
     }
 
     /**
+     * LuxTik: a message every so many hours, counted from when the switch went on or the interval
+     * changed, instead of one per calendar day. Each stretch has a name of its own, so everything
+     * that holds a day to one message (the reservation, the tries, the retries) holds a stretch
+     * to one the same way. A phone that was off for several stretches sends one message, not one
+     * for each.
+     */
+    static final class Every implements Times {
+        final int hours;
+        private final long since;
+
+        Every(int hours, long since) {
+            this.hours = hours;
+            this.since = since;
+        }
+
+        private long start(long now, int later) {
+            long length = hours * 60 * 60_000L;
+            return since + (Math.floorDiv(now - since, length) + later) * length;
+        }
+
+        @Override public String key(long now) {
+            return "every" + hours + "h@" + start(now, 0);
+        }
+
+        /**
+         * The stretch the switch went on in counts as begun just before it did, so turning it on
+         * sends nothing by itself and the first message goes one interval later.
+         */
+        @Override public long at(long now, int later) {
+            long start = start(now, later);
+            return start == since ? since - 1 : start;
+        }
+
+        @Override public int minuteOn(String day) {
+            return 0;
+        }
+    }
+
+    /**
      * The times the settings ask for: When to send every day or, with Random time each day on,
      * a minute from it to Latest time worked out from the day itself, so it stays put all day
      * and moves the next (#507). With A different time for each chat on as well, each chat works
      * its minute out from its own name too, so the messages don't all go in the same minute (#637).
      */
     static Times times() {
+        return times(state().activeSince);
+    }
+
+    private static Times times(long since) {
+        int hours = Settings.AUTO_STREAK_INTERVAL.get();
+        if (hours > 0) return new Every(hours, since);
         int earliest = Settings.AUTO_STREAK_MINUTE.get();
         if (!Settings.AUTO_STREAK_RANDOM.get()) return fixed(earliest);
         int latest = Settings.AUTO_STREAK_LATEST_MINUTE.get();
@@ -348,7 +404,8 @@ public final class AutoStreak {
 
     /** Whether each chat has a time of its own, which can still be ahead when another's has come. */
     static boolean eachChatOwnTime() {
-        return Settings.AUTO_STREAK_RANDOM.get() && Settings.AUTO_STREAK_RANDOM_EACH.get();
+        return Settings.AUTO_STREAK_INTERVAL.get() == 0
+                && Settings.AUTO_STREAK_RANDOM.get() && Settings.AUTO_STREAK_RANDOM_EACH.get();
     }
 
     /** Spreads one chat's name over a seed, so two chats on one phone get different picks. */
@@ -392,7 +449,7 @@ public final class AutoStreak {
 
     /** The time {@code times} sets for the day {@code now} falls on, {@code days} later. */
     static long at(long now, Times times, int days) {
-        return at(now, times.minuteOn(day(at(now, 0, days))), days);
+        return times.at(now, days);
     }
 
     /** Whether today's message still has to go and its time has come. */
@@ -401,9 +458,11 @@ public final class AutoStreak {
     }
 
     static boolean isDue(State state, long now, Times times) {
-        String day = day(now);
+        String day = times.key(now);
         List<String> handles = recipients();
         if (handles.isEmpty()) {
+            // Nobody has a streak: nothing to send, so nothing to start TikTok's messaging for.
+            if (Settings.AUTO_STREAK_EVERYONE.get()) return false;
             long today = at(now, times, 0);
             return now >= today - EARLY_MILLIS && today >= state.activeSince && !state.sentOn(day, "");
         }
@@ -431,9 +490,28 @@ public final class AutoStreak {
                 || handle.equalsIgnoreCase(StreakMessenger.handleOf(Settings.AUTO_STREAK_RECIPIENT.get()));
     }
 
-    /** The handle entered now, or empty. */
+    /** The handles entered now and, with Everyone you have a streak with on, the chats found by their streak. */
     private static List<String> recipients() {
-        return StreakMessenger.handlesOf(Settings.AUTO_STREAK_RECIPIENT.get());
+        List<String> typed = StreakMessenger.handlesOf(Settings.AUTO_STREAK_RECIPIENT.get());
+        return Settings.AUTO_STREAK_EVERYONE.get() ? StreakFriends.join(typed, streakFriends()) : typed;
+    }
+
+    /**
+     * LuxTik: everyone with a streak on the account that sends. A process an alarm started has no
+     * account service yet, so the account the streaks are kept for is asked first.
+     */
+    private static List<StreakFriends.Friend> streakFriends() {
+        String owner = state().owner;
+        return StreakFriends.alive(Utils.getContext(), owner.isEmpty() ? SignedInUser.id() : owner, now());
+    }
+
+    /** Makes {@code self} the account that sends, and keeps what was recorded before one was known. */
+    private static void claim(State state, String self, List<String> handles) {
+        for (String handle : handles) {
+            RecipientState unbound = state.recipients.remove(":" + handle);
+            if (unbound != null) state.recipients.put(self + ":" + handle, unbound);
+        }
+        state.owner = self;
     }
 
     /**
@@ -448,9 +526,12 @@ public final class AutoStreak {
         List<String> handles = recipients();
         if (handles.isEmpty()) {
             long today = at(now, times, 0);
-            if (today >= state.activeSince && !state.sentOn(day(now), "")) {
+            if (Settings.AUTO_STREAK_EVERYONE.get()) {
+                return today > now && today >= state.activeSince ? today : at(now, times, 1);
+            }
+            if (today >= state.activeSince && !state.sentOn(times.key(now), "")) {
                 if (now < today - EARLY_MILLIS) return today;
-                long retry = retryAfter(now, state.triesOn(day(now)), TRIES_PER_DAY);
+                long retry = retryAfter(now, state.triesOn(times.key(now)), TRIES_PER_DAY, times);
                 if (retry != 0) return retry;
             }
             return at(now, times, 1);
@@ -458,15 +539,15 @@ public final class AutoStreak {
         long next = Long.MAX_VALUE;
         for (String handle : handles) {
             next = Math.min(next, at(now, times.forChat(handle), 1));
-            long sooner = nextTry(state, now, times, handle);
+            long sooner = nextTry(state, now, times, handle, handles.size());
             if (sooner != 0) next = Math.min(next, sooner);
         }
         return next;
     }
 
     /** When the chat {@code handle} is next tried today, or 0 when it isn't today. */
-    static long nextTry(State state, long now, Times times, String handle) {
-        String day = day(now);
+    private static long nextTry(State state, long now, Times times, String handle, int chats) {
+        String day = times.key(now);
         long today = at(now, times.forChat(handle), 0);
         if (!pending(state, day, today, handle)) return 0;
         if (now < today - EARLY_MILLIS) return today;
@@ -474,17 +555,17 @@ public final class AutoStreak {
         if (record != null && record.triesOn(day) >= TRIES_PER_DAY) return 0;
         // A run that runs out of time before its first recipient counts no recipient's try,
         // so the day's runs are capped too. That cap still leaves each recipient its own tries.
-        return retryAfter(now, state.triesOn(day), TRIES_PER_DAY * recipients().size());
+        return retryAfter(now, state.triesOn(day), TRIES_PER_DAY * chats, times);
     }
 
     /**
      * The retry after the day's {@code runs} alarm tries, or 0 once they reach {@code cap} or the
      * retry would fall on the next day, which has a time of its own.
      */
-    private static long retryAfter(long now, int runs, int cap) {
+    private static long retryAfter(long now, int runs, int cap, Times times) {
         if (runs >= cap) return 0;
         long retry = now + retryDelay(runs);
-        return day(retry).equals(day(now)) ? retry : 0;
+        return times.key(retry).equals(times.key(now)) ? retry : 0;
     }
 
     /**
@@ -563,6 +644,13 @@ public final class AutoStreak {
             synchronized (AutoStreak.class) {
                 State state = state();
                 state.activeSince = now();
+                // With nobody entered by hand, whoever is signed in as the switch goes on sends.
+                String self = SignedInUser.id();
+                if (self != null && !self.equals(state.owner) && Settings.AUTO_STREAK_EVERYONE.get()
+                        && StreakMessenger.handlesOf(Settings.AUTO_STREAK_RECIPIENT.get()).isEmpty()) {
+                    if (state.owner.isEmpty()) claim(state, self, Collections.emptyList());
+                    else switchOwner(state, self);
+                }
                 save(state);
             }
         }
@@ -580,23 +668,31 @@ public final class AutoStreak {
             String self = SignedInUser.id();
             boolean differentAccount = self != null && !self.equals(state.owner);
             if (differentAccount) {
-                // Keep a legacy dispatch under its original account before clearing its ledger.
-                for (String handle : state.sentTo.split(",")) {
-                    if (!handle.isEmpty()) state.record(handle);
-                }
-                state.owner = self;
-                state.sentDay = "";
-                state.sentTo = "";
+                switchOwner(state, self);
+                // The chats found by their streak are looked up for the account that was saved.
+                save(state);
             }
             List<String> previous = StreakMessenger.handlesOf(before);
             for (String handle : recipients()) {
+                boolean known = StreakFriends.isChatKey(handle)
+                        ? state.recipient(handle) != null : previous.contains(handle);
                 RecipientState record = state.record(handle);
                 // Adding someone after today's time must not postpone another person's retry.
-                if (differentAccount || !previous.contains(handle)) record.activeSince = now();
+                if (differentAccount || !known) record.activeSince = now();
             }
             save(state);
         }
         settingsChanged(context, false);
+    }
+
+    private static void switchOwner(State state, String self) {
+        // Keep a legacy dispatch under its original account before clearing its ledger.
+        for (String handle : state.sentTo.split(",")) {
+            if (!handle.isEmpty()) state.record(handle);
+        }
+        state.owner = self;
+        state.sentDay = "";
+        state.sentTo = "";
     }
 
     private static void migrateLegacyRecipient(State state, String typed) {
@@ -661,6 +757,14 @@ public final class AutoStreak {
                 state.activeSince = now();
                 save(state);
             }
+            if (state.owner.isEmpty() && Settings.AUTO_STREAK_EVERYONE.get()) {
+                // An alarm can only look streaks up for an account it already knows.
+                String self = SignedInUser.id();
+                if (self != null) {
+                    claim(state, self, StreakMessenger.handlesOf(Settings.AUTO_STREAK_RECIPIENT.get()));
+                    save(state);
+                }
+            }
         }
         long next = nextAlarm(state, now(), times());
         schedule(alarms, context, next);
@@ -684,8 +788,8 @@ public final class AutoStreak {
     /** Records how a try ended and counts it towards today's. */
     private static synchronized void finish(Result result) {
         long now = now();
-        String today = day(now);
         State state = state();
+        String today = times(state.activeSince).key(now);
         if (!today.equals(state.tryDay)) {
             state.tryDay = today;
             state.tries = 0;
@@ -726,11 +830,7 @@ public final class AutoStreak {
                 State state = state();
                 migrateLegacyRecipient(state, Settings.AUTO_STREAK_RECIPIENT.get());
                 if (state.owner.isEmpty()) {
-                    for (String handle : handles) {
-                        RecipientState unbound = state.recipients.remove(":" + handle);
-                        if (unbound != null) state.recipients.put(self + ":" + handle, unbound);
-                    }
-                    state.owner = self;
+                    claim(state, self, handles);
                 } else if (!state.owner.equals(self)) {
                     return failPending(handles, Result.OTHER_ACCOUNT, count, manual);
                 }
@@ -745,7 +845,7 @@ public final class AutoStreak {
             Object sticker = null;
             boolean lookedUp = false;
             Result failure = Result.NONE;
-            String today = day(now());
+            String today = times().key(now());
             for (String handle : handles) {
                 State latest = state();
                 RecipientState record = latest.record(self, handle);
@@ -889,7 +989,7 @@ public final class AutoStreak {
         if (!self.equals(current) || !self.equals(state.owner)) throw new Cancelled(Result.OTHER_ACCOUNT);
         if (SystemClock.elapsedRealtime() >= deadline) throw new Cancelled(Result.NOT_READY);
         RecipientState record = state.record(handle);
-        if (!today.equals(day(now())) || (!manual && at(now(), times().forChat(handle), 0)
+        if (!today.equals(times(state.activeSince).key(now())) || (!manual && at(now(), times().forChat(handle), 0)
                 < Math.max(state.activeSince, record.activeSince))) throw new Cancelled(Result.NONE);
         RecipientState previous = state.dispatched(today, conversation);
         if (previous != null) {
@@ -949,7 +1049,7 @@ public final class AutoStreak {
     private static synchronized void recordResult(String account, String handle, Result result, boolean count) {
         State state = state();
         RecipientState record = state.record(account, handle);
-        String today = day(now());
+        String today = times(state.activeSince).key(now());
         record.note(today, result, count);
         save(state);
         logMiss(handle, result, count ? record.triesOn(today) : 0);
@@ -958,7 +1058,7 @@ public final class AutoStreak {
     private static synchronized Result failPending(List<String> handles, Result result, boolean count,
                                                    boolean manual) {
         State state = state();
-        String today = day(now());
+        String today = times(state.activeSince).key(now());
         List<String> missed = new ArrayList<>();
         for (String handle : handles) {
             RecipientState record = state.record(handle);
@@ -1064,10 +1164,28 @@ public final class AutoStreak {
      * each chat on, one of its lines picked for that chat and day. A retry picks the same one.
      */
     static String message(String handle, String day) {
-        if (!Settings.AUTO_STREAK_MIX.get()) return message();
-        List<String> choices = messageChoices();
+        List<String> choices = Settings.AUTO_STREAK_RANDOM_EMOJI.get() ? emojis()
+                : Settings.AUTO_STREAK_MIX.get() ? messageChoices() : null;
+        if (choices == null) return message();
         long seed = installSeed() ^ chatSalt(handle) ^ 0x632BE59BD9B4E019L;
         return choices.get((int) Math.floorMod(mix(seed, day), (long) choices.size()));
+    }
+
+    /** How many emojis the random pick holds. */
+    public static final int EMOJIS_KEPT = 10;
+
+    /** LuxTik: the emojis a message is picked from, or the ones it starts with when none are left. */
+    public static List<String> emojis() {
+        List<String> picked = emojisIn(Settings.AUTO_STREAK_EMOJIS.get());
+        return picked.isEmpty() ? emojisIn(Settings.AUTO_STREAK_EMOJIS.defaultValue) : picked;
+    }
+
+    static List<String> emojisIn(String text) {
+        List<String> found = new ArrayList<>();
+        for (String entry : text == null ? new String[0] : text.trim().split("\\s+")) {
+            if (!entry.isEmpty() && !found.contains(entry) && found.size() < EMOJIS_KEPT) found.add(entry);
+        }
+        return found;
     }
 
     /** The messages the mix picks from: each line of Message, then the built-in ones when they're on. */
@@ -1149,23 +1267,29 @@ public final class AutoStreak {
             long now = now();
             int minute = Settings.AUTO_STREAK_MINUTE.get();
             lines.add("On: " + (on ? "yes" : "no"));
-            lines.add("Recipients entered: " + recipients().size());
+            lines.add("Recipients entered: " + StreakMessenger.handlesOf(Settings.AUTO_STREAK_RECIPIENT.get()).size());
+            lines.add("Everyone with a streak: " + (Settings.AUTO_STREAK_EVERYONE.get()
+                    ? "yes, " + streakFriends().size() + " found" : "no"));
             String self = SignedInUser.id();
             lines.add("Account: " + (state.owner.isEmpty() ? "not seen yet"
                     : self == null ? "signed out" : state.owner.equals(self) ? "the one it was set up on"
                     : "a different one"));
-            lines.add(String.format(Locale.US, "Time: %02d:%02d", minute / 60, minute % 60));
             Times times = times();
-            if (Settings.AUTO_STREAK_RANDOM.get()) {
+            int hours = Settings.AUTO_STREAK_INTERVAL.get();
+            lines.add(hours > 0 ? "Every: " + hours + " h"
+                    : String.format(Locale.US, "Time: %02d:%02d", minute / 60, minute % 60));
+            if (hours == 0 && Settings.AUTO_STREAK_RANDOM.get()) {
                 int latest = Settings.AUTO_STREAK_LATEST_MINUTE.get();
-                int today = times.minuteOn(day(now));
+                int todayAt = times.minuteOn(day(now));
                 lines.add(String.format(Locale.US, "Random until: %02d:%02d, today's time %02d:%02d",
-                        latest / 60, latest % 60, today / 60, today % 60));
+                        latest / 60, latest % 60, todayAt / 60, todayAt % 60));
             }
             lines.add("Last dispatch reserved: " + (state.sentDay.isEmpty() ? "never" : state.sentDay));
             lines.add("Last try: " + state.result.name()
                     + (state.resultAt == 0 ? "" : " at " + stamp(state.resultAt)));
-            lines.add("Alarm tries today: " + state.triesOn(day(now)));
+            String today = times.key(now);
+            lines.add("Alarm tries today: " + state.triesOn(today));
+            if (Settings.AUTO_STREAK_RANDOM_EMOJI.get()) lines.add("Random emoji: " + emojis().size() + " to pick from");
             if (eachChatOwnTime()) lines.add("Each chat's own time: yes");
             if (Settings.AUTO_STREAK_MIX.get()) {
                 lines.add("Message mix: " + messageChoices().size() + " to pick from"
@@ -1180,8 +1304,8 @@ public final class AutoStreak {
                     own = String.format(Locale.US, ", time today %02d:%02d", chatMinute / 60, chatMinute % 60);
                 }
                 lines.add("Recipient " + (index + 1) + ": " + (record == null ? "not attempted"
-                        : record.result + ", attempts today=" + record.triesOn(day(now))
-                        + ", dispatch reserved today=" + day(now).equals(record.dispatchDay)) + own);
+                        : record.result + ", attempts today=" + record.triesOn(today)
+                        + ", dispatch reserved today=" + today.equals(record.dispatchDay)) + own);
             }
             lines.add("Delivery: DISPATCHED once TikTok's send says it went, UNCONFIRMED when it never answered");
             // The chats stay out: a missed try is its time, why and which of the day's tries.
@@ -1217,7 +1341,7 @@ public final class AutoStreak {
         if (result == Result.DISPATCHED || result == Result.PARTIAL || result == Result.NONE) {
             String status = statusLine(context);
             if (status != null) return status;
-            String summary = dispatchSummary(context, state(), day(now()));
+            String summary = dispatchSummary(context, state(), times().key(now()));
             if (summary != null) return summary;
             return L10n.t(context, "Nothing was sent. Check the streak settings and try again.");
         }
@@ -1227,6 +1351,11 @@ public final class AutoStreak {
     private static String dispatchSummary(Context context, State state, String today) {
         int[] dispatches = dispatchCounts(state, today);
         if (dispatches[0] == 0) return null;
+        if (Settings.AUTO_STREAK_INTERVAL.get() > 0) {
+            return dispatches[2] == 0
+                    ? L10n.f(context, "Sent to %1$d/%2$d chats.", dispatches[0], dispatches[1])
+                    : L10n.f(context, "Delivery unconfirmed: %1$d/%2$d chats.", dispatches[0], dispatches[1]);
+        }
         // TikTok took every one of these without an error. Only a hand-off that threw or never
         // wrote its result stays unconfirmed. A clean one used to read as a failure too (#92).
         if (dispatches[2] == 0) {
@@ -1246,15 +1375,15 @@ public final class AutoStreak {
     /** The line under the switch: what happened last and what happens next. */
     public static String statusLine(Context context) {
         if (!Settings.AUTO_STREAK.get()) return null;
-        if (recipients().isEmpty()) {
-            return L10n.t(context, "Enter who to message below to start.");
-        }
+        if (recipients().isEmpty()) return nobody(context);
         State state = state();
         long now = now();
-        long next = nextAlarm(state, now, times());
+        Times times = times(state.activeSince);
+        long next = nextAlarm(state, now, times);
         String today = day(now);
-        boolean triedToday = today.equals(day(state.resultAt)) && state.resultAt > 0;
-        String summary = dispatchSummary(context, state, today);
+        String stretch = times.key(now);
+        boolean triedToday = stretch.equals(times.key(state.resultAt)) && state.resultAt > 0;
+        String summary = dispatchSummary(context, state, stretch);
         if (summary != null) {
             return summary + " " + (day(next).equals(today)
                     ? L10n.f(context, "Next message: today at %1$s.", time(context, next))
@@ -1266,6 +1395,20 @@ public final class AutoStreak {
         return day(next).equals(today)
                 ? L10n.f(context, "Next message: today at %1$s.", time(context, next))
                 : L10n.f(context, "Next message: tomorrow at %1$s.", time(context, next));
+    }
+
+    private static String nobody(Context context) {
+        return Settings.AUTO_STREAK_EVERYONE.get()
+                ? L10n.t(context, "Nobody has a streak with you right now. New ones are picked up on their own.")
+                : L10n.t(context, "Enter who to message below to start.");
+    }
+
+    /** The line under Everyone you have a streak with: who that is, with their days, or that it's nobody. */
+    public static String everyoneLine(Context context) {
+        if (!Settings.AUTO_STREAK_EVERYONE.get()) return null;
+        String names = StreakFriends.names(streakFriends());
+        if (names != null) return L10n.f(context, "Streaks found: %1$s", names);
+        return SignedInUser.id() == null ? null : nobody(context);
     }
 
     private static int[] dispatchCounts(State state, String today) {
@@ -1309,7 +1452,7 @@ public final class AutoStreak {
         }
         switch (result) {
             case NO_RECIPIENT:
-                return L10n.t(context, "Enter who to message below to start.");
+                return nobody(context);
             case NOT_FOUND:
                 return notFound(context, handle);
             case SIGNED_OUT:
@@ -1322,6 +1465,9 @@ public final class AutoStreak {
                 return L10n.f(context, "TikTok's messages didn't start in time. It tries again at %1$s.",
                         time(context, next));
             case UNCONFIRMED:
+                if (Settings.AUTO_STREAK_INTERVAL.get() > 0) {
+                    return L10n.t(context, "TikTok may have taken it. Delivery isn't confirmed.");
+                }
                 return L10n.t(context, "TikTok may have taken this message. Delivery isn't confirmed, so it won't be retried today.");
             default:
                 return L10n.f(context, "The message didn't go through. It tries again at %1$s.",

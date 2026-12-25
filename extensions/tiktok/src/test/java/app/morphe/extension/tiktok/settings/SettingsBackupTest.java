@@ -545,7 +545,7 @@ public class SettingsBackupTest {
                 assertEquals(key, SettingsBackup.Reason.RULE_LIST,
                         reasonFor(backup.toString()));
                 assertEquals("That settings backup contains a feed rule list larger than "
-                                + "Hushfeed accepts. Nothing was altered.",
+                                + "LuxTik accepts. Nothing was altered.",
                         sentenceFor(backup.toString()));
                 assertEquals("a rejected " + key + " value changed storage",
                         baseline, SettingsBackup.create(false));

@@ -40,7 +40,7 @@ class ExtensionHostsTest {
         assertEquals(
             "The README says the extension goes online by itself only through the media transport, " +
                 "Network proxy's check that the proxy answers, the loopback relay that signs in to a " +
-                "proxy with a password, the opt-in check for a newer Hushfeed release, Identify the " +
+                "proxy with a password, the opt-in check for a newer LuxTik release, Identify the " +
                 "song with Shazam, and the opt-in WebDAV backup upload. These files open connections",
             OPENERS.toSortedSet(),
             openers,

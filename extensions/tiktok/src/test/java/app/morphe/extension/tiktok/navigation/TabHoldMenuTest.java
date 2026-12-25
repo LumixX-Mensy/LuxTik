@@ -196,6 +196,8 @@ public class TabHoldMenuTest {
         }
         ReflectionHelpers.setStaticField(SettingsStatus.class, "feedNavigationEnabled", false);
         ReflectionHelpers.setStaticField(SettingsStatus.class, "hideReadReceiptsEnabled", false);
+        ReflectionHelpers.setStaticField(SettingsStatus.class, "readAllChatsEnabled", false);
+        Settings.HOLD_INBOX_READ_ALL.resetToDefault();
         for (BooleanSetting setting : picked()) setting.resetToDefault();
         Settings.TAB_HOLD_MENU.resetToDefault();
         Settings.HOLD_HOME_HIDDEN_TABS.resetToDefault();
@@ -228,7 +230,7 @@ public class TabHoldMenuTest {
 
         assertTrue(home.performLongClick());
         assertNull("the settings opened as well", nextStarted());
-        assertEquals(Arrays.asList("Search", "Following", "Friends", "STEM", "Hushfeed settings"), rows());
+        assertEquals(Arrays.asList("Search", "Following", "Friends", "STEM", "LuxTik settings"), rows());
 
         tap("Following");
         assertEquals(Collections.singletonList("Following"), Host.opened);
@@ -241,7 +243,7 @@ public class TabHoldMenuTest {
         tap("Search");
         assertTrue(String.valueOf(nextStarted().getData()).contains("search"));
         home.performLongClick();
-        tap("Hushfeed settings");
+        tap("LuxTik settings");
         assertEquals("morphe_settings", nextStarted().getAction());
     }
 
@@ -253,7 +255,7 @@ public class TabHoldMenuTest {
 
         Settings.HOLD_HOME_CREATE.save(true);
         home.performLongClick();
-        assertEquals(Arrays.asList("Create", "Hushfeed settings"), rows().subList(rows().size() - 2, rows().size()));
+        assertEquals(Arrays.asList("Create", "LuxTik settings"), rows().subList(rows().size() - 2, rows().size()));
         tap("Create");
         Intent camera = nextStarted();
         assertEquals(Intent.ACTION_VIEW, camera.getAction());
@@ -270,7 +272,7 @@ public class TabHoldMenuTest {
         turnOn();
         Settings.HOLD_HOME_IMAGE_SEARCH.save(true);
         home.performLongClick();
-        assertTrue(rows().contains("Hushfeed settings"));
+        assertTrue(rows().contains("LuxTik settings"));
         assertFalse(rows().contains("Search this image"));
     }
 
@@ -357,6 +359,36 @@ public class TabHoldMenuTest {
         assertFalse(Settings.HIDE_READ_RECEIPTS.get());
     }
 
+    @Test public void aHeldInboxOffersToReadEveryChatWithoutTheMenuSwitch() {
+        ReflectionHelpers.setStaticField(SettingsStatus.class, "readAllChatsEnabled", true);
+        installAndResume();
+
+        assertTrue(inbox.performLongClick());
+        assertEquals(Collections.singletonList("Mark all chats as read"), rows());
+
+        Settings.HOLD_INBOX_READ_ALL.save(false);
+        layoutPass();
+        assertFalse("switched off, the hold stayed", inbox.isLongClickable());
+    }
+
+    @Test public void aHeldInboxShowsBothRowsWithTheMenuOn() {
+        ReflectionHelpers.setStaticField(SettingsStatus.class, "readAllChatsEnabled", true);
+        turnOn();
+
+        assertTrue(inbox.performLongClick());
+        assertEquals(Arrays.asList("Mark all chats as read", "Hide read receipts"), rows());
+    }
+
+    @Test public void theOlderReadReceiptsHoldStaysWhereItWasPicked() {
+        ReflectionHelpers.setStaticField(SettingsStatus.class, "readAllChatsEnabled", true);
+        Settings.INBOX_TAB_FLIPS_READ_RECEIPTS.save(true);
+        installAndResume();
+
+        assertTrue(inbox.performLongClick());
+        assertTrue(Settings.HIDE_READ_RECEIPTS.get());
+        assertNull(TabHoldMenu.openForTests());
+    }
+
     @Test public void onAnAccountWithTikToksOwnProfileHoldTheMenuOpensTikToksSheetFromItsRow() {
         List<Object[]> shown = new ArrayList<>();
         Managers.profiles = (fragments, from, reason, extras, gone, left) ->
@@ -364,7 +396,7 @@ public class TabHoldMenuTest {
         turnOn();
 
         assertTrue(ProfileTabWatchHistory.takesSwitcherPress(ProfileTabWatchHistory.PROFILE_TAG));
-        assertEquals(Arrays.asList("Hushfeed settings", "Watch history", "Activity center", "Switch account"), rows());
+        assertEquals(Arrays.asList("LuxTik settings", "Watch history", "Activity center", "Switch account"), rows());
         assertEquals("the sheet opened with the menu", 0, shown.size());
 
         tap("Switch account");
@@ -466,7 +498,7 @@ public class TabHoldMenuTest {
         turnOn();
         assertEquals(1, NavigationTabsFilter.filterTopTabs(all).size());
         home.performLongClick();
-        assertEquals("a tab with no page got a row", Arrays.asList("Search", "Hushfeed settings"), rows());
+        assertEquals("a tab with no page got a row", Arrays.asList("Search", "LuxTik settings"), rows());
 
         Settings.HOLD_HOME_HIDDEN_TABS.save(true);
         assertEquals(all, new ArrayList<>(NavigationTabsFilter.filterTopTabs(all)));
@@ -478,7 +510,7 @@ public class TabHoldMenuTest {
         assertEquals("a reused name stayed hidden", View.VISIBLE, stem.getVisibility());
         home.performLongClick();
         assertEquals("For You has no name over the feed and no row either",
-                Arrays.asList("Search", "Following", "STEM", "For You", "Hushfeed settings"), rows());
+                Arrays.asList("Search", "Following", "STEM", "For You", "LuxTik settings"), rows());
         tap("For You");
         assertEquals(Collections.singletonList("For You"), Host.opened);
 
@@ -494,7 +526,7 @@ public class TabHoldMenuTest {
         Settings.HOLD_HOME_OTHER_TABS.save(false);
         assertEquals(Arrays.asList("Following", "FRIENDS_FEED", "For You"), kept(all));
         home.performLongClick();
-        assertEquals(Arrays.asList("Search", "Following", "Friends", "Hushfeed settings"), rows());
+        assertEquals(Arrays.asList("Search", "Following", "Friends", "LuxTik settings"), rows());
 
         Settings.HOLD_HOME_FOLLOWING.save(false);
         assertEquals(Arrays.asList("FRIENDS_FEED", "For You"), kept(all));

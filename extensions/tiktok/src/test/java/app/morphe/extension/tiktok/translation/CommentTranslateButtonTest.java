@@ -108,7 +108,7 @@ public class CommentTranslateButtonTest {
         assertFalse(CommentTranslateButton.toggleOn(false));
 
         PausedProcess.set(true);
-        assertFalse("paused, the toggle Hushfeed turned on is off", CommentTranslateButton.toggleOn(true));
+        assertFalse("paused, the toggle LuxTik turned on is off", CommentTranslateButton.toggleOn(true));
         PausedProcess.set(false);
         assertTrue(CommentTranslateButton.toggleOn(true));
 

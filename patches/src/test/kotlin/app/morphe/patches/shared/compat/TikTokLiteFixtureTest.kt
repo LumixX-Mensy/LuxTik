@@ -149,7 +149,7 @@ class TikTokLiteFixtureTest {
             it.definingClass == "Landroid/content/pm/ShortcutManager;" &&
                 it.name in setOf("removeAllDynamicShortcuts", "setDynamicShortcuts", "pushDynamicShortcut")
         }.map { it.toString() }.toSet()
-        assertTrue("Lite never clears its shortcuts, so nothing has to put Hushfeed's back", clears.isNotEmpty())
+        assertTrue("Lite never clears its shortcuts, so nothing has to put LuxTik's back", clears.isNotEmpty())
         // The push is how Lite's own four get ahead of Hushfeed's on every start.
         assertTrue("$clears", clears.any { "pushDynamicShortcut" in it })
         assertTrue("$clears", SHORTCUT_CLEARS.containsAll(clears))

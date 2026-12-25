@@ -776,10 +776,14 @@
     "Keep a streak going": [
       "AUTO_STREAK",
       "AUTO_STREAK_RECIPIENT",
+      "AUTO_STREAK_EVERYONE",
       "AUTO_STREAK_MINUTE",
       "AUTO_STREAK_RANDOM",
       "AUTO_STREAK_LATEST_MINUTE",
       "AUTO_STREAK_RANDOM_EACH",
+      "AUTO_STREAK_INTERVAL",
+      "AUTO_STREAK_RANDOM_EMOJI",
+      "AUTO_STREAK_EMOJIS",
       "AUTO_STREAK_MESSAGE",
       "AUTO_STREAK_MIX",
       "AUTO_STREAK_BUILT_IN",
@@ -1263,6 +1267,15 @@
       "SYSTEM_EMOJI",
       "IMPORTED_FONT",
       "IMPORTED_EMOJI_FONT"
+    ],
+    "Read all chats": [
+      "HOLD_INBOX_READ_ALL"
+    ],
+    "Say when your message is read": [
+      "READ_ALERTS"
+    ],
+    "Share with more people at once": [
+      "SHARE_MORE_PEOPLE"
     ]
   },
   "excluded": {

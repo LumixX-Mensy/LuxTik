@@ -59,7 +59,7 @@ public class SettingsPagesTest {
             "# Content", "Feed filter", "Feed tabs", "Comments", "Inbox", "Share sheet",
             "# Media and storage", "Playback", "Downloads",
             "# Look", "Feed screen", "Colors and language",
-            "# App", "App", "Screen time", "Pause and diagnostics", "Backup and restore", "About Hushfeed",
+            "# App", "App", "Screen time", "Pause and diagnostics", "Backup and restore", "About LuxTik",
             "[status card]", "Report a problem", "Export settings", "Import settings",
             "If your account gets suspended", "Support"};
     private final Map<Field, Boolean> statuses = new LinkedHashMap<>();
@@ -107,7 +107,7 @@ public class SettingsPagesTest {
                     "Screen time", "Region", "App"}) {
                 assertFalse(title + " has nothing in it without its patches", routes.contains(title));
             }
-            assertTrue(routes.contains("About Hushfeed"));
+            assertTrue(routes.contains("About LuxTik"));
             assertTrue(routes.contains("Backup and restore"));
             // A heading with every page under it left out of the bundle isn't shown either.
             var screen = home.getPreferenceScreen();
@@ -477,7 +477,7 @@ public class SettingsPagesTest {
                 } else if (row instanceof app.morphe.extension.tiktok.settings.preference.SettingsStatusPreference) {
                     layout.add("[status card]");
                 } else if (app.morphe.extension.shared.settings.BaseSettings.PAUSED.key.equals(row.getKey())) {
-                    layout.add("[Pause Hushfeed]");
+                    layout.add("[Pause LuxTik]");
                 }
             }
             assertEquals(java.util.Arrays.asList(HOME_LAYOUT), layout);
@@ -492,7 +492,7 @@ public class SettingsPagesTest {
             assertTrue("Search is not above the first destination",
                     preferenceIndex(screen, search) < preferenceIndex(screen, menuRows(home).get(0)));
             TextView heading = home.getView().findViewWithTag("hushfeed_page_title");
-            assertEquals("Hushfeed", heading.getText().toString());
+            assertEquals("LuxTik", heading.getText().toString());
             TextView subtitle = home.getView().findViewWithTag("hushfeed_home_subtitle");
             assertNull("the removed promotional introduction returned", subtitle);
             assertNull("Quick setups returned to home", home.findPreference("quick_setups"));
@@ -1677,7 +1677,7 @@ public class SettingsPagesTest {
             EditText input = (EditText) page.getView().findViewWithTag("settings_search_input");
             input.setText("pause");
             Shadows.shadowOf(Looper.getMainLooper()).idle();
-            Preference result = findPreference(page.getPreferenceScreen(), "Pause Hushfeed");
+            Preference result = findPreference(page.getPreferenceScreen(), "Pause LuxTik");
             assertNotNull(result);
 
             assertTrue(result.getOnPreferenceClickListener().onPreferenceClick(result));
@@ -3438,7 +3438,7 @@ assertEquals(View.LAYOUT_DIRECTION_RTL, configuration.getLayoutDirection());
             assertNotNull(findPreference(screen, "Block new feed tabs"));
             assertNotNull(findPreference(screen, "Block new bottom tabs"));
             for (String tikTokOnly : new String[]{"Open TikTok on", "Hide the tab names above the feed",
-                    "Keep For You on a Home tap", "Long-press Home for Hushfeed settings"}) {
+                    "Keep For You on a Home tap", "Long-press Home for LuxTik settings"}) {
                 assertNull(tikTokOnly + " is TikTok's only", findPreference(screen, tikTokOnly));
             }
         }

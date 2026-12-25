@@ -106,7 +106,7 @@ public class SettingsSearchAliasesTest {
         tap(search, "bug", "Report a problem");
         String report = Shadows.shadowOf(owner.get()).getNextStartedActivity().getDataString();
         assertTrue("not a new GitHub report: " + report,
-                report.startsWith("https://github.com/SysAdminDoc/HushFeed/issues/new"));
+                report.startsWith("https://github.com/LumixX-Mensy/LuxTik/issues/new"));
     }
 
     /**

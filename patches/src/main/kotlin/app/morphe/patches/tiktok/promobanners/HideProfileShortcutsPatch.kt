@@ -80,7 +80,7 @@ val hideProfileShortcutsPatch = bytecodePatch(
         "Minis icons in your profile's menu, and close the Get Coins page and coin package " +
         "sheets as they open. It can " +
         "also turn Thoughts on for accounts " +
-        "TikTok left out. Starts off. Turn it on in Hushfeed settings > App, then restart TikTok.",
+        "TikTok left out. Starts off. Turn it on in LuxTik settings > App, then restart TikTok.",
     default = true,
 ) {
     category("Feed")

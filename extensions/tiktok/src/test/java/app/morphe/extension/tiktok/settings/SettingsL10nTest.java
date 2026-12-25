@@ -70,12 +70,12 @@ public class SettingsL10nTest {
 
     private static final String[] QUIET_INDEX_COPY = {
             "Make it yours.", "Your feed. Your rules.",
-            "Your feed", "Conversations", "Saving and sharing", "Privacy and app", "Hushfeed",
-            "About", "Your settings", "About Hushfeed", "Version, changes and licenses",
+            "Your feed", "Conversations", "Saving and sharing", "Privacy and app", "LuxTik",
+            "About", "Your settings", "About LuxTik", "Version, changes and licenses",
             "Budgets and reminders",
-            "Paused", "Restart pending", "Hushfeed is active", "Hushfeed is paused",
-            "Pause Hushfeed's switches after TikTok restarts. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.",
-            "Hushfeed's switches are paused. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay."
+            "Paused", "Restart pending", "LuxTik is active", "LuxTik is paused",
+            "Pause LuxTik's switches after TikTok restarts. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay.",
+            "LuxTik's switches are paused. Your settings stay saved. Changes made when you patched, like the app's name or icon, stay."
     };
 
     @Test public void concurrentFirstLookupsShareOneCompleteTable() throws Exception {
@@ -202,7 +202,7 @@ public class SettingsL10nTest {
                 assertEquals(language + " did not generate " + key, source.get(key), generated.get(key));
             }
             for (String retired : new String[]{
-                    "From the next start TikTok runs as if it weren't patched, so you can tell whether a problem comes from Hushfeed. Your settings stay as they are.",
+                    "From the next start TikTok runs as if it weren't patched, so you can tell whether a problem comes from LuxTik. Your settings stay as they are.",
                     "TikTok runs as if it weren't patched. Your settings stay as they are."}) {
                 assertFalse(language + " still carries the claim that Pause restores the original app",
                         source.containsKey(retired));
@@ -3535,7 +3535,9 @@ public class SettingsL10nTest {
                 // A percentage as NumberFormat writes it in the shown language: the Comment
                 // sheet height's choices, 40% here, %40 in Turkish (#666).
                 || text.matches("\\p{Nd}+\\s?[%\\x{066A}]|%\\s?\\p{Nd}+")
-                || text.matches(".*\\(\\d{5,6}\\)");
+                || text.matches(".*\\(\\d{5,6}\\)")
+                // LuxTik: the emojis picked for streak messages, the same in every language.
+                || text.codePoints().noneMatch(Character::isLetterOrDigit);
     }
 
     @Test
@@ -4546,7 +4548,7 @@ public class SettingsL10nTest {
                     "Quality, files, subtitles and hand-off", "People, shortcuts and sending controls",
                     "Choose which rows and controls appear", "Tracking, device access and links",
                     "Country and network preferences", "Layout, search, profile and system",
-                    "Pause Hushfeed, logging, hook status and reports",
+                    "Pause LuxTik, logging, hook status and reports",
                     "Save, restore, reset and undo your settings"}) {
                 strings.add(L10n.t(activity, section));
             }

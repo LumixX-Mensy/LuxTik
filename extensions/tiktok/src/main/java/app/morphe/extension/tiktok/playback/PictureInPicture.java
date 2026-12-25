@@ -2273,7 +2273,7 @@ public final class PictureInPicture {
 
     @RequiresApi(26)
     private static RemoteAction menuAction(Context context) {
-        String label = L10n.t("Hushfeed menu");
+        String label = L10n.t("LuxTik menu");
         return new RemoteAction(LivePipRecord.menuIcon(), label, label, pending(context, ACTION_MENU, 3));
     }
 

@@ -39,7 +39,7 @@ public final class RiskNoticePreference extends Preference {
     // Only what reports show: no Hushfeed user has reported a ban, so it says that, not HushGram's
     // ban wording. The app and its company are named in words anyone can follow.
     static final String SUMMARY = "TikTok's terms don't allow changed versions of its app like this one, but so "
-            + "far nobody has reported an account banned for using Hushfeed. Switches with a red ! change what "
+            + "far nobody has reported an account banned for using LuxTik. Switches with a red ! change what "
             + "the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off "
             + "if you'd rather play it safe.";
     static final String GOT_IT = "Got it";

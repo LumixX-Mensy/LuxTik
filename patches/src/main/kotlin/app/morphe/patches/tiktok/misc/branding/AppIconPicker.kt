@@ -47,11 +47,11 @@ internal fun iconAliasName(key: String) = ICON_ALIAS_PREFIX + iconId(key)
 internal fun iconResourceName(key: String) = ICON_RESOURCE_PREFIX + iconId(key)
 
 /**
- * The icons the picker offers: every style drawn from TikTok's own icon, then the one the options
+ * The icons the picker offers: LuxTik's own, then every style drawn from TikTok's own icon, then the one the options
  * drew when they set a picture or a background color, which is then the one that starts on.
  */
 internal fun pickerIconKeys(custom: Boolean): List<String> =
-    IconStyle.entries.map { it.key } + listOfNotNull(CUSTOM_ICON_KEY.takeIf { custom })
+    LuxTikIcon.entries.map { it.key } + IconStyle.entries.map { it.key } + listOfNotNull(CUSTOM_ICON_KEY.takeIf { custom })
 
 /**
  * TikTok's one launcher entry, checked before anything is written so a refusal changes nothing.
@@ -65,7 +65,7 @@ internal fun pickerLauncherEntry(manifest: Document): Element {
         throw PatchException(
             "Custom launcher icon: the icon picker expects TikTok's only home screen entry to be " +
                 "$TIKTOK_LAUNCHER, and this TikTok lists ${names.ifEmpty { listOf("none") }.joinToString()}. " +
-                "Nothing was changed. Patch with Pick the icon in Hushfeed off.",
+                "Nothing was changed. Patch with Pick the icon in LuxTik off.",
         )
     }
     return entries.single()
@@ -145,7 +145,10 @@ internal fun pickerIcon(
     background: String?,
 ): Document {
     val icon = readXml(original)
-    if (key == CUSTOM_ICON_KEY) {
+    val lux = LuxTikIcon.of(key)
+    if (lux != null) {
+        drawLuxTikIcon(icon, lux)
+    } else if (key == CUSTOM_ICON_KEY) {
         restyleAdaptiveIcon(icon, layers, chosen, picture, background)
     } else {
         restyleAdaptiveIcon(icon, layers, IconStyle.entries.single { it.key == key })

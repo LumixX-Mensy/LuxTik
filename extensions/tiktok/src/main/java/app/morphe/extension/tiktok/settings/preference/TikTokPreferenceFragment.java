@@ -175,7 +175,7 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
         REGION("Region", "Country and network preferences", SettingsMenuPreference.Icon.REGION),
         BEHAVIOR("App", "Layout, search, profile and system", SettingsMenuPreference.Icon.BEHAVIOR),
         LOOK("Colors and language", "Theme, animated text and language", SettingsMenuPreference.Icon.PALETTE),
-        DIAGNOSTICS("Pause and diagnostics", "Pause Hushfeed, logging, hook status and reports", SettingsMenuPreference.Icon.DIAGNOSTICS),
+        DIAGNOSTICS("Pause and diagnostics", "Pause LuxTik, logging, hook status and reports", SettingsMenuPreference.Icon.DIAGNOSTICS),
         BACKUP("Backup and restore", "Save, restore, reset and undo your settings", SettingsMenuPreference.Icon.BACKUP);
 
         final String title;
@@ -195,7 +195,7 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
      * are gone, and a restart marker naming one of those opens the home page.
      */
     enum Hub {
-        ABOUT("About Hushfeed", "Version, changes and licenses");
+        ABOUT("About LuxTik", "Version, changes and licenses");
 
         final String title;
         final String description;
@@ -211,7 +211,7 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
             ImportSeenVideoHistoryPreference.pickFile(activeFragment);
         } else {
             SettingsActionBanner.showNotice(Utils.getContext(), L10n.t(
-                    "Reopen Hushfeed settings, then choose the file"));
+                    "Reopen LuxTik settings, then choose the file"));
         }
     }
 
@@ -221,7 +221,7 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
             ImportedFontPreference.pickFile(activeFragment, emoji);
         } else {
             SettingsActionBanner.showNotice(Utils.getContext(), L10n.t(
-                    "Reopen Hushfeed settings, then choose the file"));
+                    "Reopen LuxTik settings, then choose the file"));
         }
     }
 
@@ -231,7 +231,7 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
             CustomBadgePreference.pickFile(activeFragment);
         } else {
             SettingsActionBanner.showNotice(Utils.getContext(), L10n.t(
-                    "Reopen Hushfeed settings, then choose the file"));
+                    "Reopen LuxTik settings, then choose the file"));
         }
     }
 
@@ -241,7 +241,7 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
             LikesExportPreference.pickFile(activeFragment);
         } else {
             SettingsActionBanner.showNotice(Utils.getContext(), L10n.t(
-                    "Reopen Hushfeed settings, then choose the file"));
+                    "Reopen LuxTik settings, then choose the file"));
         }
     }
 
@@ -268,7 +268,7 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
             SeenHistoryFilePreference.pickFile(activeFragment, request);
         } else {
             SettingsActionBanner.showNotice(Utils.getContext(), L10n.t(
-                    "Reopen Hushfeed settings, then choose the file"));
+                    "Reopen LuxTik settings, then choose the file"));
         }
     }
 

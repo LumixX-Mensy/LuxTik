@@ -338,7 +338,7 @@ val advancedDownloadsPatch = bytecodePatch(
         "a save button on the video, and pick videos on a profile grid to save in one run (or " +
         "delete your own picked posts). A video already on the phone saves with no connection. " +
         "Starts off. Turn it on in " +
-        "Hushfeed settings > Downloads. The save button's switch is in Feed screen > Buttons " +
+        "LuxTik settings > Downloads. The save button's switch is in Feed screen > Buttons " +
         "on videos.",
 ) {
     category("Downloads")

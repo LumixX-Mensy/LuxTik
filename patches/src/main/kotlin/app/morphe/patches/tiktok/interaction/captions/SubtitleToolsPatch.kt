@@ -46,7 +46,7 @@ val subtitleToolsPatch = bytecodePatch(
     description = "Lets you make captions bigger, change their background and keep them in " +
         "clear display, bring back TikTok's captions switch where it's missing, skip the part of " +
         "a video whose caption has a promo word you list, and save subtitle files with downloaded " +
-        "videos. Starts off. Turn it on in Hushfeed settings > Feed screen, Feed filter for promo " +
+        "videos. Starts off. Turn it on in LuxTik settings > Feed screen, Feed filter for promo " +
         "words, and Downloads for subtitle files.",
 ) {
     category("Playback")

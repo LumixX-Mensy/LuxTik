@@ -267,7 +267,7 @@ public class SettingsUiTest {
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             activity.setContentView(row);
 
-            SettingsUi.reportFieldError(field, "Hushfeed can't read the creator pattern /[/");
+            SettingsUi.reportFieldError(field, "LuxTik can't read the creator pattern /[/");
 
             assertEquals("the reason was added to the row beside the box and the Add button", 2,
                     row.getChildCount());
@@ -279,7 +279,7 @@ public class SettingsUiTest {
             assertSame(field, column.getChildAt(0));
             assertEquals("the box's column lost the box's share of the row", 1f,
                     ((android.widget.LinearLayout.LayoutParams) column.getLayoutParams()).weight, 0f);
-            assertEquals("Hushfeed can't read the creator pattern /[/",
+            assertEquals("LuxTik can't read the creator pattern /[/",
                     ((TextView) column.getChildAt(1)).getText().toString());
         }
     }
@@ -317,7 +317,7 @@ public class SettingsUiTest {
         assertTrue("the value control is shorter than a 48dp touch target",
                 spinner.getMinimumHeight() >= SettingsUi.dp(activity, 48));
         assertNotNull("the value popup kept the host background", spinner.getPopupBackground());
-        assertTrue("the value popup is not a Hushfeed surface",
+        assertTrue("the value popup is not a LuxTik surface",
                 spinner.getPopupBackground() instanceof android.graphics.drawable.GradientDrawable);
     }
 

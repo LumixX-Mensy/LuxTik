@@ -75,7 +75,7 @@ public class FollowAnswersReportTest {
         String report = report();
         assertTrue(report, report.contains(SECTION + "\n"));
         assertTrue(report, report.contains("follow: TikTok accepted it at "));
-        assertTrue(report, report.contains("(status_code 0, now following), with Hushfeed on"));
+        assertTrue(report, report.contains("(status_code 0, now following), with LuxTik on"));
         assertTrue(report, report.contains("said not following, so TikTok undid it on its side"));
         assertTrue(report, report.contains(
                 "follows since TikTok started: 1 accepted, 0 refused, 1 undone afterwards, 0 confirmed kept"));
@@ -101,7 +101,7 @@ public class FollowAnswersReportTest {
 
         String report = report();
         assertTrue(report, report.contains("like: TikTok refused a video like at "));
-        assertTrue(report, report.contains("(status_code 10007: Too fast), with Hushfeed on"));
+        assertTrue(report, report.contains("(status_code 10007: Too fast), with LuxTik on"));
         assertTrue(report, report.contains("likes since TikTok started: 0 accepted, 1 refused"));
     }
 
@@ -208,7 +208,7 @@ public class FollowAnswersReportTest {
         assertTrue(report, report.contains("sign-in: TikTok accepted /passport/user/login/ at "));
         assertTrue(report, report.contains(
                 "last sign-in step TikTok turned down: TikTok turned down " + SEND_CODE + " at "));
-        assertTrue(report, report.contains("(error_code 7: " + MAX_ATTEMPTS + "), with Hushfeed on"));
+        assertTrue(report, report.contains("(error_code 7: " + MAX_ATTEMPTS + "), with LuxTik on"));
         assertTrue(report, report.contains("sign-in steps since TikTok started: 1 accepted, 1 turned down"));
         assertFalse(report, report.contains("account/info"));
         assertFalse(report, report.contains("Dana Q"));

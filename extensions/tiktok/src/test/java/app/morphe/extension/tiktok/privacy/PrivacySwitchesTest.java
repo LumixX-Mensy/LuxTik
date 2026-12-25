@@ -756,7 +756,7 @@ public class PrivacySwitchesTest {
         assertTrue(on.toString(), on.contains("Held back by the switch: 2"));
         PausedProcess.set(true);
         try {
-            assertEquals("Hushfeed is paused, so TikTok sends every view report",
+            assertEquals("LuxTik is paused, so TikTok sends every view report",
                     WatchHistoryRecording.Report.INSTANCE.lines().get(1));
         } finally {
             PausedProcess.set(false);

@@ -66,8 +66,8 @@ public class ToastTextTest {
 
     /** The S22 cut a message like this after "setti", with the rest of it gone. */
     @Test public void aLongerMessageBreaksBetweenItsSentences() {
-        assertEquals(Arrays.asList("Saving...", "To cancel, open Downloads in Hushfeed settings."),
-                ToastText.parts(context, "Saving... To cancel, open Downloads in Hushfeed settings."));
+        assertEquals(Arrays.asList("Saving the video...", "To cancel, open Downloads in LuxTik settings."),
+                ToastText.parts(context, "Saving the video... To cancel, open Downloads in LuxTik settings."));
     }
 
     /** Android 11 and older draw the whole toast, so nothing is split there. */

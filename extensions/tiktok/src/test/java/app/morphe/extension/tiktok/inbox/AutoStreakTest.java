@@ -76,6 +76,11 @@ public class AutoStreakTest {
         StreakMessenger.readyForTests = true;
         SignedInUser.idForTests = "200";
         AutoStreak.nowForTests = at(2026, Calendar.SEPTEMBER, 30, 9, 0);
+        // LuxTik starts on an interval and random emojis. The tests above the LuxTik ones are
+        // about the daily time and the typed message.
+        Settings.AUTO_STREAK_INTERVAL.save(0);
+        Settings.AUTO_STREAK_RANDOM_EMOJI.save(false);
+        Settings.AUTO_STREAK_EVERYONE.save(false);
     }
 
     @After public void tearDown() {
@@ -109,6 +114,11 @@ public class AutoStreakTest {
         Settings.AUTO_STREAK_MIX.resetToDefault();
         Settings.AUTO_STREAK_BUILT_IN.resetToDefault();
         Settings.AUTO_STREAK_MISSED.resetToDefault();
+        Settings.AUTO_STREAK_INTERVAL.resetToDefault();
+        Settings.AUTO_STREAK_RANDOM_EMOJI.resetToDefault();
+        Settings.AUTO_STREAK_EMOJIS.resetToDefault();
+        Settings.AUTO_STREAK_EVERYONE.resetToDefault();
+        StreakFriends.forget();
     }
 
     private static void resetProcessState() {
@@ -1498,4 +1508,286 @@ public class AutoStreakTest {
         assertEquals(StreakMessenger.Answer.RETRYING, StreakMessenger.answerOf(true, new Retrying()));
     }
 
+
+    // ---------------------------------------------------------------------------------------
+    // LuxTik: a message every so many hours, and random emojis.
+
+    private static final long HOUR = 60 * 60_000L;
+
+    @Test public void theIntervalStartsAtTwentyTwoHoursWithTenRandomEmojis() {
+        assertEquals(22, (int) Settings.AUTO_STREAK_INTERVAL.defaultValue);
+        assertTrue(Settings.AUTO_STREAK_RANDOM_EMOJI.defaultValue);
+        assertEquals(10, AutoStreak.emojisIn(Settings.AUTO_STREAK_EMOJIS.defaultValue).size());
+    }
+
+    @Test public void turningTheIntervalOnSendsNothingUntilItHasPassed() {
+        long since = AutoStreak.now();
+        AutoStreak.State state = active(since);
+        AutoStreak.Times every = new AutoStreak.Every(22, since);
+        assertFalse(AutoStreak.isDue(state, since, every));
+        assertFalse(AutoStreak.isDue(state, since + 21 * HOUR, every));
+        assertEquals(since + 22 * HOUR, AutoStreak.nextAlarm(state, since, every));
+        assertEquals(since + 22 * HOUR, AutoStreak.nextAlarm(state, since + 21 * HOUR, every));
+        assertTrue(AutoStreak.isDue(state, since + 22 * HOUR, every));
+    }
+
+    @Test public void oneMessageGoesPerIntervalAndTheNextIsOneIntervalLater() {
+        long since = AutoStreak.now();
+        for (int hours : new int[]{1, 10, 22, 23}) {
+            AutoStreak.State state = active(since);
+            AutoStreak.Times every = new AutoStreak.Every(hours, since);
+            long due = since + hours * HOUR;
+            state.markSent(every.key(due), "");
+            assertFalse(AutoStreak.isDue(state, due, every));
+            assertFalse(AutoStreak.isDue(state, due + hours * HOUR - 2 * 60_000L, every));
+            assertEquals(due + hours * HOUR, AutoStreak.nextAlarm(state, due, every));
+            assertTrue(AutoStreak.isDue(state, due + hours * HOUR, every));
+        }
+    }
+
+    @Test public void aPhoneThatWasOffForDaysSendsOneMessageNotOneForEachMissedInterval() {
+        long since = AutoStreak.now();
+        AutoStreak.State state = active(since);
+        AutoStreak.Times every = new AutoStreak.Every(10, since);
+        long back = since + 57 * HOUR;
+        assertTrue(AutoStreak.isDue(state, back, every));
+        state.markSent(every.key(back), "");
+        assertFalse(AutoStreak.isDue(state, back, every));
+        assertEquals(since + 60 * HOUR, AutoStreak.nextAlarm(state, back, every));
+    }
+
+    /** What keeps a streak: whatever the hour it was turned on, no calendar day goes without one. */
+    @Test public void noCalendarDayIsLeftOutAcrossTheClockChange() {
+        for (int hours : new int[]{10, 22}) {
+            for (int startHour = 0; startHour < 24; startHour++) {
+                long since = at(2026, Calendar.OCTOBER, 10, startHour, 30);
+                AutoStreak.Times every = new AutoStreak.Every(hours, since);
+                java.util.Set<String> days = new java.util.HashSet<>();
+                long sent = since;
+                while (sent < since + 45 * 24 * HOUR) {
+                    sent = every.at(sent, 1);
+                    days.add(AutoStreak.day(sent));
+                }
+                Calendar day = Calendar.getInstance();
+                day.setTimeInMillis(at(2026, Calendar.OCTOBER, 12, 12, 0));
+                for (int index = 0; index < 40; index++, day.add(Calendar.DAY_OF_YEAR, 1)) {
+                    String name = AutoStreak.day(day.getTimeInMillis());
+                    assertTrue(hours + " h from " + startHour + ":30 leaves out " + name, days.contains(name));
+                }
+            }
+        }
+    }
+
+    @Test public void aFailedMessageRetriesInsideItsIntervalAndNotPastItsEnd() {
+        long since = AutoStreak.now();
+        AutoStreak.State state = active(since);
+        AutoStreak.Times every = new AutoStreak.Every(2, since);
+        long due = since + 2 * HOUR;
+        state.tryDay = every.key(due);
+        state.tries = 1;
+        assertEquals(due + AutoStreak.RETRY_MILLIS, AutoStreak.nextAlarm(state, due, every));
+        long late = due + 2 * HOUR - 5 * 60_000L;
+        assertEquals("the next interval has its own message", since + 4 * HOUR,
+                AutoStreak.nextAlarm(state, late, every));
+    }
+
+    @Test public void emojisAreSplitOnSpacesWithoutRepeatsAndStopAtTen() {
+        assertEquals(List.of("🔥", "❤️", "👩‍❤️‍👨"), AutoStreak.emojisIn("  🔥 ❤️\n🔥  👩‍❤️‍👨 "));
+        assertEquals(10, AutoStreak.emojisIn("1 2 3 4 5 6 7 8 9 10 11 12").size());
+        Settings.AUTO_STREAK_EMOJIS.save("   ");
+        assertEquals("an empty list falls back to the first ten", 10, AutoStreak.emojis().size());
+    }
+
+    @Test public void eachSendPicksOneOfTheEmojisAndARetryKeepsIt() {
+        Settings.AUTO_STREAK_RANDOM_EMOJI.save(true);
+        Settings.AUTO_STREAK_EMOJIS.save("🔥 😎 👋");
+        long since = AutoStreak.now();
+        AutoStreak.Times every = new AutoStreak.Every(22, since);
+        java.util.Map<String, Integer> seen = new java.util.HashMap<>();
+        for (int send = 1; send <= 300; send++) {
+            String stretch = every.key(since + send * 22 * HOUR);
+            String picked = AutoStreak.message("friend.one", stretch);
+            assertEquals(picked, AutoStreak.message("friend.one", stretch));
+            seen.merge(picked, 1, Integer::sum);
+        }
+        assertEquals(java.util.Set.of("🔥", "😎", "👋"), seen.keySet());
+        for (int times : seen.values()) assertTrue("picks are spread: " + seen, times > 60);
+    }
+
+    @Test public void theIntervalSendsThroughTikTokOnceAndArmsTheNextAlarm() throws Exception {
+        contacts("200", "100", "friend.one", "Friend");
+        Settings.AUTO_STREAK_INTERVAL.save(22);
+        Settings.AUTO_STREAK_RANDOM_EMOJI.save(true);
+        Settings.AUTO_STREAK_EMOJIS.save("😎");
+        Settings.AUTO_STREAK.save(true);
+        Settings.AUTO_STREAK_RECIPIENT.save("friend.one");
+        long since = AutoStreak.now();
+        AutoStreak.recipientChanged(context, "");
+        AutoStreak.settingsChanged(context, true);
+        assertEquals("too early", AutoStreak.Result.NONE, attemptOnWorker(true, false));
+        AutoStreak.nowForTests = since + 22 * HOUR;
+        assertEquals(AutoStreak.Result.DISPATCHED, attemptOnWorker(true, false));
+        assertEquals(List.of("😎"), receivedTexts());
+        assertEquals("not twice", AutoStreak.Result.NONE, attemptOnWorker(true, false));
+        assertEquals(1, receivedTexts().size());
+        assertEquals(since + 44 * HOUR,
+                AutoStreak.nextAlarm(AutoStreak.state(), AutoStreak.now(), AutoStreak.times()));
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // LuxTik: everyone with a streak, found in TikTok's own record.
+
+    /** The streak table as TikTok 48.3.3 creates it, and one row the way it writes them. */
+    private void streak(String self, String id, int target, int business, String data) {
+        File file = context.getDatabasePath("db_im_contact-" + self);
+        file.getParentFile().mkdirs();
+        try (SQLiteDatabase database = SQLiteDatabase.openOrCreateDatabase(file, null)) {
+            database.execSQL("CREATE TABLE IF NOT EXISTS IM_USER_BASE_INFO (UID TEXT, NICK_NAME TEXT, UNIQUE_ID TEXT)");
+            database.execSQL("CREATE TABLE IF NOT EXISTS `USER_INTERACTION` (`ID` TEXT NOT NULL, `TARGET_TYPE` INTEGER NOT NULL, "
+                    + "`BUSINESS_TYPE` INTEGER NOT NULL, `DATA` TEXT, PRIMARY KEY(`ID`, `TARGET_TYPE`, `BUSINESS_TYPE`))");
+            database.execSQL("INSERT OR REPLACE INTO USER_INTERACTION VALUES (?, ?, ?, ?)",
+                    new Object[]{id, target, business, data});
+        }
+        StreakFriends.forget();
+    }
+
+    private static String streakData(String id, int days, long startsAt, long endsAt) {
+        return "{\"conv_type\":1,\"conv_id\":\"" + id + "\",\"active_start\":" + startsAt / 1000
+                + ",\"active_before\":" + (endsAt / 1000 - 86_400) + ",\"end_at\":" + endsAt / 1000
+                + ",\"streak\":" + days + ",\"users\":[{\"uid\":100},{\"uid\":200}]}";
+    }
+
+    private void streak(String id, int days, long endsAt) {
+        streak("200", id, 1, 1, streakData(id, days, endsAt - 72 * HOUR, endsAt));
+    }
+
+    private void keepEveryone() {
+        Settings.AUTO_STREAK_EVERYONE.save(true);
+        Settings.AUTO_STREAK_INTERVAL.save(22);
+        Settings.AUTO_STREAK_MESSAGE.save("🔥");
+        Settings.AUTO_STREAK.save(true);
+        AutoStreak.settingsChanged(context, true);
+    }
+
+    @Test public void everyoneWithAStreakIsMessagedWithoutEnteringAnyone() throws Exception {
+        assertTrue("on from the start", Settings.AUTO_STREAK_EVERYONE.defaultValue);
+        long since = AutoStreak.now();
+        contacts("200", "100", "lina", "Lina 🌸");
+        contacts("200", "300", "max", "Max");
+        streak("0:1:100:200", 41, since + 48 * HOUR);
+        streak("0:1:200:300", 5, since + 48 * HOUR);
+        keepEveryone();
+        assertEquals("turning it on sends nothing", AutoStreak.Result.NONE, attemptOnWorker(true, false));
+        assertTrue(AutoStreak.everyoneLine(context), AutoStreak.everyoneLine(context).contains("Lina 🌸\u00A041, Max\u00A05"));
+
+        AutoStreak.nowForTests = since + 22 * HOUR;
+        assertTrue(AutoStreak.isDue(AutoStreak.state(), AutoStreak.now(), AutoStreak.times()));
+        assertEquals(AutoStreak.Result.DISPATCHED, attemptOnWorker(true, false));
+        assertEquals(List.of("0:1:100:200", "0:1:200:300"), receivedChats());
+        assertEquals("not twice", AutoStreak.Result.NONE, attemptOnWorker(true, false));
+        assertEquals(2, receivedChats().size());
+        assertEquals(since + 44 * HOUR,
+                AutoStreak.nextAlarm(AutoStreak.state(), AutoStreak.now(), AutoStreak.times()));
+    }
+
+    @Test public void onlyStreaksTikTokCountsAsAliveInPrivateChatsAreKept() {
+        long now = AutoStreak.now();
+        streak("0:1:100:200", 3, now + 1_000);
+        streak("0:1:200:301", 9, now);
+        streak("0:1:200:302", 0, now + 48 * HOUR);
+        streak("200", "0:1:200:303", 1, 1, streakData("0:1:200:303", 4, now + 60_000, now + 48 * HOUR));
+        streak("200", "0:1:200:304", 1, 1, "{\"streak\":7,\"active_start\":1,\"end_at\":99999999999}");
+        streak("200", "0:1:200:305", 1, 1, "not json");
+        streak("200", "0:1:200:306", 1, 1, null);
+        streak("200", "0:1:200:307", 1, 2, streakData("0:1:200:307", 8, now - HOUR, now + 48 * HOUR));
+        streak("200", "7411:200", 2, 1, streakData("7411", 8, now - HOUR, now + 48 * HOUR));
+        streak("200", "0:1:200:308:200", 1, 1, streakData("0:1:200:308", 8, now - HOUR, now + 48 * HOUR));
+        streak("200", "0:1:200:200", 1, 1, streakData("0:1:200:200", 8, now - HOUR, now + 48 * HOUR));
+        List<StreakFriends.Friend> alive = StreakFriends.alive(context, "200", now);
+        assertEquals(1, alive.size());
+        assertEquals("0:1:100:200", alive.get(0).conversation);
+        assertEquals("a chat with someone the contacts don't hold still counts", "—", alive.get(0).name);
+        assertTrue(StreakFriends.alive(context, "999", now).isEmpty());
+        assertTrue(StreakFriends.alive(context, null, now).isEmpty());
+    }
+
+    @Test public void someoneEnteredByHandWhoAlsoHasAStreakGetsOneMessage() throws Exception {
+        long since = AutoStreak.now();
+        contacts("200", "100", "Lina.B", "Lina 🌸");
+        contacts("200", "300", "max", "Max 🌵");
+        contacts("200", "400", "zoe", "Zoe");
+        streak("0:1:100:200", 41, since + 48 * HOUR);
+        streak("0:1:200:300", 5, since + 48 * HOUR);
+        Settings.AUTO_STREAK_RECIPIENT.save("@lina.b, Max 🌵, zoe");
+        AutoStreak.recipientChanged(context, "");
+        keepEveryone();
+        AutoStreak.nowForTests = since + 22 * HOUR;
+        assertEquals(AutoStreak.Result.DISPATCHED, attemptOnWorker(true, false));
+        assertEquals(List.of("0:1:100:200", "0:1:200:300", "0:1:200:400"), receivedChats());
+        assertTrue(AutoStreak.statusLine(context), AutoStreak.statusLine(context).startsWith("Sent to 3/3 chats."));
+    }
+
+    @Test public void aStreakThatEndedIsLeftAloneAndANewOneJoinsOnItsOwn() throws Exception {
+        long since = AutoStreak.now();
+        contacts("200", "100", "lina", "Lina");
+        contacts("200", "300", "max", "Max");
+        streak("0:1:100:200", 41, since + 20 * HOUR);
+        keepEveryone();
+        streak("0:1:200:300", 3, since + 48 * HOUR);
+        AutoStreak.nowForTests = since + 22 * HOUR;
+        assertEquals(AutoStreak.Result.DISPATCHED, attemptOnWorker(true, false));
+        assertEquals(List.of("0:1:200:300"), receivedChats());
+    }
+
+    @Test public void withNoStreaksNothingWakesTikTokUntilTheNextInterval() {
+        long since = AutoStreak.now();
+        keepEveryone();
+        AutoStreak.nowForTests = since + 22 * HOUR;
+        AutoStreak.State state = AutoStreak.state();
+        assertFalse(AutoStreak.isDue(state, AutoStreak.now(), AutoStreak.times()));
+        assertEquals(since + 44 * HOUR, AutoStreak.nextAlarm(state, AutoStreak.now(), AutoStreak.times()));
+        assertTrue(AutoStreak.statusLine(context), AutoStreak.statusLine(context).startsWith("Nobody has a streak"));
+        Settings.AUTO_STREAK_INTERVAL.save(0);
+        AutoStreak.nowForTests = at(2026, Calendar.OCTOBER, 2, 9, 0);
+        assertEquals("once a day waits for today's time", at(2026, Calendar.OCTOBER, 2, 12, 0),
+                AutoStreak.nextAlarm(AutoStreak.state(), AutoStreak.now(), AutoStreak.times()));
+    }
+
+    /** A process an alarm started can't name the account yet, and still has to know who to message. */
+    @Test public void anAlarmFindsTheStreaksBeforeTikTokSaysWhoIsSignedIn() {
+        long since = AutoStreak.now();
+        contacts("200", "100", "lina", "Lina");
+        streak("0:1:100:200", 41, since + 48 * HOUR);
+        keepEveryone();
+        assertEquals("200", AutoStreak.state().owner);
+        AutoStreak.nowForTests = since + 22 * HOUR;
+        SignedInUser.idForTests = "";
+        StreakFriends.forget();
+        assertTrue(AutoStreak.isDue(AutoStreak.state(), AutoStreak.now(), AutoStreak.times()));
+    }
+
+    @Test public void anotherAccountsStreaksAreNotMessagedFromThisOne() throws Exception {
+        long since = AutoStreak.now();
+        contacts("200", "100", "lina", "Lina");
+        streak("0:1:100:200", 41, since + 48 * HOUR);
+        keepEveryone();
+        AutoStreak.nowForTests = since + 22 * HOUR;
+        SignedInUser.idForTests = "500";
+        assertEquals(AutoStreak.Result.OTHER_ACCOUNT, attemptOnWorker(true, false));
+        assertTrue(receivedChats().isEmpty());
+        AutoStreak.settingsChanged(context, true);
+        assertEquals("turning it on again moves it to the account signed in now", "500", AutoStreak.state().owner);
+    }
+
+    @Test public void editingTheListDoesNotPutOffTheStreaksFoundOnTheirOwn() {
+        long since = AutoStreak.now();
+        contacts("200", "100", "lina", "Lina");
+        streak("0:1:100:200", 41, since + 72 * HOUR);
+        keepEveryone();
+        AutoStreak.recipientChanged(context, "");
+        AutoStreak.nowForTests = since + 23 * HOUR;
+        Settings.AUTO_STREAK_RECIPIENT.save("zoe");
+        AutoStreak.recipientChanged(context, "");
+        assertTrue("Lina's message is still due", AutoStreak.isDue(AutoStreak.state(), AutoStreak.now(), AutoStreak.times()));
+    }
 }

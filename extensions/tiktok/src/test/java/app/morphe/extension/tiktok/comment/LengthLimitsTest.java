@@ -64,7 +64,7 @@ public class LengthLimitsTest {
                 5, LengthLimits.tiktokHashtagLimit(LengthLimits.LIFTED));
 
         PausedProcess.set(true);
-        assertEquals("Pause Hushfeed keeps TikTok's cap", 5, LengthLimits.hashtagLimit(5));
+        assertEquals("Pause LuxTik keeps TikTok's cap", 5, LengthLimits.hashtagLimit(5));
         assertEquals(5, LengthLimits.tiktokHashtagLimit(5));
     }
 

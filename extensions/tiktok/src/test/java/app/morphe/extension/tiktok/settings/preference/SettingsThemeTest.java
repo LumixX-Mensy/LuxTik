@@ -113,7 +113,7 @@ public class SettingsThemeTest {
             assertArrayEquals(new CharSequence[]{"tiktok", "dark", "light"}, theme.getEntryValues());
             assertArrayEquals(new CharSequence[]{"Match TikTok", "Always dark", "Always light"},
                     theme.getEntries());
-            assertNotNull("the row has no icon beside Pause Hushfeed's", theme.getIcon());
+            assertNotNull("the row has no icon beside Pause LuxTik's", theme.getIcon());
 
             assertTrue(theme.getOnPreferenceChangeListener().onPreferenceChange(theme, "dark"));
             assertEquals("dark", Settings.SETTINGS_THEME.get());

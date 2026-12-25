@@ -83,7 +83,7 @@ public final class HomeTabSettingsShortcut {
             if (!Settings.HOME_TAB_OPENS_SETTINGS.get()) return false;
             TikTokActivityHook.openSettings();
         } catch (Throwable error) {
-            Logger.printException(() -> "Could not open Hushfeed settings from the Home tab", error);
+            Logger.printException(() -> "Could not open LuxTik settings from the Home tab", error);
         }
         // Handled, so the release that ends the press isn't also a tap that reloads the feed.
         return true;

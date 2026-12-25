@@ -1,8 +1,21 @@
 # Changelog
 
-Every Hushfeed release, newest first.
+LuxTik is built on [Hushfeed](https://github.com/SysAdminDoc/hushfeed). Its own releases come first, then the Hushfeed releases it grew from.
 
 ## Unreleased
+
+## 1.0.0 (2026-12-25)
+
+### Features
+
+* `Everyone you have a streak with` in Keep a streak going finds your streaks by itself. TikTok keeps the list, and LuxTik only reads it. A streak that ends drops out and a new one joins in.
+* `Hours between messages` in Keep a streak going sends a new message every 1 to 23 hours, so a streak never waits for the end of a day. It starts at 22 hours. Set it to 0 for one message a day at a time you pick.
+* `Send a random emoji` picks one of your emojis at random for each message and each chat. Pick up to 10 in `My emojis`.
+* `Check for LuxTik updates` starts on. When a new LuxTik is out, Update downloads it.
+* LuxTik has its own name, icon and status bar icon. Choose from 11 icons under `App icon`: a flame and 10 foxes.
+* Press and hold the Inbox tab and tap `Mark all chats as read` to clear every unread chat at once. `Read all chats from the Inbox tab` in Inbox turns it off.
+* `Tell me when my message is read` says who just read the last message you sent them, while TikTok is running. Starts off.
+* `Share with more people at once` lets one share go to up to 50 people. TikTok stops at about 10.
 
 ## 0.90.0 (2026-12-23)
 

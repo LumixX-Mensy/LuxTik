@@ -33,10 +33,14 @@ public final class AppIcons {
     static final String LAUNCHER = "com.ss.android.ugc.aweme.splash.SplashActivity";
 
     /** Every key the patch can write, in the order the picker lists them. */
-    static final String[] KEYS = {"tiktok", "black", "white_on_black", "black_on_white", "material_you", "custom"};
+    static final String[] KEYS = {"flame", "fox_dj", "fox_spy", "fox_bandit", "fox_note", "fox_sign", "fox_play",
+            "fox_rapper", "fox_neon", "fox_record", "fox_hug",
+            "tiktok", "black", "white_on_black", "black_on_white", "material_you", "custom"};
 
     /** What each key is called in the picker, in {@link #KEYS} order. Translated where shown. */
-    static final String[] LABELS = {"TikTok colors", "Black background", "White on black",
+    static final String[] LABELS = {"Flame", "DJ fox", "Spy fox", "Bandit fox", "Fox tail note", "Fox sign",
+            "Play button fox", "Rapper fox", "Neon fox", "Fox on a record", "Fox around a record",
+            "TikTok colors", "Black background", "White on black",
             "Black on white", "Material You", "Your icon"};
 
     /** One icon the patch added. */

@@ -55,7 +55,7 @@ val accountCleanupPatch = bytecodePatch(
     name = "Account cleanup",
     description = "Adds Remove all reposts, Remove all likes, Clear Favorites, Remove all comments, " +
         "Remove selected comments, Remove all notifications and Unfollow accounts that don't follow you " +
-        "back to Hushfeed settings > Privacy. Each one takes items off your account one at a time " +
+        "back to LuxTik settings > Privacy. Each one takes items off your account one at a time " +
         "through TikTok's own requests, with a pause between them, and stops on the first error. A " +
         "switch there also lets one tap remove a video from your own Liked videos, Favorites or Reposts.",
 ) {

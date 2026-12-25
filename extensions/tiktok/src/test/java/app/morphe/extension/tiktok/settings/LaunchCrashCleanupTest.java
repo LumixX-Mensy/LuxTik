@@ -153,7 +153,7 @@ public class LaunchCrashCleanupTest {
         assertTrue(kept.contains(app.morphe.extension.tiktok.live.TimedLiveService.CHANNEL));
         assertTrue(kept.contains(app.morphe.extension.tiktok.privacy.ProfileViewHistory.PREFS_NAME));
         assertTrue(kept.contains(app.morphe.extension.tiktok.profile.ProfileHistoryShortcuts.PREFS_NAME));
-        assertFalse("TikTok's store-region file stays off Hushfeed's list",
+        assertFalse("TikTok's store-region file stays off LuxTik's list",
                 kept.contains(constant(app.morphe.extension.tiktok.spoof.sim.ImageLoads.class, "STORE_PREFS")));
     }
 

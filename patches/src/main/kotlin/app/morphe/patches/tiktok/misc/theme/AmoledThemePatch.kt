@@ -33,7 +33,7 @@ val amoledThemePatch = resourcePatch(
     name = "AMOLED dark theme",
     description = "Makes TikTok's dark mode backgrounds pure black, or a dark color you pick " +
         "in this patch's options. Black lets OLED screens switch those pixels off. Light mode " +
-        "doesn't change. Turn it on with the AMOLED dark mode switch in Hushfeed settings > App. " +
+        "doesn't change. Turn it on with the AMOLED dark mode switch in LuxTik settings > App. " +
         "It starts off, so TikTok keeps its own dark grays until you do, and a phone that " +
         "already had it on keeps it on.",
     default = true,
@@ -44,8 +44,8 @@ val amoledThemePatch = resourcePatch(
     val inAppSwitch by booleanOption(
         key = "inAppSwitch",
         default = true,
-        title = "Switch in Hushfeed settings",
-        description = "Adds AMOLED dark mode to Hushfeed settings > App, so you can go back to " +
+        title = "Switch in LuxTik settings",
+        description = "Adds AMOLED dark mode to LuxTik settings > App, so you can go back to " +
             "TikTok's own dark grays without patching again. Turn this off if a 32-bit Morphe " +
             "Manager runs out of memory: AMOLED then stays on, and the switch is left out.",
         required = false,

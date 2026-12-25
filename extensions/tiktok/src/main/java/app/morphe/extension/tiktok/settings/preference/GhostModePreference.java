@@ -28,17 +28,17 @@ public final class GhostModePreference extends TogglePreference {
                 text = "Off. TikTok can report views and typing.";
                 break;
             case PAUSED:
-                text = "Hushfeed is paused. Ghost mode isn't active.";
+                text = "LuxTik is paused. Ghost mode isn't active.";
                 break;
             case PROBLEM:
                 text = "Problem detected. Story views may still be reported. Check Ghost mode diagnostics. The warning stays until TikTok restarts.";
                 break;
             case BLOCKED:
-                text = "Hushfeed blocked TikTok's reports here. It hasn't confirmed that you "
+                text = "LuxTik blocked TikTok's reports here. It hasn't confirmed that you "
                         + "stay off viewer lists.";
                 break;
             default:
-                text = "On. Hushfeed hasn't seen TikTok send any reports since it started.";
+                text = "On. LuxTik hasn't seen TikTok send any reports since it started.";
                 break;
         }
         return L10n.t(getContext(), text);

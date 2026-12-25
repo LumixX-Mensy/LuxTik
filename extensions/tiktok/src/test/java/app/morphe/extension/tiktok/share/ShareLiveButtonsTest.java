@@ -276,7 +276,7 @@ public class ShareLiveButtonsTest {
             List<?> finished = ShareLiveButtons.actions(live, row());
             assertEquals(5, finished.size());
             assertEquals(ShareLiveButtons.MENU_KEY, key(finished.get(4)));
-            assertEquals("Hushfeed menu", OwnedShareActions.label(finished.get(4)));
+            assertEquals("LuxTik menu", OwnedShareActions.label(finished.get(4)));
             assertTrue(OwnedShareActions.click(finished.get(4), activity, live));
             assertEquals(1, menuTaps);
             assertEquals(0, recordTaps);
@@ -286,7 +286,7 @@ public class ShareLiveButtonsTest {
             ImageView icon = new ImageView(activity);
             TextView text = new TextView(activity);
             OwnedShareActions.bindMenuRow(menuRow, icon, text);
-            assertEquals("Hushfeed menu", text.getText().toString());
+            assertEquals("LuxTik menu", text.getText().toString());
             assertTrue(icon.getDrawable() instanceof LiveButtonGlyphDrawable);
 
             Settings.LIVE_BUTTONS_IN_MENU.save(false);

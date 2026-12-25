@@ -263,7 +263,7 @@ val backgroundPlayPatch = bytecodePatch(
     description = "Keeps the video playing when you leave TikTok or turn the screen off, with " +
         "a notification to pause it. It can also start the video over when it ends. Handy for " +
         "music and talks. If you only want it on some videos, a second switch adds TikTok's own row to the long-press menu. " +
-        "TikTok Lite gets the main switch and a notification of Hushfeed's own. Starts off. Turn it on in Hushfeed settings > Playback, then restart TikTok.",
+        "TikTok Lite gets the main switch and a notification of LuxTik's own. Starts off. Turn it on in LuxTik settings > Playback, then restart TikTok.",
 ) {
     category("Playback")
     dependsOn(settingsPatch, sharedExtensionPatch, liteBackgroundPlayManifestPatch)

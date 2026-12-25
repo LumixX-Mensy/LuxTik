@@ -353,11 +353,11 @@ private fun settingsIconResourceId(): Int {
 @Suppress("unused")
 val settingsPatch = bytecodePatch(
     name = "Settings",
-    description = "Adds the Hushfeed settings page to TikTok, at the top of Settings and " +
+    description = "Adds the LuxTik settings page to TikTok, at the top of Settings and " +
         "privacy. Pressing and holding For You at the top of the feed opens it too. In TikTok " +
         "Lite, it's the first row in the menu at the top of your profile, and pressing and " +
-        "holding the app's icon offers Open Hushfeed settings. That page is where " +
-        "you turn Hushfeed's features on and off, and pick any of TikTok's own Settings and " +
+        "holding the app's icon offers Open LuxTik settings. That page is where " +
+        "you turn LuxTik's features on and off, and pick any of TikTok's own Settings and " +
         "privacy rows to hide. Works as soon as you patch it in, with no switch.",
     default = true,
 ) {
@@ -437,7 +437,7 @@ val settingsPatch = bytecodePatch(
             // APK or patch mix without that row (#460) still gets the page and every other patch.
             if (OpenDebugCellVmDefaultStateFingerprint.methodOrNull == null) {
                 println(
-                    "[Settings] Left out the Hushfeed row in TikTok's settings on " +
+                    "[Settings] Left out the LuxTik row in TikTok's settings on " +
                         "${packageMetadata.versionName}: the Open Debug row wasn't found. " +
                         "Holding Home still opens the page.",
                 )
@@ -654,7 +654,7 @@ private fun addHushfeedRowAtOpenDebug() {
     val moveResultIndex = getStringInvokeIndex + 1
     val titleStringRegister = compose.getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
 
-    composeMutable.addInstruction(moveResultIndex + 1, "const-string v$titleStringRegister, \"Hushfeed\"")
+    composeMutable.addInstruction(moveResultIndex + 1, "const-string v$titleStringRegister, \"LuxTik\"")
 
     OpenDebugCellVmDefaultStateFingerprint.methodOrNull?.let { defaultState ->
         defaultState.implementationOrPatchException("Settings")

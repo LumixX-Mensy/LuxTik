@@ -112,39 +112,54 @@ internal const val STATUS_ICON = "status_icon_l"
 /** What the status bar shows for TikTok's notifications (Discussion #114). */
 internal enum class NotificationIcon(val key: String, val label: String) {
     TIKTOK("tiktok", "TikTok's note"),
-    HUSHFEED("hushfeed", "Hushfeed's H"),
+    LUXTIK("luxtik", "LuxTik's flame"),
 }
 
+/** LuxTik's flame on a 24 by 24 square, its eyes cut out by the even-odd rule. */
+internal const val LUXTIK_FLAME_PATH =
+        "M12 2C12.62 4.97 16.42 6.91 17.66 10.84C18.15 12.36 18.29 13.95 18.29 15.47L18.29 20.86C" +
+        "18.29 21.76 17.25 22.17 16.63 21.55C15.94 20.86 15.11 20.86 14.42 21.55C13.73 22.24 12.8" +
+        "3 22.24 12.14 21.55C12.07 21.48 11.93 21.48 11.86 21.55C11.17 22.24 10.27 22.24 9.58 21." +
+        "55C8.89 20.86 8.06 20.86 7.37 21.55C6.75 22.17 5.71 21.76 5.71 20.86L5.71 15.47C5.71 12." +
+        "57 6.61 10.43 8.27 8.84C8.61 10.29 9.17 10.98 10.07 11.26C9.51 8.08 10.27 4.63 12 2ZM8.7" +
+        "9 15.33C8.79 14.54 9.27 13.88 9.86 13.88C10.45 13.88 10.93 14.54 10.93 15.33C10.93 16.13" +
+        " 10.45 16.78 9.86 16.78C9.27 16.78 8.79 16.13 8.79 15.33ZM13.07 15.33C13.07 14.54 13.55 " +
+        "13.88 14.14 13.88C14.73 13.88 15.21 14.54 15.21 15.33C15.21 16.13 14.73 16.78 14.14 16.7" +
+        "8C13.55 16.78 13.07 16.13 13.07 15.33Z"
+
 /**
- * Hushfeed's H as a status bar icon, white on clear inside the 20dp middle a status bar icon
- * keeps to. Android draws only the shape, in the status bar's own color, so it's one path.
+ * LuxTik's flame as a status bar icon, white on clear inside the 20dp middle a status bar icon
+ * keeps to. Android draws only the shape, in the status bar's own color, so it's one path whose
+ * eyes are cut out by the even-odd rule.
  */
-internal const val HUSHFEED_STATUS_ICON =
+internal const val LUXTIK_STATUS_ICON =
     "<vector xmlns:android=\"http://schemas.android.com/apk/res/android\"\n" +
         "    android:width=\"24dp\" android:height=\"24dp\"\n" +
         "    android:viewportWidth=\"24\" android:viewportHeight=\"24\">\n" +
-        "    <path android:fillColor=\"#ffffffff\"\n" +
-        "        android:pathData=\"M5,4h4.3v6.6h5.4V4H19v16h-4.3v-6.1H9.3V20H5z\" />\n" +
+        "    <path android:fillColor=\"#ffffffff\" android:fillType=\"evenOdd\"\n" +
+        "        android:pathData=\"" +
+        LUXTIK_FLAME_PATH + "\" />\n" +
         "</vector>\n"
 
 @Suppress("unused")
 val customLauncherIconPatch = patch(
     name = "Custom launcher icon",
-    description = "Gives TikTok's home screen icon a themed version that takes your " +
+    description = "Puts LuxTik's flame or one of ten foxes on the home screen, and a row in LuxTik's " +
+        "settings to switch between them. TikTok's own icon gets a themed version that takes your " +
         "wallpaper's color on Android 13 and up. The options can also make it black, plain, " +
-        "Material You, any background color or your own picture, and put Hushfeed's H in the " +
+        "Material You, any background color or your own picture, and put LuxTik's flame in the " +
         "status bar. Only patching again without it puts the old icons back.",
-    default = false,
+    default = true,
 ) {
     category("Interface")
     compatibleWith(*AppCompatibilities.tiktok())
     dependsOn(buildDetailsPatch)
     val style by stringOption(
         key = "iconStyle",
-        default = IconStyle.TIKTOK.key,
-        values = IconStyle.entries.associate { it.label to it.key },
+        default = LuxTikIcon.FLAME.key,
+        values = LuxTikIcon.entries.associate { it.label to it.key } + IconStyle.entries.associate { it.label to it.key },
         title = "Icon style",
-        description = "TikTok colors keeps the icon as it is. Black background puts TikTok's note " +
+        description = "Flame and the foxes are LuxTik's own. TikTok colors keeps the icon as it is. Black background puts TikTok's note " +
             "on pure black, and the two plain styles draw only the note in one color. Material " +
             "You colors the note and its background from your wallpaper on Android 12 and up, " +
             "light or dark with the system, even with themed icons off, and is white on black " +
@@ -173,18 +188,18 @@ val customLauncherIconPatch = patch(
     )
     val notification by stringOption(
         key = "notificationIcon",
-        default = NotificationIcon.TIKTOK.key,
+        default = NotificationIcon.LUXTIK.key,
         values = NotificationIcon.entries.associate { it.label to it.key },
         title = "Notification icon",
         description = "The small icon TikTok's notifications show in the status bar. TikTok's " +
-            "note keeps it as it is. Hushfeed's H swaps it for a sharp H on every screen.",
+            "note keeps it as it is. LuxTik's flame swaps it for a sharp flame on every screen.",
         required = false,
     )
     val iconPicker by booleanOption(
         key = "iconPicker",
-        default = false,
-        title = "Pick the icon in Hushfeed",
-        description = "Puts every icon style in Hushfeed's settings under Appearance, so you can " +
+        default = true,
+        title = "Pick the icon in LuxTik",
+        description = "Puts every icon style in LuxTik's settings under Appearance, so you can " +
             "switch the home screen icon without patching again. A picture or background color " +
             "you set here shows up there as Your icon and starts as the one in use. Android 8 " +
             "and up. Some home screens drop the icon when it changes, so add it back from the app list.",
@@ -194,12 +209,17 @@ val customLauncherIconPatch = patch(
 
     execute {
         // Checked before anything is read, so a refused style, color or picture changes nothing.
-        val chosen = iconStyle(style)
+        // LuxTik's icons are whole pictures, so a picture or color of your own is drawn on TikTok's.
+        val named = LuxTikIcon.of(style)
+        val chosen = if (named == null) iconStyle(style) else IconStyle.TIKTOK
         val ownBackground = iconBackground(backgroundColor)
         val background = ownBackground ?: chosen.background
         val picture = launcherPicture(pictureFile)
         val statusIcon = notificationIcon(notification)
+        val lux = named.takeIf { picture == null && ownBackground == null }
         val picker = iconPicker == true
+        val luxPictures = (if (picker) LuxTikIcon.entries else listOfNotNull(lux))
+            .flatMap { it.pictures().entries }.associate { it.key to it.value }
         val packageRoot = resourceFile("res").parentFile
         val decodedRoots = decodedPackageRoots(packageRoot)
         val decodable by lazy { listDecodableFiles("res/**").toSet() }
@@ -249,7 +269,10 @@ val customLauncherIconPatch = patch(
             }.toMap()
         }
         val legacyIcon = appResource(icons.first())?.let { (type, name) -> "@$type/$name" }
-        val legacyIcons = pickerKeys.associate { res.resolve("mipmap/${iconResourceName(it)}.xml") to legacyPickerIcon(legacyIcon!!) }
+        val legacyIcons = pickerKeys.associate { key ->
+            res.resolve("mipmap/${iconResourceName(key)}.xml") to
+                (LuxTikIcon.of(key)?.let(::legacyLuxTikIcon) ?: legacyPickerIcon(legacyIcon!!))
+        }
         (pickerIcons.keys + legacyIcons.keys).firstOrNull { it.exists() }?.let {
             throw PatchException("Custom launcher icon: this TikTok already has ${it.name}, so it looks patched with the icon picker before. Nothing was changed.")
         }
@@ -261,23 +284,24 @@ val customLauncherIconPatch = patch(
         // One unscaled file: the launcher scales the layer to its icon size on every screen, and
         // Morphe Manager patches on the phone, where there's no image library to resize it with.
         picture?.let { res.resolve("drawable-nodpi/$PICTURE_NAME.png").apply { parentFile.mkdirs() }.writeBytes(it.bytes) }
+        for ((drawable, bytes) in luxPictures) luxTikPictureFile(res, drawable).apply { parentFile.mkdirs() }.writeBytes(bytes)
         for ((folder, file) in colorFiles) appendColorEntries(file, materialYouColorEntries(folder))
         for ((file, icon) in pickerIcons) writeXml(icon, file)
         for ((file, text) in legacyIcons) file.apply { parentFile.mkdirs() }.writeText(text, Charsets.UTF_8)
         for ((file, layer) in layers) {
             document(file.relativeTo(resourceFile(".")).invariantSeparatorsPath).use { icon ->
-                restyleAdaptiveIcon(icon, layer, chosen, pictureReference, background)
+                if (lux != null) drawLuxTikIcon(icon, lux) else restyleAdaptiveIcon(icon, layer, chosen, pictureReference, background)
             }
         }
         if (picker) {
-            val enabled = if (CUSTOM_ICON_KEY in pickerKeys) CUSTOM_ICON_KEY else chosen.key
+            val enabled = if (CUSTOM_ICON_KEY in pickerKeys) CUSTOM_ICON_KEY else lux?.key ?: chosen.key
             document("AndroidManifest.xml").use { addIconPicker(it, pickerKeys, enabled) }
         }
-        if (statusIcon == NotificationIcon.HUSHFEED) {
+        if (statusIcon == NotificationIcon.LUXTIK) {
             // An anydpi file wins over TikTok's xhdpi picture on every screen, and the picture
             // itself stays byte for byte, so only a configuration is added.
             res.resolve("drawable-anydpi/$STATUS_ICON.xml").apply { parentFile.mkdirs() }
-                .writeText(HUSHFEED_STATUS_ICON, Charsets.UTF_8)
+                .writeText(LUXTIK_STATUS_ICON, Charsets.UTF_8)
         }
         BuildDetails.applied(resourceFile(BUILD_DETAILS_ASSET), "customLauncherIcon")
         releaseResourceTable()
@@ -312,7 +336,7 @@ internal fun iconStyle(raw: String?): IconStyle {
     return IconStyle.entries.firstOrNull { it.key.equals(key, ignoreCase = true) || it.label.equals(key, ignoreCase = true) }
         ?: throw PatchException(
             "Custom launcher icon: \"$key\" isn't a style. Pick one of " +
-                IconStyle.entries.joinToString { it.key } + ".",
+                (LuxTikIcon.entries.map { it.key } + IconStyle.entries.map { it.key }).joinToString() + ".",
         )
 }
 

@@ -622,7 +622,7 @@ public final class GestureActions {
      */
     private static void logPress(String path, float x, boolean taken) {
         Logger.printDebug(() -> "Long press by the " + path + " at x " + x
-                + (taken ? ", taken by Hushfeed" : ", left to TikTok"));
+                + (taken ? ", taken by LuxTik" : ", left to TikTok"));
     }
 
     private static boolean handleLongPress(long delta, int side) {

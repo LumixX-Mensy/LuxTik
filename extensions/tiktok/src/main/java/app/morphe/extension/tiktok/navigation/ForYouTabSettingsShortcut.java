@@ -93,7 +93,7 @@ public final class ForYouTabSettingsShortcut {
                     press = new Press();
                     tab.setOnTouchListener(press);
                     PRESSES.put(tab, press);
-                    Logger.printInfo(() -> "A long press on For You opens Hushfeed settings");
+                    Logger.printInfo(() -> "A long press on For You opens LuxTik settings");
                 }
                 press.forYou = forYou;
                 if (forYou) offerToTalkBack(tab, press);
@@ -300,7 +300,7 @@ public final class ForYouTabSettingsShortcut {
             else super.onInitializeAccessibilityNodeInfo(host, info);
             if (offered(host)) {
                 info.addAction(new AccessibilityNodeInfo.AccessibilityAction(ID,
-                        L10n.t(host.getContext(), "Open Hushfeed settings")));
+                        L10n.t(host.getContext(), "Open LuxTik settings")));
             }
         }
 

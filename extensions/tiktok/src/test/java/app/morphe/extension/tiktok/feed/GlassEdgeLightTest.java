@@ -85,7 +85,7 @@ public class GlassEdgeLightTest {
         Settings.GLASS_EDGE_LIGHT.save(true);
         assertTrue(GlassEdgeLight.wanted());
         PausedProcess.set(true);
-        assertFalse("Pause Hushfeed turns it off", GlassEdgeLight.wanted());
+        assertFalse("Pause LuxTik turns it off", GlassEdgeLight.wanted());
     }
 
     @Test

@@ -89,7 +89,7 @@ class LiteProfileMenuRowTest {
         assertEquals("right after the row list is made", "<init>", called(listMade)?.name)
         assertEquals("Ljava/util/ArrayList;", called(listMade)?.definingClass)
         assertEquals("the list the rows go on", listOf(site.listRegister), registers(listMade))
-        assertEquals("the list starts empty: no row goes on it before the Hushfeed row", 0,
+        assertEquals("the list starts empty: no row goes on it before the LuxTik row", 0,
             stock.take(site.addAt).count(::isListAdd))
         val sheet = stock.indexOfFirst {
             it.opcode == Opcode.NEW_INSTANCE && type(it) == "Lcom/bytedance/tux/sheet/actionsheet/TuxActionSheet;"
@@ -127,7 +127,7 @@ class LiteProfileMenuRowTest {
         assertEquals(site.iconSetter, called(added[3]))
         assertEquals(listOf(row, value), registers(added[3]))
         assertEquals(Opcode.CONST_STRING, added[4].opcode)
-        assertEquals("TikTok's own Hushfeed row title", "Hushfeed", ((added[4] as ReferenceInstruction).reference as StringReference).string)
+        assertEquals("TikTok's own LuxTik row title", "LuxTik", ((added[4] as ReferenceInstruction).reference as StringReference).string)
         assertEquals(value, (added[4] as OneRegisterInstruction).registerA)
         assertEquals(Opcode.IPUT_OBJECT, added[5].opcode)
         assertEquals(site.titleField, (added[5] as ReferenceInstruction).reference as FieldReference)
@@ -142,7 +142,7 @@ class LiteProfileMenuRowTest {
         assertEquals("with the menu's list and the row", listOf(site.listRegister, row), registers(added[9]))
         assertSame("the menu's own code follows unchanged", stock[site.addAt], code[site.addAt + 10])
         assertTrue("straight-line: nothing branches in or out of the row", added.none { it is OffsetInstruction })
-        assertEquals("one Hushfeed row", 1, code.count { shortcut(it, "addMenuRowFirst") })
+        assertEquals("one LuxTik row", 1, code.count { shortcut(it, "addMenuRowFirst") })
 
         val expected = stock.map { it.opcode }.toMutableList().apply { addAll(site.addAt, added.map { it.opcode }) }
         assertEquals("nothing else moves", withoutNops(expected), withoutNops(code.map { it.opcode }))

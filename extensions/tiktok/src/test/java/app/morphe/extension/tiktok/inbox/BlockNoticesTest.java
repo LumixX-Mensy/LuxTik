@@ -313,7 +313,7 @@ public class BlockNoticesTest {
         Settings.SAY_WHEN_BLOCKED.save(true);
         PausedProcess.set(true);
         answer(ALEX, "alex", true);
-        assertNull("while Hushfeed is paused", toast());
+        assertNull("while LuxTik is paused", toast());
         assertEquals(0, prefs().getAll().size());
     }
 

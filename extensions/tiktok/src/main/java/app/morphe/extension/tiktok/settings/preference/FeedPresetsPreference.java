@@ -76,7 +76,7 @@ public final class FeedPresetsPreference extends Preference {
                 new FeedPresetsPreference(fragment, SAVE, "Save current settings as a preset",
                         "Keeps every setting you changed from its default under a name, to apply later or share."),
                 new FeedPresetsPreference(fragment, EXPORT, "Export a preset",
-                        "Saves a preset as a file in Download/Hushfeed, for another phone or a friend."),
+                        "Saves a preset as a file in Download/LuxTik, for another phone or a friend."),
                 new FeedPresetsPreference(fragment, IMPORT, "Import a preset",
                         "Choose a preset file. It's added to your presets, and you see what it changes before anything does."),
         };

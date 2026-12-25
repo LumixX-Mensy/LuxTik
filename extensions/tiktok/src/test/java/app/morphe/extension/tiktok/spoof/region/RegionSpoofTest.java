@@ -372,7 +372,7 @@ public class RegionSpoofTest {
             PausedProcess.set(true);
             Map<String, String> paused = liveParams();
             liveFeed(paused);
-            assertEquals("a paused Hushfeed set a LIVE feed country", liveParams(), paused);
+            assertEquals("a paused LuxTik set a LIVE feed country", liveParams(), paused);
         } finally {
             PausedProcess.set(false);
             Settings.LIVE_FEED_COUNTRIES.save("");

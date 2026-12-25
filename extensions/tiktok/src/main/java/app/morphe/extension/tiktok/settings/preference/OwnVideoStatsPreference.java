@@ -144,7 +144,7 @@ public final class OwnVideoStatsPreference extends Preference {
         Context app = window.getApplicationContext() != null ? window.getApplicationContext() : window;
         WeakReference<Context> shown = new WeakReference<>(window);
         String handle = SignedInUser.handle();
-        boolean started = Utils.runOnOwnThread("Hushfeed-video-stats-save", () -> {
+        boolean started = Utils.runOnOwnThread("LuxTik-video-stats-save", () -> {
             String message;
             try {
                 String where = GateReportExport.write(app, OwnVideoStats.csv(owner, handle), fileName(handle), "text/csv");

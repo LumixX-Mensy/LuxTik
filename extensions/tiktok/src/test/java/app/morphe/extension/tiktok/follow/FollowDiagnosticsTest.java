@@ -703,7 +703,7 @@ public class FollowDiagnosticsTest {
         assertEquals("TikTok refused the comment: Try again later.", ShadowToast.getTextOfLatestToast());
         String report = answers();
         assertTrue(report, report.contains("comment: TikTok refused it at "));
-        assertTrue(report, report.contains("(status_code 3058: Try again later.), with Hushfeed on"));
+        assertTrue(report, report.contains("(status_code 3058: Try again later.), with LuxTik on"));
         assertTrue(report, report.contains("comments since TikTok started: 0 accepted, 2 refused, 0 failed"));
         assertFalse("the video id stays out of the report", report.contains("7300000000000000001"));
         assertFalse("the device id stays out too", report.contains("7200000000000000009"));
@@ -723,7 +723,7 @@ public class FollowDiagnosticsTest {
 
         assertEquals("TikTok refused the comment with code 2149", ShadowToast.getTextOfLatestToast());
         assertTrue(answers(), answers().contains("comment: TikTok refused it at "));
-        assertTrue(answers(), answers().contains("(status_code 2149), with Hushfeed on"));
+        assertTrue(answers(), answers().contains("(status_code 2149), with LuxTik on"));
         List<String> lines = linesStarting("[Morphe TikTok FollowProbe] comment response ");
         assertEquals(lines.toString(), 1, lines.size());
         assertTrue(lines.get(0), lines.get(0).contains("path=" + COMMENT_PUBLISH + " "));
@@ -768,13 +768,13 @@ public class FollowDiagnosticsTest {
                 new java.net.SocketTimeoutException("timeout on " + url) { });
         String report = answers();
         assertTrue(report, report.contains("comment: the request got no answer at "));
-        assertTrue(report, report.contains("(SocketTimeoutException), with Hushfeed on"));
+        assertTrue(report, report.contains("(SocketTimeoutException), with LuxTik on"));
         assertFalse("the failure's message stays out", report.contains("7200000000000000009"));
         assertFalse("and so does the host", report.contains("tiktokv"));
 
         FollowDiagnostics.logParseThrowable(new UrlRequest(url), new IllegalStateException("bad body"));
         report = answers();
-        assertTrue(report, report.contains("(IllegalStateException), with Hushfeed on"));
+        assertTrue(report, report.contains("(IllegalStateException), with LuxTik on"));
         assertTrue(report, report.contains("comments since TikTok started: 0 accepted, 0 refused, 2 failed"));
 
         // Any other call that throws leaves the comment line alone.
@@ -802,7 +802,7 @@ public class FollowDiagnosticsTest {
         String report = answers();
         assertTrue(report, report.contains("LIVE chat: TikTok accepted a comment at "));
         assertTrue(report, report.contains(
-                "(status_code 0), sent to a LIVE, with no LIVE entered since TikTok started, with Hushfeed on"));
+                "(status_code 0), sent to a LIVE, with no LIVE entered since TikTok started, with LuxTik on"));
 
         FollowDiagnostics.logParsedResponse(new UrlRequest(API_HOST
                         + "/webcast/room/enter/?room_id=7400000000000000001&enter_method=live_cell"),
@@ -811,7 +811,7 @@ public class FollowDiagnosticsTest {
                 new ParsedResponse("{\"status_code\":0}"));
         report = answers();
         assertTrue(report, report.contains("(status_code 0), sent to the LIVE entered last, "));
-        assertTrue(report, report.contains(" s after entering it, with Hushfeed on"));
+        assertTrue(report, report.contains(" s after entering it, with LuxTik on"));
 
         FollowDiagnostics.logParsedResponse(new UrlRequest(chat + "7400000000000000002"),
                 new ParsedResponse("{\"status_code\":4003,\"status_msg\":\"Too fast\"}"));

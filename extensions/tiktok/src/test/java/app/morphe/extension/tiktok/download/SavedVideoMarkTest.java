@@ -169,7 +169,7 @@ public class SavedVideoMarkTest {
         SettingsStatus.advancedDownloadsEnabled = true;
 
         PausedProcess.set(true);
-        assertEquals("Pause Hushfeed left the mark on", "12.3K", SavedVideoMark.gridText("12.3K", cell));
+        assertEquals("Pause LuxTik left the mark on", "12.3K", SavedVideoMark.gridText("12.3K", cell));
         PausedProcess.set(false);
         assertEquals(MARKED, SavedVideoMark.gridText("12.3K", cell));
     }

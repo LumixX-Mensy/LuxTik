@@ -116,7 +116,7 @@ public class StoriesPillGlassTest {
         Settings.GLASS_STORIES_PILL.save(true);
         assertTrue(StoriesPillGlass.wanted());
         PausedProcess.set(true);
-        assertFalse("Pause Hushfeed turns it off", StoriesPillGlass.wanted());
+        assertFalse("Pause LuxTik turns it off", StoriesPillGlass.wanted());
     }
 
     @Test public void followingAndTheOtherFeedTabsCanHaveTheirOwnGlass() {

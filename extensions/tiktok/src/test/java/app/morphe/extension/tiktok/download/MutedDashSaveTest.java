@@ -120,7 +120,7 @@ public class MutedDashSaveTest {
 
         File storage = Environment.getExternalStorageDirectory();
         Set<String> before = listed(storage);
-        assertTrue("a muted DASH save is Hushfeed's", VideoDownloads.start(post, RuntimeEnvironment.getApplication()));
+        assertTrue("a muted DASH save is LuxTik's", VideoDownloads.start(post, RuntimeEnvironment.getApplication()));
         drainPool();
         Shadows.shadowOf(Looper.getMainLooper()).idle();
 

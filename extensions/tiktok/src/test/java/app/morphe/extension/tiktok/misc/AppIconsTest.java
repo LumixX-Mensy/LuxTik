@@ -51,8 +51,9 @@ public class AppIconsTest {
     }
 
     @Test public void theKeysAreTheOnesThePatchWrites() {
-        assertEquals(List.of("tiktok", "black", "white_on_black", "black_on_white", "material_you", "custom"),
-                List.of(AppIcons.KEYS));
+        assertEquals("[flame, fox_dj, fox_spy, fox_bandit, fox_note, fox_sign, fox_play, fox_rapper, fox_neon, fox_record, "
+                + "fox_hug, tiktok, black, white_on_black, black_on_white, material_you, custom]",
+                java.util.Arrays.toString(AppIcons.KEYS));
         assertEquals(AppIcons.KEYS.length, AppIcons.LABELS.length);
         assertEquals("com.ss.android.ugc.aweme.splash.SplashActivity", AppIcons.LAUNCHER);
     }

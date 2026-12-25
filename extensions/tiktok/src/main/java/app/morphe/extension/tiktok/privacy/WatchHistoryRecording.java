@@ -178,7 +178,7 @@ public final class WatchHistoryRecording {
             boolean on = Settings.STOP_WATCH_HISTORY.savedValue();
             lines.add("Keep videos out of Watch history: " + (on ? "on" : "off"));
             if (on && !Settings.STOP_WATCH_HISTORY.get()) {
-                lines.add("Hushfeed is paused, so TikTok sends every view report");
+                lines.add("LuxTik is paused, so TikTok sends every view report");
             }
             lines.add("View reports since TikTok started: " + REPORTS.get());
             int size = batchSize;

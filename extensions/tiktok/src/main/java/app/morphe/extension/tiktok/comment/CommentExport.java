@@ -331,7 +331,7 @@ public final class CommentExport {
                 + (repliesComplete ? "Every reply thread was loaded to its end, though TikTok leaves out "
                         + "replies it hides or that were deleted."
                         : "Some replies couldn't be loaded, so they aren't included.")
-                + (truncated ? " The sheet had more comments loaded than Hushfeed keeps, so the "
+                + (truncated ? " The sheet had more comments loaded than LuxTik keeps, so the "
                         + "later ones aren't in this file either." : ""));
         JSONArray comments = new JSONArray();
         for (Row row : rows) {

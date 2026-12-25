@@ -41,6 +41,7 @@ import app.morphe.extension.tiktok.blockauthor.FeedVisibility;
 import app.morphe.extension.tiktok.comment.CommentSearch;
 import app.morphe.extension.tiktok.feed.GlassSheets;
 import app.morphe.extension.tiktok.feed.SeeThroughBottomBar;
+import app.morphe.extension.tiktok.inbox.ReadAllChats;
 import app.morphe.extension.tiktok.interaction.GestureActions;
 import app.morphe.extension.tiktok.interaction.VisualSearch;
 import app.morphe.extension.tiktok.settings.L10n;
@@ -100,6 +101,7 @@ public final class TabHoldMenu {
 
     /** Whether holding the tab opens a menu: the switch is on and the tab has an action picked. */
     static boolean isOn(Tab tab) {
+        if (tab == Tab.INBOX && offersReadAll()) return true;
         if (!Settings.TAB_HOLD_MENU.get() || !SettingsStatus.feedNavigationEnabled) return false;
         switch (tab) {
             case HOME:
@@ -108,11 +110,26 @@ public final class TabHoldMenu {
                         || Settings.HOLD_HOME_REFRESH.get() || Settings.HOLD_HOME_CREATE.get()
                         || Settings.HOLD_HOME_IMAGE_SEARCH.get() || Settings.HOLD_HOME_SETTINGS.get();
             case INBOX:
-                return Settings.HOLD_INBOX_READ_RECEIPTS.get() && SettingsStatus.hideReadReceiptsEnabled;
+                return offersReadReceipts();
             default:
                 return Settings.HOLD_PROFILE_SETTINGS.get() || Settings.HOLD_PROFILE_WATCH_HISTORY.get()
                         || Settings.HOLD_PROFILE_ACTIVITY_CENTER.get() || Settings.HOLD_PROFILE_SWITCH_ACCOUNT.get();
         }
+    }
+
+    /**
+     * LuxTik: whether a held Inbox tab offers to mark every chat as read. This one doesn't wait for
+     * the menu's own switch. Someone who chose the plain read receipts flip for that hold keeps it.
+     */
+    static boolean offersReadAll() {
+        return SettingsStatus.readAllChatsEnabled && Settings.HOLD_INBOX_READ_ALL.get()
+                && (Settings.TAB_HOLD_MENU.get() || !Settings.INBOX_TAB_FLIPS_READ_RECEIPTS.get()
+                || !SettingsStatus.hideReadReceiptsEnabled);
+    }
+
+    private static boolean offersReadReceipts() {
+        return Settings.TAB_HOLD_MENU.get() && SettingsStatus.feedNavigationEnabled
+                && Settings.HOLD_INBOX_READ_RECEIPTS.get() && SettingsStatus.hideReadReceiptsEnabled;
     }
 
     /** Whether the held tab's menu has a row for these settings, so there's a way back to them. */
@@ -152,9 +169,15 @@ public final class TabHoldMenu {
         if (tab == Tab.HOME) {
             homeItems(activity, items);
         } else if (tab == Tab.INBOX) {
-            boolean hidden = Settings.HIDE_READ_RECEIPTS.get();
-            items.add(new Item(L10n.t(activity, hidden ? "Show read receipts" : "Hide read receipts"),
-                    mark(activity, ShortcutGlyph.Kind.CHECKS), () -> InboxTabReadReceipts.flip(anchor)));
+            if (offersReadAll()) {
+                items.add(new Item(L10n.t(activity, "Mark all chats as read"),
+                        mark(activity, ShortcutGlyph.Kind.CHECKS), ReadAllChats::run));
+            }
+            if (offersReadReceipts()) {
+                boolean hidden = Settings.HIDE_READ_RECEIPTS.get();
+                items.add(new Item(L10n.t(activity, hidden ? "Show read receipts" : "Hide read receipts"),
+                        mark(activity, ShortcutGlyph.Kind.CHECKS), () -> InboxTabReadReceipts.flip(anchor)));
+            }
         } else {
             profileItems(activity, items);
         }
@@ -230,7 +253,7 @@ public final class TabHoldMenu {
     }
 
     private static Item settings(Context context) {
-        return new Item(L10n.t(context, "Hushfeed settings"), mark(context, ShortcutGlyph.Kind.GEAR),
+        return new Item(L10n.t(context, "LuxTik settings"), mark(context, ShortcutGlyph.Kind.GEAR),
                 TikTokActivityHook::openSettings);
     }
 

@@ -182,7 +182,7 @@ public final class SystemFont {
             lines.add("Use system font: " + (system ? "on" : "off"));
             lines.add("Use an imported font: " + (imported ? "on" : "off"));
             if ((system || imported) && !Settings.SYSTEM_FONT.get() && !Settings.IMPORTED_FONT.get()) {
-                lines.add("Hushfeed is paused, so TikTok keeps its own font");
+                lines.add("LuxTik is paused, so TikTok keeps its own font");
             }
             Context context = Utils.getContext();
             File file = ImportedFont.file(context);

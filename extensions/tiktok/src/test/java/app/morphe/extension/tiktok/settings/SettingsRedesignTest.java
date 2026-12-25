@@ -170,7 +170,7 @@ public class SettingsRedesignTest {
             String message = String.valueOf(Shadows.shadowOf(shown).getMessage());
             assertTrue("not the notice's words: " + message,
                     message.startsWith("TikTok's terms don't allow changed versions of its app like this one")
-                            && message.contains("so far nobody has reported an account banned for using Hushfeed.")
+                            && message.contains("so far nobody has reported an account banned for using LuxTik.")
                             && message.endsWith("Leave those off if you'd rather play it safe."));
             assertTrue("reading it again turned the notice back on", Settings.RISK_NOTICE_DISMISSED.get());
             assertNull(home.findPreference(RISK_NOTICE));

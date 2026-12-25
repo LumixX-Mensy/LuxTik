@@ -129,7 +129,7 @@ public class AnimatedTextTest {
         Settings.ANIMATED_TEXT.save(AnimatedText.RAINBOW);
         assertEquals(AnimatedText.RAINBOW, AnimatedText.choice());
 
-        TextView text = shown("Hushfeed", Color.WHITE);
+        TextView text = shown("LuxTik", Color.WHITE);
         Settings.ANIMATED_TEXT.save(AnimatedText.OFF);
         AnimatedText.wearChosen(text, "test");
         assertNull(text.getPaint().getShader());
@@ -239,7 +239,7 @@ public class AnimatedTextTest {
         assertFalse(AnimatedText.wears(dark));
 
         // The settings header's own shimmer is left alone.
-        TextView title = shown("Hushfeed", Color.WHITE);
+        TextView title = shown("LuxTik", Color.WHITE);
         ShimmerTitle.wear(title);
         AnimatedText.wear(title, AnimatedText.RAINBOW, "test");
         assertFalse(AnimatedText.wears(title));

@@ -168,7 +168,7 @@ public class UnplayableSaveTest {
         served.put(VIDEO_URL, Mp4Fixture.movie(Mp4Fixture.track("vide", "encv", 3), Mp4Fixture.track("soun", "enca", 3)));
         PhotoConversionTest.VideoPost post = post("protected-1", VIDEO_URL);
 
-        assertTrue("the save is still Hushfeed's, so TikTok doesn't make the same file",
+        assertTrue("the save is still LuxTik's, so TikTok doesn't make the same file",
                 VideoDownloads.start(post, RuntimeEnvironment.getApplication()));
         settle();
 

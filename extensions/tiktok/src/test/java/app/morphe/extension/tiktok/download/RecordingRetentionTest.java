@@ -86,7 +86,7 @@ public class RecordingRetentionTest {
                 record.finalized(),
                 "live_creator.mp4",
                 "video/mp4",
-                "Movies/Hushfeed",
+                "Movies/LuxTik",
                 true,
                 MediaBudget.MAX_LIVE_RECORDING_BYTES,
                 new RecordingPublication(app, record));

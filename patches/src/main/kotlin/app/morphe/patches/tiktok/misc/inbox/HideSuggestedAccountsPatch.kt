@@ -41,7 +41,7 @@ val hideSuggestedAccountsPatch = bytecodePatch(
     name = "Hide suggested accounts",
     description = "Hides TikTok's People you may like suggestions in the Inbox, on profiles, " +
         "on the Friends tab and in the feed, and the Trending creators grid on an empty Following " +
-        "tab. It uses the same switch as Hide inbox items. Starts off. Turn it on in Hushfeed " +
+        "tab. It uses the same switch as Hide inbox items. Starts off. Turn it on in LuxTik " +
         "settings > Inbox.",
 ) {
     category("Inbox")
