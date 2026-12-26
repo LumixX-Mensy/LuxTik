@@ -40,7 +40,7 @@ class ExtensionHostsTest {
         assertEquals(
             "The README says the extension goes online by itself only through the media transport, " +
                 "Network proxy's check that the proxy answers, the loopback relay that signs in to a " +
-                "proxy with a password, the opt-in check for a newer LuxTik release, Identify the " +
+                "proxy with a password, the check for a newer LuxTik release and its download, Identify the " +
                 "song with Shazam, and the opt-in WebDAV backup upload. These files open connections",
             OPENERS.toSortedSet(),
             openers,
@@ -118,8 +118,9 @@ class ExtensionHostsTest {
          * The media transport (the client, and the connection it pins to a checked address), and
          * Network proxy's check, which asks the proxy the user set for a greeting or a tunnel and
          * hangs up on the answer, and the relay on the phone's own loopback address that signs
-         * TikTok in to a proxy with a password, and Check for Hushfeed updates, which asks
-         * api.github.com for the latest release at most once a day after the user turns it on, and
+         * TikTok in to a proxy with a password, and Check for LuxTik updates, which asks
+         * api.github.com for the latest release at most every six hours while it's on, and the
+         * Update button, which downloads that release's small update from github.com on a tap, and
          * Identify the song, which sends a sound's fingerprint to amp.shazam.com only on the
          * gesture, and Upload to WebDAV (VideoStore / WebDav), which uploads saved gallery videos
          * to the user's chosen HTTPS folder only when turned on (the README's Privacy section names
@@ -133,6 +134,7 @@ class ExtensionHostsTest {
             "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/network/NetworkProxy.java",
             "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/network/ProxyRelay.java",
             "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/settings/UpdateNotice.java",
+            "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/settings/UpdateInstaller.java",
             "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/download/SongRecognition.java",
             "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/download/VideoStore.java",
             "extensions/tiktok/src/main/java/app/morphe/extension/tiktok/download/WebDav.java",

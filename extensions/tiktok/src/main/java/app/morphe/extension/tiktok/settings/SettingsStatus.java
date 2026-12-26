@@ -208,6 +208,7 @@ public class SettingsStatus {
     public static boolean autoStreakEnabled = false;
     public static boolean hideReadReceiptsEnabled = false;
     public static boolean readAllChatsEnabled = false;
+    public static boolean updateInsideEnabled = false;
     public static boolean readAlertsEnabled = false;
     public static boolean shareMorePeopleEnabled = false;
     public static boolean hideSuggestedAccountsEnabled = false;
@@ -890,6 +891,10 @@ public class SettingsStatus {
         readAllChatsEnabled = true;
     }
 
+    public static void enableUpdateInside() {
+        updateInsideEnabled = true;
+    }
+
     public static void enableReadAlerts() {
         readAlertsEnabled = true;
     }
@@ -1450,6 +1455,8 @@ public class SettingsStatus {
     public static void enableSpotifyLoginFix() { spotifyLoginFixEnabled = true; }
     public static boolean runBesideStoreAppEnabled = false;
     public static void enableRunBesideStoreApp() { runBesideStoreAppEnabled = true; }
+    public static boolean installBesideTikTokEnabled = false;
+    public static void enableInstallBesideTikTok() { installBesideTikTokEnabled = true; }
     public static boolean tabletRotationEnabled = false;
     public static void enableTabletRotation() { tabletRotationEnabled = true; }
     public static boolean oppoPushFixEnabled = false;

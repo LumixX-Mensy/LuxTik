@@ -69,6 +69,7 @@ public final class StartupMessage {
     /** Called from the patched MainActivity.onCreate, before the host's own. Touches no window. */
     public static void onMainActivityCreate(Activity activity) {
         try {
+            UpdateButton.follow(activity);
             boolean opening = isOpening(activity);
             SCREENS.add(new WeakReference<>(activity));
             if (!opening) {

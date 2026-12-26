@@ -29,7 +29,7 @@ LuxTik sends your half of the streak. If TikTok wants a message from the other p
 
 ## Install
 
-1. Delete the usual TikTok. LuxTik is signed with a different key, and Android can't put it over the old app. Drafts are deleted with the app, so post or save them first.
+1. The TikTok from the store can stay. LuxTik is an app of its own next to it, with its own login. It needs a 64-bit phone with Android 7 or newer.
 2. Install [Morphe Manager](https://github.com/MorpheApp/morphe-manager/releases/latest) 2.12.0 or newer.
 3. In the Manager open Sources, tap + and paste `https://github.com/LumixX-Mensy/LuxTik`.
 4. Get the official TikTok **48.3.3** (`com.zhiliaoapp.musically`), for example from [APKMirror](https://www.apkmirror.com/apk/tiktok-pte-ltd/tik-tok-including-musical-ly/tiktok-videos-shop-live-48-3-3-release/), and pick it in the Manager.
@@ -37,7 +37,11 @@ LuxTik sends your half of the streak. If TikTok wants a message from the other p
 
 ## Updates
 
-LuxTik looks for a new version here once a day and shows a note when there is one. The switch is in Settings → LuxTik → About. Morphe Manager then downloads the new bundle. Keep the Manager's signing key, or Android won't accept the update over the old one.
+LuxTik looks here for a new version a few times a day. When there is one, an **Update** button shows at the top right of the feed. Tap it and LuxTik downloads only what changed, usually around 10 MB of 400, puts the new version together on the phone and installs it. It always goes straight to the newest version, however many you skipped. A new TikTok version underneath makes that one update bigger. Hold the button to read what's new.
+
+The check asks api.github.com for this project's latest release, and the button downloads from github.com. GitHub sees your IP address and LuxTik's version, nothing about you or your account.
+
+That works for the ready LuxTik APK. If you patched TikTok yourself, Morphe Manager downloads the new bundle. Keep the Manager's signing key, or Android won't accept the update over the old one. The switch is in LuxTik settings > App.
 
 ## Know before you use it
 

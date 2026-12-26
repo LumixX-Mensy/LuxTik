@@ -4,6 +4,20 @@ LuxTik is built on [Hushfeed](https://github.com/SysAdminDoc/hushfeed). Its own 
 
 ## Unreleased
 
+## 1.0.1 (2026-12-25)
+
+### Features
+
+* LuxTik installs next to the TikTok from the store now, as an app of its own. Before, Android refused it while the other one was there.
+* New `Update` button at the top right of the feed when a newer LuxTik is out. It downloads only what changed, usually around 10 MB of 400, and installs it. Hold it to read what's new.
+* An update always goes straight to the newest version, however many you skipped.
+* `Look for an update now` in LuxTik settings > App asks right away.
+* The app is 125 MB smaller. It holds only the libraries for 64-bit phones, and it needs Android 7 or newer.
+
+### Bug Fixes
+
+* Google's push notifications ask for their address the way the TikTok from the store does, so the new app name and signature don't get in the way. The reply and dislike buttons on a notification reach LuxTik and not the other TikTok.
+
 ## 1.0.0 (2026-12-25)
 
 ### Features

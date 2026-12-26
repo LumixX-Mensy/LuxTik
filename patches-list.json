@@ -1,5 +1,5 @@
 {
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "appNames": {
     "com.zhiliaoapp.musically": "TikTok",
     "com.zhiliaoapp.musically.go": "TikTok Lite"
@@ -9556,6 +9556,45 @@
       ]
     },
     {
+      "name": "Install beside TikTok",
+      "description": "Installs LuxTik as an app of its own, so TikTok from the store can stay on the phone. Google's push notifications keep working under the new name. Leave it out if you use Clone app.",
+      "category": "Settings",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Run beside the store app"
+      ],
+      "compatiblePackages": {
+        "com.zhiliaoapp.musically": [
+          "48.3.3"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "TikTok",
+          "packageName": "com.zhiliaoapp.musically",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+          ],
+          "targets": [
+            {
+              "version": "48.3.3",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Keep a streak going",
       "description": "Sends a daily message you choose, or TikTok's own spark, to people you pick, at a time you set, so your message streaks keep going on days you don't open TikTok. Starts off. Turn it on in LuxTik settings > Inbox.",
       "category": "Inbox",
@@ -16390,6 +16429,45 @@
           "values": null
         }
       ]
+    },
+    {
+      "name": "Update inside the app",
+      "description": "Shows an Update button at the top right of the feed when a newer LuxTik is out. It downloads only what changed since your version and goes straight to the newest one. Turn it off in LuxTik settings > App.",
+      "category": "Settings",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.zhiliaoapp.musically": [
+          "48.3.3"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "TikTok",
+          "packageName": "com.zhiliaoapp.musically",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+          ],
+          "targets": [
+            {
+              "version": "48.3.3",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Use non-personalized search",

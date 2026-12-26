@@ -2930,7 +2930,6 @@ Fills dark mode with the color picked while patching, pure black unless another 
 # context: Switch in LuxTik settings > App, under the startup message rows (#377)
 Check for LuxTik updates	ตรวจหาการอัปเดต LuxTik
 # context: Summary under the Check for LuxTik updates switch
-Once a day when TikTok opens, ask GitHub if a newer LuxTik is out and show a card when it is. The request carries your LuxTik version and nothing else.	เมื่อเปิด TikTok วันละหนึ่งครั้ง ระบบจะตรวจสอบกับ GitHub ว่ามี LuxTik เวอร์ชันใหม่กว่าหรือไม่ และจะแสดงการ์ดหากมี คำขอจะส่งเฉพาะเวอร์ชัน LuxTik ของคุณเท่านั้นและไม่มีข้อมูลอื่น
 # context: Title of the card shown when a newer release is out; %1$s is its version, like v0.82.0
 LuxTik %1$s is out	LuxTik %1$s พร้อมใช้งานแล้ว
 # context: Text of that card; %1$s is the installed version. Morphe Manager is an app name
@@ -4824,3 +4823,19 @@ Your message was read	มีคนอ่านข้อความของค�
 Read messages	ข้อความที่อ่านแล้ว
 Share with more people at once	แชร์ให้คนได้มากขึ้นในครั้งเดียว
 Pick up to 50 people for one share. TikTok stops at about 10. Sending to a lot of people often can make TikTok limit your account for a while.	เลือกได้สูงสุด 50 คนต่อการแชร์หนึ่งครั้ง TikTok จำกัดไว้ประมาณ 10 คน การส่งให้คนจำนวนมากบ่อยๆ อาจทำให้ TikTok จำกัดบัญชีของคุณชั่วคราว
+Update · %1$s MB	อัปเดต · %1$s MB
+Downloading · %1$s%%	กำลังดาวน์โหลด · %1$s%%
+Installing…	กำลังติดตั้ง…
+Couldn't download it. Check the internet.	ดาวน์โหลดไม่ได้ ตรวจสอบอินเทอร์เน็ต
+Couldn't use it. Get LuxTik from its page.	ใช้ไม่ได้ รับ LuxTik จากหน้าของแอป
+Couldn't install it. Free up some space.	ติดตั้งไม่ได้ เพิ่มพื้นที่ว่าง
+LuxTik updates	การอัปเดต LuxTik
+LuxTik is updated	อัปเดต LuxTik แล้ว
+Tap to open it	แตะเพื่อเปิด
+Couldn't ask GitHub. Check the internet.	GitHub ไม่ตอบ ตรวจสอบอินเทอร์เน็ต
+You have the latest LuxTik	คุณมี LuxTik เวอร์ชันล่าสุดแล้ว
+Update downloads only what changed, %1$s MB, and installs it. Your account and settings stay.	ดาวน์โหลดเฉพาะส่วนที่เปลี่ยน %1$s MB แล้วติดตั้ง บัญชีและการตั้งค่าของคุณยังอยู่
+The button on the feed shows progress	ปุ่มในฟีดแสดงความคืบหน้า
+A few times a day when TikTok opens, ask GitHub if a newer LuxTik is out and show an Update button on the feed when it is. The request carries your LuxTik version and nothing else.	เมื่อเปิด TikTok จะถาม GitHub วันละไม่กี่ครั้งว่ามี LuxTik ใหม่กว่าหรือไม่ และแสดงปุ่มอัปเดตในฟีดเมื่อมี คำขอมีเพียงเวอร์ชัน LuxTik ของคุณเท่านั้น
+Look for an update now	ตรวจหาอัปเดตตอนนี้
+An update downloads only what changed and always goes straight to the newest LuxTik, however many you skipped.	อัปเดตจะดาวน์โหลดเฉพาะส่วนที่เปลี่ยน และข้ามไปยัง LuxTik ใหม่ล่าสุดทันทีเสมอ ไม่ว่าคุณจะข้ามไปกี่เวอร์ชัน

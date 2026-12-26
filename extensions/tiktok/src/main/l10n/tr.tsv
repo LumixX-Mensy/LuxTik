@@ -2927,7 +2927,6 @@ Fills dark mode with the color picked while patching, pure black unless another 
 # context: Switch in LuxTik settings > App, under the startup message rows (#377)
 Check for LuxTik updates	LuxTik güncellemelerini denetle
 # context: Summary under the Check for LuxTik updates switch
-Once a day when TikTok opens, ask GitHub if a newer LuxTik is out and show a card when it is. The request carries your LuxTik version and nothing else.	Günde bir kez, TikTok açıldığında GitHub'a daha yeni bir LuxTik çıkıp çıkmadığını sorar ve çıktıysa bir kart gösterir. İstek yalnızca LuxTik sürümünü içerir.
 # context: Title of the card shown when a newer release is out; %1$s is its version, like v0.82.0
 LuxTik %1$s is out	LuxTik %1$s çıktı
 # context: Text of that card; %1$s is the installed version. Morphe Manager is an app name
@@ -4821,3 +4820,19 @@ Your message was read	Mesajın okundu
 Read messages	Okunan mesajlar
 Share with more people at once	Aynı anda daha çok kişiyle paylaş
 Pick up to 50 people for one share. TikTok stops at about 10. Sending to a lot of people often can make TikTok limit your account for a while.	Tek paylaşımda en fazla 50 kişi seç. TikTok yaklaşık 10 kişide durur. Sık sık çok kişiye göndermek TikTok'un hesabını bir süre kısıtlamasına yol açabilir.
+Update · %1$s MB	Güncelle · %1$s MB
+Downloading · %1$s%%	İndiriliyor · %%%1$s
+Installing…	Yükleniyor…
+Couldn't download it. Check the internet.	İndirilemedi. İnterneti kontrol et.
+Couldn't use it. Get LuxTik from its page.	Uymadı. LuxTik'i sayfasından al.
+Couldn't install it. Free up some space.	Yüklenemedi. Biraz yer aç.
+LuxTik updates	LuxTik güncellemeleri
+LuxTik is updated	LuxTik güncellendi
+Tap to open it	Açmak için dokun
+Couldn't ask GitHub. Check the internet.	GitHub yanıt vermedi. İnterneti kontrol et.
+You have the latest LuxTik	En yeni LuxTik sende
+Update downloads only what changed, %1$s MB, and installs it. Your account and settings stay.	Yalnızca değişen kısım, %1$s MB, indirilir ve yüklenir. Hesabın ve ayarların kalır.
+The button on the feed shows progress	Akıştaki düğme ilerlemeyi gösterir
+A few times a day when TikTok opens, ask GitHub if a newer LuxTik is out and show an Update button on the feed when it is. The request carries your LuxTik version and nothing else.	TikTok açıldığında günde birkaç kez GitHub'a daha yeni bir LuxTik çıkıp çıkmadığını sorar ve çıktıysa akışta Güncelle düğmesini gösterir. İstek yalnızca LuxTik sürümünü taşır.
+Look for an update now	Şimdi güncelleme ara
+An update downloads only what changed and always goes straight to the newest LuxTik, however many you skipped.	Güncelleme yalnızca değişeni indirir ve kaç sürüm atlamış olursan ol her zaman doğrudan en yeni LuxTik'e geçer.

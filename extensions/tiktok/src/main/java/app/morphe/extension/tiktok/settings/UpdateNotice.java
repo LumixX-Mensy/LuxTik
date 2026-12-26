@@ -7,6 +7,7 @@ package app.morphe.extension.tiktok.settings;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.text.TextUtils;
@@ -18,6 +19,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.ref.WeakReference;
@@ -39,10 +41,13 @@ import app.morphe.extension.tiktok.settings.preference.SettingsUi;
  * <p>A patched TikTok gets no update prompt of its own, and Morphe Manager only looks at its
  * sources while it's open, so a release reached nobody who didn't go looking. With
  * {@link Settings#CHECK_FOR_UPDATES} on, an opening of TikTok (see {@link StartupMessage}) asks
- * GitHub for the latest release at most once a day, on a worker. A newer one shows a card with
+ * GitHub for the latest release at most every six hours, on a worker. A newer one shows a card with
  * the start of its notes, as the patches' own update card in YouTube does, and with
  * Update and Dismiss, which keeps that release's card away for good. Back or a tap outside only
- * closes it, so the next day's check shows it again.
+ * closes it, so the next check shows it again.
+ *
+ * <p>A release that has a small update for the installed APK shows no card. {@link UpdateButton}
+ * comes up on the feed in its place, and {@link UpdateInstaller} does the rest inside the app.
  *
  * <p>In LuxTik the switch starts on. When the release carries a ready LuxTik APK, Update hands
  * its address to the browser, which downloads it, and Android installs it over this one only if
@@ -51,7 +56,7 @@ import app.morphe.extension.tiktok.settings.preference.SettingsUi;
  * redirect followed, no cookie, short timeouts, a cap on the answer and a User-Agent naming
  * LuxTik and its version. Only the release's tag, notes and file names are read from the answer, and the
  * notes are shown as plain text. The time of each try
- * is kept before the request goes out, so a failed one waits its day too.
+ * is kept before the request goes out, so a failed one waits its six hours too.
  */
 public final class UpdateNotice {
     static final String LATEST_RELEASE = "https://api.github.com/repos/LumixX-Mensy/LuxTik/releases/latest";
@@ -60,7 +65,7 @@ public final class UpdateNotice {
     /** Where a release's files are. The file's address is built from the tag too. */
     static final String DOWNLOADS = "https://github.com/LumixX-Mensy/LuxTik/releases/download/";
     static final String MANAGER = "app.morphe.manager";
-    static final long INTERVAL_MS = TimeUnit.DAYS.toMillis(1);
+    static final long INTERVAL_MS = TimeUnit.HOURS.toMillis(6);
     static final int TIMEOUT_MS = 10_000;
     /** The latest release with its notes and assets is about 60 KB. Nothing past this is read. */
     static final int MAX_BODY_BYTES = 512 * 1024;
@@ -88,15 +93,22 @@ public final class UpdateNotice {
         long now();
     }
 
+    /** Which APK is installed, see {@link UpdatePack#shortId}, or null when that can't be told. */
+    interface Installed {
+        @Nullable
+        String id();
+    }
+
     static volatile Fetcher fetcher = UpdateNotice::fetchLatest;
     static volatile Clock clock = System::currentTimeMillis;
+    static volatile Installed installed = UpdateNotice::installedId;
 
     private UpdateNotice() {
     }
 
     /**
      * Called when TikTok opens, on the main thread. Returns whether a check was started. A switch
-     * that's off, Pause, or a check in the last day starts none.
+     * that's off, Pause, or a check in the last six hours starts none.
      */
     static boolean onOpening(Activity activity) {
         // The patcher writes the bundle's version into this method; an unpatched build says "".
@@ -106,6 +118,7 @@ public final class UpdateNotice {
     static boolean onOpening(Activity activity, @Nullable String current) {
         try {
             if (!Settings.CHECK_FOR_UPDATES.get()) return false;
+            showKept(current);
             long now = clock.now();
             long last = Settings.UPDATE_CHECKED_AT.get();
             // A clock set back past the last try doesn't hold the check off for days.
@@ -128,7 +141,9 @@ public final class UpdateNotice {
         try {
             String answer = fetcher.fetch("LuxTik/" + current);
             newer = newerRelease(answer, current, Settings.UPDATE_DISMISSED.get());
-            if (newer == null) return;
+            UpdateOffer small = newer == null ? null : offerIn(answer, newer);
+            keep(small);
+            if (newer == null || small != null) return;
             notes = notesOf(notesText(answer));
             ready = hasReadyApk(answer, newer);
         } catch (IOException | RuntimeException failure) {
@@ -138,6 +153,88 @@ public final class UpdateNotice {
         Utils.runOnMainThread(() -> {
             Activity activity = screen.get();
             if (activity != null) show(activity, newer, current, notes, ready);
+        });
+    }
+
+    /** The small update {@code answer} has for the installed APK, or null. On the worker: it reads the APK. */
+    @Nullable
+    private static UpdateOffer offerIn(String answer, String tag) {
+        return SettingsStatus.updateInsideEnabled ? UpdateOffer.in(answer, tag, installed.id()) : null;
+    }
+
+    /** Puts the button up for {@code small} and keeps it for the next opening, or takes both away. */
+    private static void keep(@Nullable UpdateOffer small) {
+        if (!SettingsStatus.updateInsideEnabled) return;
+        String id = small == null ? null : installed.id();
+        String kept = id == null ? "" : small.save(id);
+        if (!kept.equals(Settings.UPDATE_OFFER.get())) Settings.UPDATE_OFFER.save(kept);
+        Utils.runOnMainThread(() -> UpdateButton.offer(small));
+    }
+
+    /** The button for the update an earlier check found, without asking GitHub again. */
+    private static void showKept(@Nullable String current) {
+        String kept = Settings.UPDATE_OFFER.get();
+        if (!SettingsStatus.updateInsideEnabled || kept.isEmpty() || current == null) return;
+        Utils.runOnBackgroundThread(() -> {
+            UpdateOffer small = UpdateOffer.read(kept, installed.id());
+            // Once an update is in, what was kept is for the APK before it.
+            if (small == null || compareVersions(small.tag, current) <= 0
+                    || small.tag.equals(Settings.UPDATE_DISMISSED.get())) {
+                Settings.UPDATE_OFFER.save("");
+                return;
+            }
+            Utils.runOnMainThread(() -> UpdateButton.offer(small));
+        });
+    }
+
+    @Nullable
+    private static String installedId() {
+        Context context = Utils.getContext();
+        File apk = context == null ? null : UpdateInstaller.installed(context);
+        if (apk == null) return null;
+        try {
+            return UpdatePack.shortId(UpdatePack.idOf(apk));
+        } catch (IOException failure) {
+            Logger.printInfo(() -> "Could not read the installed APK: " + failure);
+            return null;
+        }
+    }
+
+    /**
+     * From the settings row: asks right away, whatever was dismissed, and says so when there's
+     * nothing newer. {@code false} when a check couldn't start.
+     */
+    public static boolean checkNow(Activity activity) {
+        String current = Utils.getPatchesReleaseVersion().trim();
+        WeakReference<Activity> screen = new WeakReference<>(activity);
+        return Utils.runOnBackgroundThread(() -> checkNow(screen, current));
+    }
+
+    static void checkNow(WeakReference<Activity> screen, String current) {
+        String answer;
+        try {
+            answer = fetcher.fetch("LuxTik/" + current);
+            if (tagOf(answer) == null) throw new IOException("No release in the answer");
+        } catch (IOException | RuntimeException failure) {
+            Logger.printInfo(() -> "Update check failed: " + failure.getClass().getSimpleName());
+            Utils.showToastLong(L10n.t("Couldn't ask GitHub. Check the internet."));
+            return;
+        }
+        Settings.UPDATE_CHECKED_AT.save(clock.now());
+        String newer = newerRelease(answer, current, "");
+        UpdateOffer small = newer == null ? null : offerIn(answer, newer);
+        keep(small);
+        if (newer == null) {
+            Utils.showToastShort(L10n.t("You have the latest LuxTik"));
+            return;
+        }
+        Notes notes = notesOf(notesText(answer));
+        boolean ready = hasReadyApk(answer, newer);
+        Utils.runOnMainThread(() -> {
+            Activity activity = screen.get();
+            if (activity == null) return;
+            if (small != null) show(activity, small);
+            else show(activity, newer, current, notes, ready);
         });
     }
 
@@ -301,6 +398,10 @@ public final class UpdateNotice {
                         + "file to install it over this one. Your account and settings stay.", current)
                 : L10n.f(activity, "You have %1$s. Update the patches in Morphe Manager, then patch TikTok again.",
                         current));
+        return withNotes(activity, text, notes);
+    }
+
+    private static String withNotes(Activity activity, StringBuilder text, Notes notes) {
         if (notes.lines.isEmpty()) return text.toString();
         text.append("\n\n").append(TextUtils.join("\n", notes.lines));
         if (notes.more > 0) {
@@ -319,6 +420,33 @@ public final class UpdateNotice {
                     .setPositiveButton(L10n.t(activity, "Update"), (ignored, which) -> openUpdate(activity, tag, ready))
                     .setNegativeButton(L10n.t(activity, "Dismiss"), (ignored, which) ->
                             Settings.UPDATE_DISMISSED.save(tag))
+                    .create();
+            dialog.setOnShowListener(ignored -> SettingsUi.styleStandardAlertDialog(dialog));
+            dialog.show();
+        } catch (RuntimeException failure) {
+            Logger.printException(() -> "Could not show the update card", failure);
+        }
+    }
+
+    /** The card for a small update, from the settings row or from holding the button. */
+    static void show(Activity activity, UpdateOffer small) {
+        try {
+            if (activity.isFinishing() || activity.isDestroyed()) return;
+            SettingsUi.syncDarkMode(activity);
+            StringBuilder text = new StringBuilder(L10n.f(activity, "Update downloads only what changed, %1$s MB, "
+                    + "and installs it. Your account and settings stay.", small.megabytes()));
+            AlertDialog dialog = new AlertDialog.Builder(activity)
+                    .setTitle(L10n.f(activity, "LuxTik %1$s is out", small.tag))
+                    .setMessage(withNotes(activity, text, notesOf(small.notes)))
+                    .setPositiveButton(L10n.t(activity, "Update"), (ignored, which) -> {
+                        UpdateButton.offer(small);
+                        UpdateInstaller.start(activity, small);
+                        Utils.showToastShort(L10n.t(activity, "The button on the feed shows progress"));
+                    })
+                    .setNegativeButton(L10n.t(activity, "Dismiss"), (ignored, which) -> {
+                        Settings.UPDATE_DISMISSED.save(small.tag);
+                        keep(null);
+                    })
                     .create();
             dialog.setOnShowListener(ignored -> SettingsUi.styleStandardAlertDialog(dialog));
             dialog.show();
@@ -395,5 +523,6 @@ public final class UpdateNotice {
     static void resetForTests() {
         fetcher = UpdateNotice::fetchLatest;
         clock = System::currentTimeMillis;
+        installed = UpdateNotice::installedId;
     }
 }

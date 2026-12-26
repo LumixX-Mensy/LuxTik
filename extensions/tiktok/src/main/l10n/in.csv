@@ -2822,7 +2822,6 @@ Dark mode,Mode gelap
 Turns on the dark theme TikTok Lite carries but never lets you pick. Restart TikTok Lite to see the change.,Menyalakan tema gelap yang ada di TikTok Lite tetapi tidak pernah bisa dipilih. Mulai ulang TikTok Lite untuk melihat perubahannya.
 "Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for TikTok's own dark grays. Light mode doesn't change. Restart TikTok to see the change.","Mengisi mode gelap dengan warna yang dipilih saat patching, hitam pekat kecuali dipilih warna lain. Matikan untuk mendapatkan abu-abu gelap bawaan TikTok. Mode terang tidak berubah. Mulai ulang TikTok untuk melihat perubahannya."
 Check for LuxTik updates,Periksa pembaruan LuxTik
-"Once a day when TikTok opens, ask GitHub if a newer LuxTik is out and show a card when it is. The request carries your LuxTik version and nothing else.","Sekali sehari saat TikTok dibuka, tanyakan ke GitHub apakah ada LuxTik yang lebih baru dan tampilkan kartu jika ada. Permintaan itu hanya membawa versi LuxTik-mu."
 LuxTik %1$s is out,LuxTik %1$s sudah keluar
 "You have %1$s. Update the patches in Morphe Manager, then patch TikTok again.","Versimu %1$s. Perbarui patch di Morphe Manager, lalu patch TikTok lagi."
 Update,Perbarui
@@ -4184,3 +4183,19 @@ Your message was read,Pesanmu sudah dibaca
 Read messages,Pesan yang dibaca
 Share with more people at once,Bagikan ke lebih banyak orang sekaligus
 Pick up to 50 people for one share. TikTok stops at about 10. Sending to a lot of people often can make TikTok limit your account for a while.,Pilih hingga 50 orang untuk sekali berbagi. TikTok berhenti di sekitar 10. Sering mengirim ke banyak orang dapat membuat TikTok membatasi akunmu untuk sementara.
+Update · %1$s MB,Perbarui · %1$s MB
+Downloading · %1$s%%,Mengunduh · %1$s%%
+Installing…,Memasang…
+Couldn't download it. Check the internet.,Tidak dapat diunduh. Periksa internet.
+Couldn't use it. Get LuxTik from its page.,Tidak cocok. Ambil LuxTik di halamannya.
+Couldn't install it. Free up some space.,Tidak dapat dipasang. Kosongkan ruang.
+LuxTik updates,Pembaruan LuxTik
+LuxTik is updated,LuxTik sudah diperbarui
+Tap to open it,Ketuk untuk membukanya
+Couldn't ask GitHub. Check the internet.,GitHub tidak menjawab. Periksa internet.
+You have the latest LuxTik,Kamu memiliki LuxTik terbaru
+"Update downloads only what changed, %1$s MB, and installs it. Your account and settings stay.","Pembaruan hanya mengunduh yang berubah, %1$s MB, lalu memasangnya. Akun dan setelanmu tetap ada."
+The button on the feed shows progress,Tombol di feed menunjukkan kemajuan
+"A few times a day when TikTok opens, ask GitHub if a newer LuxTik is out and show an Update button on the feed when it is. The request carries your LuxTik version and nothing else.","Beberapa kali sehari saat TikTok dibuka, tanyakan ke GitHub apakah ada LuxTik yang lebih baru dan tampilkan tombol Perbarui di feed jika ada. Permintaan hanya membawa versi LuxTik-mu."
+Look for an update now,Cari pembaruan sekarang
+"An update downloads only what changed and always goes straight to the newest LuxTik, however many you skipped.","Pembaruan hanya mengunduh yang berubah dan selalu langsung ke LuxTik terbaru, berapa pun versi yang kamu lewati."

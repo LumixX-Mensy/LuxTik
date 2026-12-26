@@ -2927,7 +2927,6 @@ Fills dark mode with the color picked while patching, pure black unless another 
 # context: Switch in LuxTik settings > App, under the startup message rows (#377)
 Check for LuxTik updates	Buscar actualizaciones de LuxTik
 # context: Summary under the Check for LuxTik updates switch
-Once a day when TikTok opens, ask GitHub if a newer LuxTik is out and show a card when it is. The request carries your LuxTik version and nothing else.	Una vez al día, al abrir TikTok, pregunta a GitHub si hay un LuxTik más nuevo y muestra una tarjeta si lo hay. La solicitud solo lleva tu versión de LuxTik.
 # context: Title of the card shown when a newer release is out; %1$s is its version, like v0.82.0
 LuxTik %1$s is out	Ya salió LuxTik %1$s
 # context: Text of that card; %1$s is the installed version. Morphe Manager is an app name
@@ -4821,3 +4820,19 @@ Your message was read	Han leído tu mensaje
 Read messages	Mensajes leídos
 Share with more people at once	Compartir con más personas a la vez
 Pick up to 50 people for one share. TikTok stops at about 10. Sending to a lot of people often can make TikTok limit your account for a while.	Elige hasta 50 personas para compartir de una vez. TikTok se detiene en unas 10. Enviar a menudo a mucha gente puede hacer que TikTok limite tu cuenta por un tiempo.
+Update · %1$s MB	Actualizar · %1$s MB
+Downloading · %1$s%%	Descargando · %1$s%%
+Installing…	Instalando…
+Couldn't download it. Check the internet.	No se pudo descargar. Revisa internet.
+Couldn't use it. Get LuxTik from its page.	No sirve. Consigue LuxTik en su página.
+Couldn't install it. Free up some space.	No se pudo instalar. Libera espacio.
+LuxTik updates	Actualizaciones de LuxTik
+LuxTik is updated	LuxTik se ha actualizado
+Tap to open it	Toca para abrirlo
+Couldn't ask GitHub. Check the internet.	GitHub no respondió. Revisa internet.
+You have the latest LuxTik	Tienes el LuxTik más reciente
+Update downloads only what changed, %1$s MB, and installs it. Your account and settings stay.	Se descarga solo lo que ha cambiado, %1$s MB, y se instala. Tu cuenta y tus ajustes se conservan.
+The button on the feed shows progress	El botón del feed muestra el progreso
+A few times a day when TikTok opens, ask GitHub if a newer LuxTik is out and show an Update button on the feed when it is. The request carries your LuxTik version and nothing else.	Varias veces al día, al abrir TikTok, pregunta a GitHub si hay un LuxTik más nuevo y, si lo hay, muestra un botón Actualizar en el feed. La petición solo lleva tu versión de LuxTik.
+Look for an update now	Buscar una actualización ahora
+An update downloads only what changed and always goes straight to the newest LuxTik, however many you skipped.	Una actualización descarga solo lo que ha cambiado y siempre va directa al LuxTik más nuevo, por muchos que te hayas saltado.

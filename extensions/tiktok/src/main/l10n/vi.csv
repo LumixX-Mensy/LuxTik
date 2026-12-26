@@ -2820,7 +2820,6 @@ Dark mode,Chế độ tối
 Turns on the dark theme TikTok Lite carries but never lets you pick. Restart TikTok Lite to see the change.,Bật giao diện tối có sẵn trong TikTok Lite nhưng không bao giờ cho chọn. Khởi động lại TikTok Lite để thấy thay đổi.
 "Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for TikTok's own dark grays. Light mode doesn't change. Restart TikTok to see the change.","Tô chế độ tối bằng màu đã chọn khi vá, đen tuyền trừ khi chọn màu khác. Tắt đi để dùng các sắc xám tối của chính TikTok. Chế độ sáng không thay đổi. Khởi động lại TikTok để xem thay đổi."
 Check for LuxTik updates,Kiểm tra bản cập nhật LuxTik
-"Once a day when TikTok opens, ask GitHub if a newer LuxTik is out and show a card when it is. The request carries your LuxTik version and nothing else.","Mỗi ngày một lần khi mở TikTok, hỏi GitHub xem đã có LuxTik mới hơn chưa và hiện một thẻ nếu có. Yêu cầu chỉ gửi kèm phiên bản LuxTik của bạn."
 LuxTik %1$s is out,LuxTik %1$s đã ra mắt
 "You have %1$s. Update the patches in Morphe Manager, then patch TikTok again.","Bạn đang dùng %1$s. Hãy cập nhật bản vá trong Morphe Manager, rồi vá lại TikTok."
 Update,Cập nhật
@@ -4182,3 +4181,19 @@ Your message was read,Tin nhắn của bạn đã được đọc
 Read messages,Tin nhắn đã đọc
 Share with more people at once,Chia sẻ với nhiều người hơn cùng lúc
 Pick up to 50 people for one share. TikTok stops at about 10. Sending to a lot of people often can make TikTok limit your account for a while.,Chọn tối đa 50 người cho một lần chia sẻ. TikTok dừng ở khoảng 10 người. Thường xuyên gửi cho nhiều người có thể khiến TikTok hạn chế tài khoản của bạn một thời gian.
+Update · %1$s MB,Cập nhật · %1$s MB
+Downloading · %1$s%%,Đang tải xuống · %1$s%%
+Installing…,Đang cài đặt…
+Couldn't download it. Check the internet.,Không tải được. Kiểm tra internet.
+Couldn't use it. Get LuxTik from its page.,Không dùng được. Lấy LuxTik từ trang của nó.
+Couldn't install it. Free up some space.,Không cài được. Giải phóng dung lượng.
+LuxTik updates,Bản cập nhật LuxTik
+LuxTik is updated,LuxTik đã được cập nhật
+Tap to open it,Chạm để mở
+Couldn't ask GitHub. Check the internet.,GitHub không trả lời. Kiểm tra internet.
+You have the latest LuxTik,Bạn đang có LuxTik mới nhất
+"Update downloads only what changed, %1$s MB, and installs it. Your account and settings stay.","Bản cập nhật chỉ tải phần đã thay đổi, %1$s MB, rồi cài đặt. Tài khoản và cài đặt của bạn vẫn giữ nguyên."
+The button on the feed shows progress,Nút trên bảng tin cho biết tiến độ
+"A few times a day when TikTok opens, ask GitHub if a newer LuxTik is out and show an Update button on the feed when it is. The request carries your LuxTik version and nothing else.","Vài lần mỗi ngày khi mở TikTok, hỏi GitHub xem có LuxTik mới hơn không và hiện nút Cập nhật trên bảng tin nếu có. Yêu cầu chỉ gửi phiên bản LuxTik của bạn."
+Look for an update now,Tìm bản cập nhật ngay
+"An update downloads only what changed and always goes straight to the newest LuxTik, however many you skipped.","Bản cập nhật chỉ tải phần đã thay đổi và luôn lên thẳng LuxTik mới nhất, dù bạn đã bỏ qua bao nhiêu phiên bản."

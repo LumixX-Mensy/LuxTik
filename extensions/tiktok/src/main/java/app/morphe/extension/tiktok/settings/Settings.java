@@ -624,8 +624,8 @@ public class Settings extends BaseSettings {
     public static final StringSetting STARTUP_MESSAGE_HIDDEN = new StringSetting(
             "startup_message_hidden", "", false, false);
     /**
-     * Asks GitHub, once a day when TikTok opens, whether a newer Hushfeed release is out, and shows
-     * a card when it is (#377). LuxTik starts with it on, so updates reach everyone.
+     * Asks GitHub, a few times a day when TikTok opens, whether a newer LuxTik is out, and shows an
+     * Update button or a card when it is (#377). LuxTik starts with it on, so updates reach everyone.
      */
     public static final BooleanSetting CHECK_FOR_UPDATES = new BooleanSetting("check_for_updates", TRUE);
     /** When the last update check went out, kept before it does. Not in backups. */
@@ -634,6 +634,9 @@ public class Settings extends BaseSettings {
     /** The release whose update card Dismiss was pressed on. Not in backups. */
     public static final StringSetting UPDATE_DISMISSED = new StringSetting(
             "update_dismissed", "", false, false);
+    /** The small update that waits, see {@link UpdateOffer#save}. Not in backups. */
+    public static final StringSetting UPDATE_OFFER = new StringSetting(
+            "update_offer", "", false, false);
     /**
      * On by default: the setup runs before anyone can reach this switch, so picking the patch is
      * the choice. Off brings the screens back the next time TikTok runs its setup.

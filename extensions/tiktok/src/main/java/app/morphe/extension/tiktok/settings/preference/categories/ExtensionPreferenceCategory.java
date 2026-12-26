@@ -38,6 +38,7 @@ import app.morphe.extension.tiktok.settings.preference.SectionHeadingPreference;
 import app.morphe.extension.tiktok.settings.preference.SettingsRowChecklistPreference;
 import app.morphe.extension.tiktok.settings.preference.SwitchListPreference;
 import app.morphe.extension.tiktok.settings.preference.TogglePreference;
+import app.morphe.extension.tiktok.settings.preference.UpdateNowPreference;
 import app.morphe.extension.tiktok.theme.AccentColors;
 import app.morphe.extension.tiktok.theme.AccentPick;
 import app.morphe.extension.tiktok.theme.ReactionPick;
@@ -972,10 +973,12 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
         addPreference(new TogglePreference(
                 context,
                 "Check for LuxTik updates",
-                "Once a day when TikTok opens, ask GitHub if a newer LuxTik is out and show a "
-                        + "card when it is. The request carries your LuxTik version and nothing else.",
+                "A few times a day when TikTok opens, ask GitHub if a newer LuxTik is out and show an "
+                        + "Update button on the feed when it is. The request carries your LuxTik version "
+                        + "and nothing else.",
                 Settings.CHECK_FOR_UPDATES
         ));
+        addPreference(new UpdateNowPreference(context));
         if (SettingsStatus.firstLaunchSetupEnabled) {
             addPreference(new TogglePreference(
                     context,
