@@ -109,7 +109,13 @@
     ],
     "Always upload in HD": [
       "ALWAYS_UPLOAD_HD",
-      "PRESERVE_UPLOAD_FPS"
+      "PRESERVE_UPLOAD_FPS",
+      "UPLOAD_FULL_QUALITY"
+    ],
+    "Camera quality": [
+      "CAMERA_QUALITY",
+      "CAMERA_BUTTON",
+      "FRONT_CAMERA_ZOOM"
     ],
     "AMOLED dark theme": [
       "AMOLED_DARK_MODE"
@@ -1060,6 +1066,7 @@
       "HIDE_SETTINGS_ROW",
       "SETTINGS_ROW_PICKS",
       "SETTINGS_AS_LIST",
+      "SETTINGS_SIMPLE",
       "SETTINGS_CATEGORY_GRID",
       "SETTINGS_COMPACT_ROWS",
       "SETTINGS_MATERIAL_ICONS",

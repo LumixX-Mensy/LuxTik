@@ -90,6 +90,13 @@ public final class UpdateNotice {
         String fetch(String userAgent) throws IOException;
     }
 
+    /** GitHub has no released LuxTik at all. */
+    static final class NoneOut extends IOException {
+        NoneOut() {
+            super("No release yet");
+        }
+    }
+
     /** Wall time in milliseconds. Its own type, since java.util.function needs Android 7. */
     interface Clock {
         long now();
@@ -178,6 +185,8 @@ public final class UpdateNotice {
             Settings.UPDATE_CHECKED_AT.save(clock.now());
             boolean dismissed = release != null && release.tag.equals(Settings.UPDATE_DISMISSED.get());
             keep(release == null || dismissed ? null : release.small);
+        } catch (NoneOut none) {
+            UpdateStatus.noneOut();
         } catch (IOException | RuntimeException failure) {
             Logger.printInfo(() -> "Update check failed: " + failure.getClass().getSimpleName());
             UpdateStatus.failed();
@@ -242,6 +251,10 @@ public final class UpdateNotice {
         UpdateStatus.Release release;
         try {
             release = record(fetcher.fetch("LuxTik/" + current), current);
+        } catch (NoneOut none) {
+            UpdateStatus.noneOut();
+            Utils.showToastShort(L10n.t("No newer version is out yet"));
+            return;
         } catch (IOException | RuntimeException failure) {
             Logger.printInfo(() -> "Update check failed: " + failure.getClass().getSimpleName());
             Utils.showToastLong(L10n.t("Couldn't ask GitHub. Check the internet."));
@@ -524,6 +537,7 @@ public final class UpdateNotice {
             connection.setRequestProperty("Accept", "application/vnd.github+json");
             connection.setRequestProperty("User-Agent", userAgent);
             int code = connection.getResponseCode();
+            if (code == HttpURLConnection.HTTP_NOT_FOUND) throw new NoneOut();
             if (code != HttpURLConnection.HTTP_OK) throw new IOException("GitHub answered " + code);
             try (InputStream in = connection.getInputStream()) {
                 return readCapped(in, MAX_BODY_BYTES);

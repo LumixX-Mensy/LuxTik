@@ -112,7 +112,8 @@
     ],
     "Always upload in HD": [
       "always_upload_hd",
-      "preserve_upload_fps"
+      "preserve_upload_fps",
+      "upload_full_quality"
     ],
     "App lock": [
       "app_lock",
@@ -177,6 +178,11 @@
     ],
     "Camera and microphone indicator": [
       "camera_mic_indicator"
+    ],
+    "Camera quality": [
+      "camera_quality",
+      "camera_button",
+      "front_camera_zoom"
     ],
     "Comment sort controls": [
       "comment_sort_controls"
@@ -1076,6 +1082,7 @@
       "settings_row_picks",
       "settings_as_list",
       "settings_category_grid",
+      "settings_simple",
       "settings_compact_rows",
       "settings_material_icons",
       "settings_descriptions_under_titles",
@@ -1936,11 +1943,23 @@
       "minimum": 0,
       "maximum": 90
     },
+    "camera_button": {
+      "field": "CAMERA_BUTTON",
+      "key": "camera_button",
+      "type": "boolean",
+      "default": false
+    },
     "camera_mic_indicator": {
       "field": "CAMERA_MIC_INDICATOR",
       "key": "camera_mic_indicator",
       "type": "boolean",
       "default": false
+    },
+    "camera_quality": {
+      "field": "CAMERA_QUALITY",
+      "key": "camera_quality",
+      "type": "string",
+      "default": "tiktok"
     },
     "caption_above_comments": {
       "field": "CAPTION_ABOVE_COMMENTS",
@@ -3125,6 +3144,12 @@
     "friends_top_tab": {
       "field": "FRIENDS_TOP_TAB",
       "key": "friends_top_tab",
+      "type": "boolean",
+      "default": false
+    },
+    "front_camera_zoom": {
+      "field": "FRONT_CAMERA_ZOOM",
+      "key": "front_camera_zoom",
       "type": "boolean",
       "default": false
     },
@@ -6450,6 +6475,12 @@
       "type": "boolean",
       "default": false
     },
+    "settings_simple": {
+      "field": "SETTINGS_SIMPLE",
+      "key": "settings_simple",
+      "type": "boolean",
+      "default": false
+    },
     "settings_category_grid": {
       "field": "SETTINGS_CATEGORY_GRID",
       "key": "settings_category_grid",
@@ -7151,6 +7182,12 @@
     "unread_count_edits": {
       "field": "UNREAD_COUNT_EDITS",
       "key": "unread_count_edits",
+      "type": "boolean",
+      "default": false
+    },
+    "upload_full_quality": {
+      "field": "UPLOAD_FULL_QUALITY",
+      "key": "upload_full_quality",
       "type": "boolean",
       "default": false
     },

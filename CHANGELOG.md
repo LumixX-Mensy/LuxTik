@@ -4,6 +4,21 @@ LuxTik is built on [Hushfeed](https://github.com/SysAdminDoc/hushfeed). Its own 
 
 ## Unreleased
 
+## 1.0.3 (2026-12-26)
+
+### Features
+
+* New `Recording quality`: pick what TikTok's camera records in, from 720p to 4K, and see about how many megabytes a minute takes up. A button on the camera page shows the quality and changes it. It starts at Full HD with more detail, and a phone that can't record a size gets the next one down.
+* `Phone's camera` on the same button films with your phone's own camera app. When you're done, the video opens in TikTok's editor, and a copy stays in your gallery.
+* The front camera can zoom while it shows the wide picture too.
+* New `Post without extra compression`: a video you didn't edit goes out as the same file, and an edited one is saved close to its own quality. TikTok's servers still make smaller copies for the people who watch it.
+* LuxTik settings open on a short list: the switches most people want, each with a line that says what it does. `All settings` at the end has everything else, and `Show the short list` brings you back.
+
+### Bug Fixes
+
+* The update line at the top of the settings says that no newer version is out yet when GitHub has none, and not that your internet is off.
+* `Gallery video preview` shows its button on TikTok 48.3.3's camera again.
+
 ## 1.0.2 (2026-12-26)
 
 ### Features

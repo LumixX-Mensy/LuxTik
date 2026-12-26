@@ -122,6 +122,15 @@ public class UpdateStatusTest {
         assertEquals("This is the newest version", line());
     }
 
+    @Test public void withNoReleaseOutItDoesntBlameTheInternet() throws Exception {
+        UpdateNotice.fetcher = agent -> { throw new UpdateNotice.NoneOut(); };
+        UpdateStatus.onSettingsShown();
+        settle();
+        assertEquals("No newer version is out yet", line());
+        assertEquals("Check", button());
+        assertFalse(UpdateStatus.waits());
+    }
+
     @Test public void aFailedCheckSaysSoAndKeepsWhatWasFound() throws Exception {
         answer = null;
         UpdateStatus.onSettingsShown();

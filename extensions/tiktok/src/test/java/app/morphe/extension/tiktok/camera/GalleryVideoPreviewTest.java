@@ -70,7 +70,12 @@ public class GalleryVideoPreviewTest {
         FrameLayout view;
         View LLLLIILL;
         State LLLLLL = new State();
-        FrameLayout LJJLIL() { return view; }
+        FrameLayout getView() { return view; }
+    }
+
+    /** Named as TikTok's own layer of record controls. */
+    static final class VideoRecordGestureLayout extends FrameLayout {
+        VideoRecordGestureLayout(Activity activity) { super(activity); }
     }
 
     static final class State {
@@ -143,6 +148,24 @@ public class GalleryVideoPreviewTest {
         GalleryVideoPreview.live(live, root);
         GalleryVideoPreview.recorder(recorder, root);
         assertNull(button());
+    }
+
+    @Test public void theRecordControlsDecideWhileTheCameraPageStays() {
+        VideoRecordGestureLayout controls = new VideoRecordGestureLayout(activity);
+        FrameLayout between = new FrameLayout(activity);
+        between.addView(controls, new FrameLayout.LayoutParams(-1, -1));
+        root.addView(between, new FrameLayout.LayoutParams(-1, -1));
+        VideoRecordGestureLayout otherWay = new VideoRecordGestureLayout(activity);
+        otherWay.setVisibility(View.GONE);
+        root.addView(otherWay, new FrameLayout.LayoutParams(-1, -1));
+        idle();
+        android.graphics.Rect bounds = new android.graphics.Rect();
+        assertTrue(GalleryVideoPreview.idle(recorder, root, bounds));
+        controls.setVisibility(View.GONE);
+        assertFalse(GalleryVideoPreview.idle(recorder, root, bounds));
+        controls.setVisibility(View.VISIBLE);
+        recorder.LLLLLL.recording = true;
+        assertFalse(GalleryVideoPreview.idle(recorder, root, bounds));
     }
 
     @Test public void recorderRequiresItsVisibleRootAndAnExplicitIdleAnswer() {

@@ -27,6 +27,11 @@ internal val READY_SETUP: Map<String, JsonPrimitive> = mapOf(
     // Posting.
     "always_upload_hd" to JsonPrimitive(true),
     "preserve_upload_fps" to JsonPrimitive(true),
+    "upload_full_quality" to JsonPrimitive(true),
+    // Filming.
+    "camera_quality" to JsonPrimitive("1080_high"),
+    "camera_button" to JsonPrimitive(true),
+    "front_camera_zoom" to JsonPrimitive(true),
     // Saving.
     "download_video_quality" to JsonPrimitive("highest"),
     "download_original_photos" to JsonPrimitive(true),
@@ -34,6 +39,8 @@ internal val READY_SETUP: Map<String, JsonPrimitive> = mapOf(
     "save_story_from_share" to JsonPrimitive(true),
     "save_profile_picture" to JsonPrimitive(true),
     "skip_post_download_share_sheet" to JsonPrimitive(true),
+    // A short first page. Every other switch is behind one row.
+    "settings_simple" to JsonPrimitive(true),
     // Chats are full of stickers nobody wants to keep.
     "dm_sticker_save_box" to JsonPrimitive(false),
 )
@@ -49,7 +56,7 @@ internal fun startReady(asset: File) {
 @Suppress("unused")
 val readySetupPatch = patch(
     name = "Ready-made setup",
-    description = "Starts LuxTik with the switches most people want already on: posts go up in the best quality, " +
+    description = "Starts LuxTik with the switches most people want already on: the camera records in Full HD, posts go up in the best quality, " +
         "downloads are saved in the best quality with a progress bar, stories and profile pictures can be saved, and " +
         "nothing is saved from chats. Every one of them is still in LuxTik settings.",
     default = true,

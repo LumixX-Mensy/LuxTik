@@ -1,5 +1,5 @@
 {
-  "version": "v1.0.2",
+  "version": "v1.0.3",
   "appNames": {
     "com.zhiliaoapp.musically": "TikTok",
     "com.zhiliaoapp.musically.go": "TikTok Lite"
@@ -1285,7 +1285,7 @@
     },
     {
       "name": "Always upload in HD",
-      "description": "Posts every video you upload in HD, as if you'd turned on TikTok's own HD upload setting each time. Videos TikTok doesn't count as high quality post as usual. You can also keep the original frame rate up to 120 fps on supported phones. Both switches start off in LuxTik settings > App.",
+      "description": "Posts every video you upload in HD, as if you'd turned on TikTok's own HD upload setting each time. Videos TikTok doesn't count as high quality post as usual. You can also keep the original frame rate up to 120 fps on supported phones, and post a video without encoding it again on your phone. The switches are in LuxTik settings > App.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -1333,6 +1333,15 @@
         {
           "key": "preserve_upload_fps",
           "title": "Default: preserve upload fps",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "upload_full_quality",
+          "title": "Default: upload full quality",
           "description": null,
           "required": false,
           "type": "kotlin.Boolean",
@@ -2217,6 +2226,73 @@
         {
           "key": "camera_mic_indicator",
           "title": "Default: camera mic indicator",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Camera quality",
+      "description": "Pick what TikTok's camera records in, from 720p to 4K, and see about how much a minute takes up. The same button opens your phone's own camera, and the front camera can zoom. The switches are in LuxTik settings > App.",
+      "category": "Interaction",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.zhiliaoapp.musically": [
+          "48.3.3"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "TikTok",
+          "packageName": "com.zhiliaoapp.musically",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+          ],
+          "targets": [
+            {
+              "version": "48.3.3",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
+              }
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "camera_quality",
+          "title": "Default: camera quality",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "tiktok",
+          "values": null
+        },
+        {
+          "key": "camera_button",
+          "title": "Default: camera button",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "front_camera_zoom",
+          "title": "Default: front camera zoom",
           "description": null,
           "required": false,
           "type": "kotlin.Boolean",
@@ -12519,7 +12595,7 @@
     },
     {
       "name": "Ready-made setup",
-      "description": "Starts LuxTik with the switches most people want already on: posts go up in the best quality, downloads are saved in the best quality with a progress bar, stories and profile pictures can be saved, and nothing is saved from chats. Every one of them is still in LuxTik settings.",
+      "description": "Starts LuxTik with the switches most people want already on: the camera records in Full HD, posts go up in the best quality, downloads are saved in the best quality with a progress bar, stories and profile pictures can be saved, and nothing is saved from chats. Every one of them is still in LuxTik settings.",
       "category": "Interface",
       "use": true,
       "dependencies": [
@@ -13972,6 +14048,15 @@
         {
           "key": "settings_category_grid",
           "title": "Default: settings category grid",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "settings_simple",
+          "title": "Default: settings simple",
           "description": null,
           "required": false,
           "type": "kotlin.Boolean",

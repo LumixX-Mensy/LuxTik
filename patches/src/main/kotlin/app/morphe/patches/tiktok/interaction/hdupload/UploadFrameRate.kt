@@ -7,11 +7,15 @@ package app.morphe.patches.tiktok.interaction.hdupload
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.util.addInstructions
 import app.morphe.util.addInstructionsAtControlFlowLabel
+import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 internal const val ENCODE_SETTINGS = "Lcom/ss/android/vesdk/VEVideoEncodeSettings;"
 internal const val MODEL = "Lcom/ss/android/ugc/aweme/shortvideo/edit/VideoPublishEditModel;"
@@ -27,6 +31,39 @@ internal object PublishRateFingerprint : Fingerprint(
     strings = listOf("smart_compile_result", "reset smart external settings"),
     custom = { method, _ -> method.parameterTypes.firstOrNull()?.toString() == MODEL },
 )
+
+/** TikTok's check whether an upload must be encoded again, which logs every reason it looked at. */
+internal object RecodeCheckFingerprint : Fingerprint(
+    returnType = "V",
+    strings = listOf("UploadNeedRecode isFastImportNotAllow:"),
+)
+
+/**
+ * Where [this] multiplies the file's bit rate before comparing it with TikTok's limit: the register
+ * that holds the rate, right after the call that measured the file. The other reasons in the check
+ * (stickers, effects, filters, HDR) stay as they are.
+ */
+internal fun MutableMethod.prepareRecodeHook(): () -> Unit {
+    val code = implementation?.instructions ?: throw PatchException("The recode check has no code")
+    val at = code.indices.singleOrNull { i ->
+        i >= 2 && code[i].opcode == Opcode.MUL_INT_LIT16 && (code[i] as NarrowLiteralInstruction).narrowLiteral == 1000 &&
+            code[i - 1].opcode == Opcode.MOVE_RESULT && code[i - 2].opcode == Opcode.INVOKE_STATIC &&
+            code[i - 2].getReference<MethodReference>()?.let {
+                it.returnType == "I" && it.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/String;")
+            } == true &&
+            (code[i - 1] as OneRegisterInstruction).registerA == (code[i] as TwoRegisterInstruction).registerB
+    } ?: throw PatchException("Can't find where $definingClass->$name compares the file's bit rate")
+    val rate = (code[at - 1] as OneRegisterInstruction).registerA
+    return {
+        addInstructions(
+            at,
+            """
+                invoke-static/range {v$rate .. v$rate}, $EXTENSION->measuredRate(I)I
+                move-result v$rate
+            """,
+        )
+    }
+}
 
 /** Validate both sites before the patch makes any writes. Neither needs a scratch register. */
 internal fun MutableMethod.prepareRateHook(importing: Boolean): () -> Unit {

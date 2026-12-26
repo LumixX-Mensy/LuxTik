@@ -177,6 +177,19 @@ final class StreakFriends {
         return Collections.unmodifiableList(friends);
     }
 
+    /** For the diagnostics: whether TikTok's record is there and how much is in it. Names nobody. */
+    static String record(Context context, String account) {
+        if (context == null || account == null || !account.matches("[0-9]+")) return "no account";
+        File file = context.getDatabasePath("db_im_contact-" + account);
+        if (!file.isFile()) return "none yet";
+        try (SQLiteDatabase db = ImContacts.openReadOnly(file);
+             Cursor rows = db.rawQuery("SELECT COUNT(*), SUM(BUSINESS_TYPE = " + BUSINESS_STREAK + ") FROM USER_INTERACTION", null)) {
+            return rows.moveToFirst() ? rows.getInt(0) + " rows, " + rows.getInt(1) + " about streaks" : "empty";
+        } catch (RuntimeException unreadable) {
+            return "unreadable, " + unreadable.getClass().getSimpleName();
+        }
+    }
+
     private static Friend friend(SQLiteDatabase db, String account, String conversation, String data) {
         JSONObject streak;
         try {

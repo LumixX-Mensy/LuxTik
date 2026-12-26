@@ -23,7 +23,7 @@ import app.morphe.extension.shared.Utils;
  * {@link UpdateNotice}'s, and stays off with Check for LuxTik updates until Check is tapped.
  */
 public final class UpdateStatus {
-    enum State { UNKNOWN, CHECKING, NEWEST, NEWER, FAILED }
+    enum State { UNKNOWN, CHECKING, NEWEST, NEWER, FAILED, NONE_OUT }
 
     static final long FRESH_MS = TimeUnit.MINUTES.toMillis(10);
 
@@ -75,6 +75,12 @@ public final class UpdateStatus {
         newer = release;
         foundAt = UpdateNotice.clock.now();
         move(release == null ? State.NEWEST : State.NEWER);
+    }
+
+    /** GitHub answered that no LuxTik is out there yet, which is no reason to look at the internet. */
+    static void noneOut() {
+        newer = null;
+        move(State.NONE_OUT);
     }
 
     /** GitHub didn't answer. What an earlier check found still stands. */
@@ -139,6 +145,8 @@ public final class UpdateStatus {
                 return L10n.t(context, "Looking for a newer version…");
             case NEWEST:
                 return L10n.t(context, "This is the newest version");
+            case NONE_OUT:
+                return L10n.t(context, "No newer version is out yet");
             case FAILED:
                 return L10n.t(context, "Couldn't ask GitHub. Check the internet.");
             case NEWER:

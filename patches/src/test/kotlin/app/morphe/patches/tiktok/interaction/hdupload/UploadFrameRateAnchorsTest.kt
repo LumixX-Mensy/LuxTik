@@ -21,6 +21,7 @@ class UploadFrameRateAnchorsTest {
             val container = Fixtures.dexContainer(apk, Opcodes.getDefault())
             val imports = mutableListOf<Method>()
             val posts = mutableListOf<Method>()
+            val checks = mutableListOf<Method>()
             val setters = mutableListOf<Method>()
             for (entry in container.dexEntryNames) {
                 for (type in container.getEntry(entry)!!.dexFile.classes) {
@@ -28,6 +29,7 @@ class UploadFrameRateAnchorsTest {
                         if (type.type == ENCODE_SETTINGS && method.name == "setFps" &&
                             method.parameterTypes.joinToString("") == "I"
                         ) setters += method
+                        if (method.implementation != null && RecodeCheckFingerprint.takes(method, type)) checks += method
                         if (method.returnType != ENCODE_SETTINGS || method.implementation == null) continue
                         if (ImportRateFingerprint.takes(method, type)) imports += method
                         if (PublishRateFingerprint.takes(method, type)) posts += method
@@ -42,7 +44,23 @@ class UploadFrameRateAnchorsTest {
             assertEquals(listOf("fps", "publishFps"), writes)
             checkHook(imports.single(), true, "preserveImportRate")
             checkHook(posts.single(), false, "preservePublishRate")
+            checkRecode(checks.single())
         }
+    }
+
+    /** Only the file's bit rate is answered for. Every other reason to encode again stays TikTok's. */
+    private fun checkRecode(original: Method) {
+        val method = MutableMethod(original)
+        val size = original.implementation!!.instructions.count()
+        method.prepareRecodeHook().invoke()
+        val code = method.implementation!!.instructions.toList()
+        assertEquals(size + 2, code.size)
+        val at = code.indices.single { code[it].getReference<MethodReference>()?.name == "measuredRate" }
+        val rate = (code[at - 1] as OneRegisterInstruction).registerA
+        assertEquals(Opcode.MOVE_RESULT, code[at - 1].opcode)
+        assertEquals(rate, (code[at + 1] as OneRegisterInstruction).registerA)
+        assertEquals(Opcode.MUL_INT_LIT16, code[at + 2].opcode)
+        assertEquals(Opcode.IF_LE, code[at + 3].opcode)
     }
 
     private fun checkHook(original: Method, importing: Boolean, name: String) {

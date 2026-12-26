@@ -1122,6 +1122,21 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
         refreshRestartPending();
     }
 
+    /** The first page after its view changed, from its top. */
+    void showHomeFromTop() {
+        refreshShownRows();
+        View view = getView();
+        ListView list = view == null ? null : view.findViewById(android.R.id.list);
+        if (list != null) list.setSelection(0);
+    }
+
+    /** A switch on the short list was flipped: its twin on the full page follows, and the restart bar. */
+    void simpleRowChanged() {
+        updateUIToSettingValues();
+        refreshRestartPending();
+        refreshShownRows();
+    }
+
     void refreshShownRows() {
         if (styledAdapter != null) styledAdapter.setShown(this::shownOnPage);
     }

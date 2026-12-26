@@ -54,6 +54,8 @@ final class SettingsHomePage {
     private SettingsViewTogglePreference viewToggle;
     /** Show categories as a grid, beside the list switch while the categories show. */
     private SettingsViewTogglePreference gridToggle;
+    /** The short list the first page starts as. */
+    private SettingsSimpleView simpleView;
     /** The categories as tiles, in place of their rows while the grid is picked. */
     private CategoryGrid categoryGrid;
     /** The group names over the categories' cards, which the grid leaves out. */
@@ -135,6 +137,7 @@ final class SettingsHomePage {
                 });
         if (!settingsAsList()) screen.addPreference(gridToggle);
         addQuickRows(screen);
+        simpleView = new SettingsSimpleView(fragment, screen);
         groupLabels.clear();
         categoryGrid = new CategoryGrid(context, this::gridTiles);
         // Right before the groups, which it stands in for while the grid is picked.
@@ -499,11 +502,7 @@ final class SettingsHomePage {
         if (SettingsStatus.autoStreakEnabled) {
             SettingsMenuPreference streak = addQuickRow(screen, QUICK_STREAK_KEY, "Keep a streak going",
                     SettingsMenuPreference.Icon.INBOX, CategoryTiles.ORANGE, Section.INBOX, Settings.AUTO_STREAK.key);
-            streak.setStatus(() -> {
-                if (!Settings.AUTO_STREAK.savedValue()) return L10n.t(context, "Off");
-                String next = AutoStreak.statusLine(context);
-                return next == null ? L10n.t(context, "On") : next;
-            });
+            streak.setStatus(() -> SettingsSimpleView.streakLine(context));
             streak.setOrder(9_990);
         }
         if (SettingsStatus.hdUploadEnabled) {
@@ -637,6 +636,16 @@ final class SettingsHomePage {
         }
     }
 
+    /** The rows the short list has no use for: they're one tap away, under All settings. */
+    private boolean leavesShortList(Object item) {
+        if (item == viewToggle || item == gridToggle || groupLabels.contains(item)) return true;
+        if (!(item instanceof SettingsMenuPreference)) return false;
+        String key = ((SettingsMenuPreference) item).getKey();
+        return sectionMenus.containsValue(item) || item == aboutMenu || item == reportRow || item == exportRow
+                || item == suspendedMenu || item == supportRow || IMPORT_KEY.equals(key)
+                || FEATURE_GATE_LAB_KEY.equals(key) || QUICK_STREAK_KEY.equals(key) || QUICK_POSTING_KEY.equals(key);
+    }
+
     boolean showsRow(Object item, Section page, SettingsListAdapter adapter) {
         // The Region page's check card (#688) has nothing to say while both spoofs are off. Read
         // each time the list changes, so flipping the SIM switch brings it or takes it away.
@@ -644,6 +653,9 @@ final class SettingsHomePage {
         if (item == chipsRow && chipsRow != null) return page != null;
         if (item == categoryGrid && categoryGrid != null) return page == null && gridShown();
         if (page == null) {
+            Boolean simple = simpleView == null ? null : simpleView.shows(item);
+            if (simple != null) return simple;
+            if (SettingsSimpleView.shown()) return !leavesShortList(item);
             // The grid stands in for the categories' rows and their group names.
             if (!gridShown()) return true;
             return !(item instanceof SettingsMenuPreference && sectionMenus.containsValue(item)

@@ -12,6 +12,7 @@ import android.preference.PreferenceScreen;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.tiktok.camera.CameraQuality;
 import app.morphe.extension.tiktok.feed.FeedTextSize;
 import app.morphe.extension.tiktok.foldable.FoldableSplitView;
 import app.morphe.extension.tiktok.misc.EffectDeviceSpoof;
@@ -115,6 +116,7 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                 || SettingsStatus.feedFilterEnabled
                 || SettingsStatus.copyIdsEnabled
                 || SettingsStatus.hdUploadEnabled
+                || SettingsStatus.cameraQualityEnabled
                 || SettingsStatus.schedulePostsEnabled
                 || SettingsStatus.aiCastEntranceEnabled
                 || SettingsStatus.galleryVideoPreviewEnabled
@@ -763,6 +765,29 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                     Settings.CREATOR_PLAYLISTS
             ));
         }
+        if (SettingsStatus.cameraQualityEnabled) {
+            addPreference(new SectionHeadingPreference(context, "Camera"));
+            addPreference(new ChoicePreference(
+                    context,
+                    "Recording quality",
+                    Settings.CAMERA_QUALITY,
+                    CameraQuality.labels(context),
+                    CameraQuality.values()
+            ).withNote("A larger file looks sharper and takes longer to post."));
+            addPreference(new TogglePreference(
+                    context,
+                    "Quality button on the camera",
+                    "Shows what the camera records in and about how much a minute takes up. Tap it to change "
+                            + "the quality or to film with your phone's own camera.",
+                    Settings.CAMERA_BUTTON
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Zoom on the front camera",
+                    "Zoom while you film yourself, also when TikTok shows the wide picture.",
+                    Settings.FRONT_CAMERA_ZOOM
+            ));
+        }
         if (SettingsStatus.hdUploadEnabled || SettingsStatus.schedulePostsEnabled
                 || SettingsStatus.aiCastEntranceEnabled || SettingsStatus.galleryVideoPreviewEnabled) {
             addPreference(new SectionHeadingPreference(context, "Posting"));
@@ -780,6 +805,13 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
                     "Keep the original frame rate on upload",
                     "Keep up to 120 fps on supported phones. TikTok may still lower it after upload.",
                     Settings.PRESERVE_UPLOAD_FPS
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Post without extra compression",
+                    "A video you didn't edit is posted as the same file, and an edited one is saved close to "
+                            + "its own quality. TikTok's servers still make smaller copies for viewers.",
+                    Settings.UPLOAD_FULL_QUALITY
             ));
         }
         if (SettingsStatus.schedulePostsEnabled) {

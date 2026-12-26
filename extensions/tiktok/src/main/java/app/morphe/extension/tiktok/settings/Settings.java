@@ -394,6 +394,8 @@ public class Settings extends BaseSettings {
      * A choice about the screen, so it's read with savedValue(): Pause doesn't change the layout.
      */
     public static final BooleanSetting SETTINGS_AS_LIST = new BooleanSetting("settings_as_list", FALSE);
+    /** The first page as a short list of what most people change, with every other switch behind one row. */
+    public static final BooleanSetting SETTINGS_SIMPLE = new BooleanSetting("settings_simple", FALSE);
     /**
      * The settings home shows its categories as a grid of tiles rather than rows on cards. Read
      * with savedValue() like the list view, and the list view wins while both are on.
@@ -2659,6 +2661,17 @@ public class Settings extends BaseSettings {
      */
     public static final BooleanSetting ALWAYS_UPLOAD_HD = new BooleanSetting("always_upload_hd", FALSE);
     public static final BooleanSetting PRESERVE_UPLOAD_FPS = new BooleanSetting("preserve_upload_fps", FALSE);
+    /**
+     * Has a video without edits copied into the post as it is, and one with edits encoded near its
+     * own bit rate. Read as each post is prepared, so no restart.
+     */
+    public static final BooleanSetting UPLOAD_FULL_QUALITY = new BooleanSetting("upload_full_quality", FALSE);
+    /** What TikTok's camera records in: "tiktok" or a CameraQuality choice. Read as the camera opens. */
+    public static final StringSetting CAMERA_QUALITY = new StringSetting("camera_quality", "tiktok");
+    /** The button on the camera with the quality, a minute's size and the phone's own camera. */
+    public static final BooleanSetting CAMERA_BUTTON = new BooleanSetting("camera_button", FALSE);
+    /** Zoom on the front camera while TikTok has it on its wide picture. */
+    public static final BooleanSetting FRONT_CAMERA_ZOOM = new BooleanSetting("front_camera_zoom", FALSE);
     /**
      * Has the post page offer TikTok's own Schedule row on an account that isn't a shop creator;
      * the Schedule posts patch (D#364). The page asks each time it builds the row, so no restart.

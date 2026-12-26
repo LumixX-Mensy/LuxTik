@@ -98,6 +98,7 @@ public class SettingsStatus {
     public static boolean hideSearchSuggestionsEnabled = false;
     public static boolean searchAutoplayEnabled = false;
     public static boolean hdUploadEnabled = false;
+    public static boolean cameraQualityEnabled = false;
     /** Feed filter found the camera's AI Cast gate, so Hide the AI Cast button has a hook. */
     public static boolean aiCastEntranceEnabled = false;
     public static boolean liveSearchEnabled = false;
@@ -575,6 +576,10 @@ public class SettingsStatus {
 
     public static void enableHdUpload() {
         hdUploadEnabled = true;
+    }
+
+    public static void enableCameraQuality() {
+        cameraQualityEnabled = true;
     }
 
     public static void enableAiCastEntrance() {

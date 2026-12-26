@@ -1282,6 +1282,7 @@ public final class AutoStreak {
             lines.add("Everyone with a streak: " + (Settings.AUTO_STREAK_EVERYONE.get()
                     ? "yes, " + streakFriends().size() + " found" : "no"));
             String self = SignedInUser.id();
+            lines.add("TikTok's streak record: " + StreakFriends.record(Utils.getContext(), self));
             lines.add("Account: " + (state.owner.isEmpty() ? "not seen yet"
                     : self == null ? "signed out" : state.owner.equals(self) ? "the one it was set up on"
                     : "a different one"));

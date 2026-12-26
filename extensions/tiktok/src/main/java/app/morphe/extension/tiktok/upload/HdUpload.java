@@ -7,12 +7,15 @@ package app.morphe.extension.tiktok.upload;
 import android.media.MediaCodecInfo;
 import android.media.MediaCodecList;
 import android.media.MediaFormat;
+import android.media.MediaMetadataRetriever;
 import android.os.Build;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
+
+import java.lang.reflect.Field;
 
 /**
  * TikTok's own HD upload choice, read as on while Always upload in HD is.
@@ -52,6 +55,90 @@ public final class HdUpload {
     /** Runs on the final settings, including the retry after smart encoding was reset. */
     public static void preservePublishRate(Object post, Object settings) {
         preserveFrameRate(post, settings, false, HdUpload::supportsRate);
+        if (keepsQuality() && post != null && settings != null) keepQuality(post, settings, HdUpload::measure);
+    }
+
+    /** Above any video TikTok takes, in pixels and in bits a second. */
+    private static final int ANY_SIZE = 8192 * 8192;
+    private static final int ANY_RATE = 200_000_000;
+    /** An encoded copy of an edited video never goes above this, so a post stays quick to send. */
+    static final long MOST = 40_000_000;
+    /** Below this TikTok's own choice is no worse than the source. */
+    static final long LEAST = 12_000_000;
+    /** Visually lossless for H.264. A lower number is better and larger. */
+    static final int FINE = 17;
+
+    interface Meter {
+        /** Bits a second of the video at {@code path}, or 0. */
+        long rate(String path);
+    }
+
+    /**
+     * What TikTok compares with its limit before it copies a video into the post. Over the limit it
+     * encodes the video again. This is the only reason in that check that is about size alone.
+     */
+    public static int measuredRate(int own) {
+        return keepsQuality() ? 0 : own;
+    }
+
+    static boolean keepsQuality() {
+        return SettingsStatus.hdUploadEnabled && Utils.getContext() != null && Settings.UPLOAD_FULL_QUALITY.get();
+    }
+
+    /**
+     * Lifts the engine's own limits on what it may copy, and for a video that does need encoding
+     * (stickers, text, effects) raises the bit rate to a little above the source's. TikTok's
+     * servers make their own copies afterwards, and those start from this file.
+     */
+    static void keepQuality(Object post, Object settings, Meter meter) {
+        try {
+            Class<?> type = settings.getClass();
+            type.getMethod("setEnableRemuxVideoRes", int.class).invoke(settings, ANY_SIZE);
+            type.getMethod("setEnableRemuxVideoBitrate", int.class).invoke(settings, ANY_RATE);
+            type.getMethod("setEnableRemuxVideoFPS", int.class).invoke(settings, -1);
+            type.getMethod("setIgnoreJsonBitrate", boolean.class).invoke(settings, true);
+
+            long source = meter.rate((String) post.getClass().getMethod("videoPath").invoke(post));
+            // Each encoding loses a little, so the copy gets a third more than the source had.
+            long target = Math.min(MOST, Math.max(LEAST, source + source / 3));
+            Object compile = type.getMethod("getVideoCompileEncodeSetting").invoke(settings);
+            if (compile == null) return;
+            Object chip = compile.getClass().getField("mHWEncodeSetting").get(compile);
+            if (chip != null) {
+                Field rate = chip.getClass().getField("mBitrate");
+                if (rate.getLong(chip) < target) rate.setLong(chip, target);
+            }
+            Object processor = compile.getClass().getField("mSWEncodeSetting").get(compile);
+            if (processor != null) {
+                Class<?> soft = processor.getClass();
+                Field quality = soft.getField("mCrf");
+                if (quality.getInt(processor) > FINE) quality.setInt(processor, FINE);
+                Field most = soft.getField("mMaxRate");
+                if (most.getLong(processor) > 0 && most.getLong(processor) < target) most.setLong(processor, target);
+            }
+        } catch (ReflectiveOperationException | RuntimeException error) {
+            Logger.printException(() -> "Could not keep the video's quality", error);
+        }
+    }
+
+    private static long measure(String path) {
+        if (path == null || path.isEmpty()) return 0;
+        // close() came with Android 10, release() is there on every one.
+        MediaMetadataRetriever file = new MediaMetadataRetriever();
+        try {
+            file.setDataSource(path);
+            String rate = file.extractMetadata(MediaMetadataRetriever.METADATA_KEY_BITRATE);
+            return rate == null ? 0 : Long.parseLong(rate);
+        } catch (RuntimeException unreadable) {
+            Logger.printInfo(() -> "Could not read the video's bit rate");
+            return 0;
+        } finally {
+            try {
+                file.release();
+            } catch (java.io.IOException | RuntimeException ignored) {
+                // Nothing was kept open for writing.
+            }
+        }
     }
 
     static void preserveFrameRate(Object source, Object settings, boolean importing, Encoder encoder) {
@@ -128,7 +215,8 @@ public final class HdUpload {
         return Math.max(max, Math.round(first));
     }
 
-    private static boolean supportsRate(String mime, int width, int height, int fps) {
+    /** Whether the phone has a video chip that takes this format at this size and rate. */
+    public static boolean supportsRate(String mime, int width, int height, int fps) {
         for (MediaCodecInfo codec : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
             if (!codec.isEncoder()) continue;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {

@@ -23,6 +23,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.TextView;
@@ -136,9 +137,34 @@ public final class GalleryVideoPreview implements View.OnAttachStateChangeListen
         }
         GalleryVideoPreview host = live.get();
         if (host != null && host.activity == activity && host.visible()) return false;
+        return idle(owner, root, bounds);
+    }
+
+    /**
+     * The layer TikTok puts its record controls on, whose class keeps its name in every build. The
+     * page holds one for each way to film, so the one that shows comes before the hidden ones.
+     */
+    private static View controls(View view) {
+        if (view.getClass().getName().endsWith("VideoRecordGestureLayout")) return view;
+        View hidden = null;
+        if (view instanceof ViewGroup group) {
+            for (int i = group.getChildCount() - 1; i >= 0; i--) {
+                View found = controls(group.getChildAt(i));
+                if (found == null) continue;
+                if (found.isShown()) return found;
+                hidden = found;
+            }
+        }
+        return hidden;
+    }
+
+    /** Whether the camera of {@code owner} shows its record controls and isn't recording. */
+    static boolean idle(Object owner, View root, Rect bounds) {
         // The camera surface can stay visible when TikTok hides the record controls.
-        Object controls = Reflect.invoke(owner, "LJJLIL");
-        if (!(controls instanceof View scene) || !scene.isShown() || scene.getAlpha() <= 0
+        if (!(Reflect.invoke(owner, "getView") instanceof View page)) return false;
+        View controls = controls(page);
+        View scene = controls == null ? page : controls;
+        if (!scene.isShown() || scene.getAlpha() <= 0
                 || scene.getWindowToken() != root.getWindowToken() || !scene.getGlobalVisibleRect(bounds)
                 || Reflect.readField(owner, "LLLLIILL") != root) return false;
         Object control = Reflect.readField(owner, "LLLLLL");
@@ -204,7 +230,7 @@ public final class GalleryVideoPreview implements View.OnAttachStateChangeListen
         activity.getFragmentManager().beginTransaction().add(picker, TAG).commitAllowingStateLoss();
     }
 
-    private static Button action(Context context, String text) {
+    static Button action(Context context, String text) {
         Button button = new Button(context);
         button.setText(text);
         button.setAllCaps(false);

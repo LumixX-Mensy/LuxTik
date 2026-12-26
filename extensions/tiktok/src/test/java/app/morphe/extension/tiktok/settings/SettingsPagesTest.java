@@ -62,7 +62,7 @@ public class SettingsPagesTest {
             "# Media and storage", "Playback", "Downloads",
             "# Look", "Feed screen", "Colors and language",
             "# App", "App", "Screen time", "Pause and diagnostics", "Backup and restore", "About LuxTik",
-            "[status card]", "Report a problem", "Export settings", "Import settings",
+            "[status card]", "Report a problem", "Show the short list", "Export settings", "Import settings",
             "If your account gets suspended", "Support"};
     private final Map<Field, Boolean> statuses = new LinkedHashMap<>();
 

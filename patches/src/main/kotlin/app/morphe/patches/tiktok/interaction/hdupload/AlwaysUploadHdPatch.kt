@@ -83,8 +83,8 @@ val alwaysUploadHdPatch = bytecodePatch(
     name = "Always upload in HD",
     description = "Posts every video you upload in HD, as if you'd turned on TikTok's own HD " +
         "upload setting each time. Videos TikTok doesn't count as high quality post as usual. " +
-        "You can also keep the original frame rate up to 120 fps on supported phones. " +
-        "Both switches start off in LuxTik settings > App.",
+        "You can also keep the original frame rate up to 120 fps on supported phones, and post a " +
+        "video without encoding it again on your phone. The switches are in LuxTik settings > App.",
 ) {
     category("Interaction")
     dependsOn(settingsPatch, sharedExtensionPatch)
@@ -109,8 +109,11 @@ val alwaysUploadHdPatch = bytecodePatch(
         val hookImport = ImportRateFingerprint.method.prepareRateHook(importing = true)
         val hookPublish = PublishRateFingerprint.method.prepareRateHook(importing = false)
 
+        val hookRecode = RecodeCheckFingerprint.method.prepareRecodeHook()
+
         hookImport()
         hookPublish()
+        hookRecode()
         SettingsStatusLoadFingerprint.method.addInstruction(
             0,
             "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableHdUpload()V",

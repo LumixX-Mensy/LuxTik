@@ -4,6 +4,7 @@
  */
 package app.morphe.extension.tiktok.settings.preference;
 
+import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.tiktok.settings.L10n;
 import app.morphe.extension.tiktok.settings.Settings;
 import android.content.Context;
@@ -29,6 +30,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
+import android.widget.Switch;
 import android.widget.TextView;
 
 @SuppressWarnings("deprecation")
@@ -63,6 +65,7 @@ public final class SettingsMenuPreference extends PreferenceGroup {
         BLOCKED
     }
 
+    private static final String SWITCH_TAG = "luxtik_row_switch";
     private final Icon menuIcon;
     private boolean compact;
     private boolean expandable;
@@ -73,6 +76,19 @@ public final class SettingsMenuPreference extends PreferenceGroup {
     private boolean opensPage;
     /** What the row says under its name, read each time it's drawn, or null for the name alone. */
     private Status status;
+
+    /** The switch the row flips when it's tapped, drawn in place of the chevron, or null. */
+    private BooleanSetting flips;
+
+    /** A tap flips a switch in place, so nothing opens. */
+    boolean flips() {
+        return flips != null;
+    }
+
+    void setSwitch(BooleanSetting setting) {
+        flips = setting;
+        notifyChanged();
+    }
 
     /** What a row says under its name right now, or null for nothing. */
     interface Status {
@@ -301,6 +317,7 @@ public final class SettingsMenuPreference extends PreferenceGroup {
         styleIcon(view);
         ScreenColors.current().paintChevron(view, this);
         bindExpansionAccessibility(view);
+        bindSwitch(view);
         // A category's row on the main page is its tile and its name, as in every Hush package.
         TextView summary = view.findViewById(android.R.id.summary);
         String line = status == null ? null : status.line();
@@ -310,6 +327,42 @@ public final class SettingsMenuPreference extends PreferenceGroup {
         } else if (summary != null && tileColor != 0) {
             summary.setVisibility(View.GONE);
         }
+    }
+
+    /**
+     * The row is what's tapped, so the switch only shows the state, and a screen reader hears the
+     * row as a switch. A view reused from a row with a switch loses it again.
+     */
+    private void bindSwitch(View view) {
+        ViewGroup frame = view.findViewById(android.R.id.widget_frame);
+        if (frame == null) return;
+        Switch control = frame.findViewWithTag(SWITCH_TAG);
+        if (flips == null) {
+            if (control != null) frame.removeView(control);
+            return;
+        }
+        if (control == null) {
+            frame.removeAllViews();
+            control = new Switch(getContext());
+            control.setTag(SWITCH_TAG);
+            control.setClickable(false);
+            control.setFocusable(false);
+            control.setBackground(null);
+            control.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            frame.addView(control, new LinearLayout.LayoutParams(-2, -2));
+        }
+        frame.setVisibility(View.VISIBLE);
+        boolean on = flips.savedValue();
+        control.setChecked(on);
+        SettingsUi.styleSwitch(control);
+        view.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(host, info);
+                info.setClassName(Switch.class.getName());
+                info.setCheckable(true);
+                info.setChecked(flips.savedValue());
+            }
+        });
     }
 
     /**

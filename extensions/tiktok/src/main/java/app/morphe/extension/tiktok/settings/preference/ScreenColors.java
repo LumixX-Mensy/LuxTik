@@ -363,6 +363,7 @@ public final class ScreenColors {
     @SuppressWarnings("deprecation")
     static boolean opensSomething(Preference preference) {
         return preference.isSelectable() && !(preference instanceof TwoStatePreference)
+                && !(preference instanceof SettingsMenuPreference && ((SettingsMenuPreference) preference).flips())
                 && !(preference instanceof ImmediateAction && ((ImmediateAction) preference).actsOnTap());
     }
 
