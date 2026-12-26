@@ -18,6 +18,7 @@ import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -43,7 +44,19 @@ internal const val PREVIEW_SIZES = "LX/0sWU;"
 internal const val CAMERA = "Lcom/ss/android/ugc/asve/recorder/camera/VECameraController;"
 internal const val SCENE = "Lcom/ss/android/ugc/aweme/shortvideo/ui/VideoRecordContainerScene;"
 
-internal val HOOKED_OWNERS = listOf(AV_SETTINGS, SIZE_HOLDER, PREVIEW_SIZES, CAMERA, SCENE)
+/** The engine's camera session and its photo kind. Both pick the pictures a second in one place. */
+internal const val SESSION = "LX/1R62;"
+internal const val PHOTO_SESSION = "Lcom/ss/android/ttvecamera/camera2/TEImage2Mode;"
+
+/** Hands the engine's recorder its settings as a bundle. */
+internal const val RECORDER = "LX/1RAG;"
+
+internal val HOOKED_OWNERS =
+    listOf(AV_SETTINGS, SIZE_HOLDER, PREVIEW_SIZES, CAMERA, SCENE, SESSION, PHOTO_SESSION, RECORDER)
+
+private const val RANGE = "Landroid/util/Range;"
+private const val CHARACTERISTICS = "Landroid/hardware/camera2/CameraCharacteristics;"
+private const val REQUEST = "Landroid/hardware/camera2/CaptureRequest\$Builder;"
 
 /** Finds every place before the first write: the patcher doesn't take a failed patch's writes back. */
 internal fun hookCameraQuality(methods: (String) -> Iterable<MutableMethod>) {
@@ -95,7 +108,77 @@ internal fun hookCameraQuality(methods: (String) -> Iterable<MutableMethod>) {
     } ?: throw PatchException("$PATCH: can't locate the camera's picture")
     val registers = pageCode[store] as TwoRegisterInstruction
 
+    // The photo session answers from a second place while it films, so all three are asked.
+    val ranges = listOf(
+        target(SESSION, "LJIIJ($RANGE)$RANGE", static = false),
+        target(PHOTO_SESSION, "LJIIJ($RANGE)$RANGE", static = false),
+        target(PHOTO_SESSION, "LJJJLZIJ([$RANGE)$RANGE", static = false),
+    )
+    val keptIn = "$SESSION->LIZIZ:$CHARACTERISTICS"
+    if (ranges[0].implementation!!.instructions.none { it.getReference<FieldReference>()?.toString() == keptIn }) {
+        throw PatchException("$PATCH: $SESSION no longer knows its camera")
+    }
+    ranges.forEach { it.checkFrames() }
+
+    // The two requests that hold a film's settings: the one a session begins with and the one it
+    // repeats. The engine turns stabilization off in both long before.
+    val begins = target(SESSION, "LJIIL(Ljava/util/List;LX/1R6F;Landroid/os/Handler;)V", static = false)
+    val repeats = target(
+        SESSION,
+        "LJJJJL(${REQUEST}Landroid/hardware/camera2/CameraCaptureSession\$CaptureCallback;" +
+            "Landroid/os/Handler;)LX/1R6p;",
+        static = false,
+    )
+    val sent = listOf(begins, repeats).map { method ->
+        val code = method.implementation!!.instructions
+        val build = code.indices.singleOrNull { i ->
+            code[i].getReference<MethodReference>()?.let { it.definingClass == REQUEST && it.name == "build" } == true
+        }
+        if (build == null || method.self() > 15 || method.writes(method.self())) {
+            throw PatchException("$PATCH: $SESSION->${method.name} no longer builds one request")
+        }
+        val request = (code[build] as FiveRegisterInstruction).registerC
+        // Written right after, so free until then. If that is the request itself, the number just
+        // handed to the new session is free too.
+        val result = (code[build + 1] as OneRegisterInstruction).registerA
+        val spare = if (result != request) result else (code[build - 2] as? FiveRegisterInstruction)?.takeIf {
+            code[build - 2].getReference<MethodReference>()?.definingClass ==
+                "Landroid/hardware/camera2/params/SessionConfiguration;" && code[build - 1].opcode == Opcode.IGET_OBJECT
+        }?.registerD ?: throw PatchException("$PATCH: no room for the camera in $SESSION->${method.name}")
+        Triple(method, build, "v$spare" to "v$request")
+    }
+
+    val bundle = target(
+        RECORDER,
+        "LJFF(Lcom/ss/android/vesdk/VEVideoEncodeSettings;)Lcom/ss/android/ttve/nativePort/TEBundle;",
+        static = true,
+    )
+    val bundleCode = bundle.implementation!!.instructions
+    val rate = bundleCode.indices.singleOrNull {
+        bundleCode[it].getReference<MethodReference>()?.name == "getFps" &&
+            bundleCode[it + 1].opcode == Opcode.MOVE_RESULT
+    } ?: throw PatchException("$PATCH: $RECORDER no longer sets the frame rate")
+    val rateIn = (bundleCode[rate + 1] as OneRegisterInstruction).registerA
+
     size.passReturns("size", "[I")
+    ranges.forEach { it.passFrames(keptIn) }
+    sent.forEach { (method, build, registers) ->
+        val (camera, request) = registers
+        method.addInstructionsAtControlFlowLabel(
+            build,
+            """
+                iget-object $camera, v${method.self()}, $keptIn
+                invoke-static {$camera, $request}, $QUALITY->steady($CHARACTERISTICS$REQUEST)V
+            """,
+        )
+    }
+    bundle.addInstructions(
+        rate + 2,
+        """
+            invoke-static/range {v$rateIn .. v$rateIn}, $QUALITY->rate(I)I
+            move-result v$rateIn
+        """,
+    )
     rates.forEach { it.passReturns("bitrate", "F") }
     chip.passReturns("hardware", "Z")
     preview.passReturns("preview", "[I")
@@ -135,11 +218,44 @@ private fun MutableMethod.passReturns(hook: String, type: String) {
     }
 }
 
+/** The register the session itself is in. It has to survive to every answer. */
+private fun MutableMethod.self() = implementation!!.registerCount - parameterTypes.size - 1
+
+private fun MutableMethod.writes(register: Int) = implementation!!.instructions.any {
+    if (!it.opcode.setsRegister()) return@any false
+    val written = (it as OneRegisterInstruction).registerA
+    written == register || it.opcode.setsWideRegister() && written + 1 == register
+}
+
+private fun MutableMethod.checkFrames() {
+    val self = self()
+    if (self > 15 || writes(self)) throw PatchException("$PATCH: $definingClass->$name loses its session")
+}
+
+/** Sends every answer through the choice, with the camera it is for from [keptIn]. */
+private fun MutableMethod.passFrames(keptIn: String) {
+    val self = self()
+    implementation!!.instructions.withIndex().filter { it.value.opcode == Opcode.RETURN_OBJECT }.reversed()
+        .forEach { (index, exit) ->
+            val answer = (exit as OneRegisterInstruction).registerA
+            // At an answer nothing but the answer is still needed.
+            val camera = if (answer == 0) 1 else 0
+            addInstructionsAtControlFlowLabel(
+                index,
+                """
+                    iget-object v$camera, v$self, $keptIn
+                    invoke-static {v$camera, v$answer}, $QUALITY->frames($CHARACTERISTICS$RANGE)$RANGE
+                    move-result-object v$answer
+                """,
+            )
+        }
+}
+
 @Suppress("unused")
 val cameraQualityPatch = bytecodePatch(
     name = "Camera quality",
-    description = "Pick what TikTok's camera records in, from 720p to 4K, and see about how much a minute takes " +
-        "up. The same button opens your phone's own camera, and the front camera can zoom. " +
+    description = "Pick what TikTok's camera records in, from 720p to 4K at 30 or 60 FPS, and see about how much " +
+        "a minute takes up. A button on the camera has it all, with stabilization, and the front camera can zoom. " +
         "The switches are in LuxTik settings > App.",
 ) {
     category("Interaction")

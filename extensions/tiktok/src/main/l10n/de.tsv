@@ -4849,17 +4849,13 @@ Camera	Kamera
 TikTok decides	TikTok entscheidet
 HD, 720p	HD, 720p
 Full HD, 1080p	Full HD, 1080p
-Full HD, more detail	Full HD, mehr Details
 2K, 1440p	2K, 1440p
 4K, 2160p	4K, 2160p
 About %1$d MB a minute	Etwa %1$d MB pro Minute
 %1$d MB/min	%1$d MB/Min.
-Phone's camera	Handykamera
 Reopen the camera to use this quality	Öffne die Kamera erneut
-Couldn't open the camera. Try again.	Kamera nicht geöffnet. Versuch es erneut.
-Couldn't open it. The video is in your gallery.	Nicht geöffnet. Das Video ist in der Galerie.
 Quality button on the camera	Qualitätsknopf in der Kamera
-Shows what the camera records in and about how much a minute takes up. Tap it to change the quality or to film with your phone's own camera.	Zeigt, in welcher Qualität die Kamera aufnimmt und wie viel eine Minute ungefähr belegt. Tippe darauf, um die Qualität zu ändern oder mit der eigenen Kamera deines Handys zu filmen.
+Shows what the camera records in and about how much a minute takes up. Tap it to change that.	Zeigt, womit die Kamera aufnimmt und wie viel eine Minute etwa belegt. Tippe darauf, um das zu ändern.
 Zoom on the front camera	Zoom mit der Frontkamera
 Zoom while you film yourself, also when TikTok shows the wide picture.	Zoome, während du dich selbst filmst, auch wenn TikTok das breite Bild zeigt.
 Post without extra compression	Ohne zusätzliche Komprimierung posten
@@ -4882,3 +4878,19 @@ A profile says whether it follows you	Ein Profil zeigt, ob es dir folgt
 Block usage reports	Nutzungsberichte blockieren
 TikTok isn't told what you tap in the app	TikTok erfährt nicht, worauf du tippst
 No newer version is out yet	Noch keine neuere Version verfügbar
+Frames per second	Bilder pro Sekunde
+60 looks smoother when things move. 30 is better in the dark.	60 wirkt bei Bewegung flüssiger. 30 ist im Dunkeln besser.
+This phone films this size at 30 only.	In dieser Größe filmt dieses Handy nur mit 30.
+Detail	Details
+High	Hoch
+High keeps the picture cleaner and makes a larger file.	Hoch hält das Bild sauberer und ergibt eine größere Datei.
+The larger the number, the sharper the picture.	Je größer die Zahl, desto schärfer das Bild.
+TikTok picks the size, frame rate and detail itself.	TikTok wählt Größe, Bildrate und Details selbst.
+%1$d FPS	%1$d FPS
+Film at 60 FPS	Mit 60 FPS filmen
+Movement looks smoother. Dark places look darker, and some front cameras stay at 30.	Bewegungen wirken flüssiger. Dunkles wird dunkler, und manche Frontkameras bleiben bei 30.
+Film with more detail	Mit mehr Details filmen
+The picture stays cleaner, and the file gets larger.	Das Bild bleibt sauberer, und die Datei wird größer.
+Stabilization	Stabilisierung
+Smooths out shaky hands. The picture gets a bit narrower.	Gleicht zittrige Hände aus. Das Bild wird etwas enger.
+Film with stabilization	Mit Stabilisierung filmen

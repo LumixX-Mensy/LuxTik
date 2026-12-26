@@ -7,10 +7,14 @@ package app.morphe.extension.tiktok.camera;
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Context;
 import android.content.ContextWrapper;
+import android.content.Intent;
 import android.graphics.Rect;
+import android.net.Uri;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.RelativeSizeSpan;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -18,21 +22,27 @@ import android.widget.FrameLayout;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.tiktok.blockauthor.Reflect;
 import app.morphe.extension.tiktok.settings.L10n;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
 import app.morphe.extension.tiktok.settings.preference.SettingsUi;
 
 import java.lang.ref.WeakReference;
-import java.util.Arrays;
+import java.util.List;
 
 /**
  * The button on TikTok's camera that says what it records in and how much a minute takes up. A tap
- * opens the choice, with the phone's own camera beside it. It is gone while a video is recorded.
+ * opens {@link CameraPanel}. It is gone while a video is recorded and once a clip is there: a new
+ * choice can't change that clip, and TikTok opens its menu to delete or keep it in the same place.
  */
 @SuppressWarnings("unused")
 public final class CameraButton implements View.OnAttachStateChangeListener, Runnable {
     private static final int LOOK_AGAIN = 400;
+    /** TikTok's page that holds nothing but the camera. The other way in is a page over the feed. */
+    static final String CAMERA_ONLY = "SAASceneWrapperActivity";
+    /** Opens the camera, the way a link in a message does. */
+    static final String CAMERA_LINK = "snssdk1233://openRecord";
     private static WeakReference<CameraButton> current = new WeakReference<>(null);
 
     private final Object owner;
@@ -99,7 +109,7 @@ public final class CameraButton implements View.OnAttachStateChangeListener, Run
     private boolean ready() {
         return on() && !activity.isFinishing() && !activity.isDestroyed() && root.isShown()
                 && root.getWindowVisibility() == View.VISIBLE && root.getAlpha() > 0
-                && root.getGlobalVisibleRect(bounds) && GalleryVideoPreview.idle(owner, root, bounds);
+                && root.getGlobalVisibleRect(bounds) && GalleryVideoPreview.idle(owner, root, bounds) && !filmed(owner);
     }
 
     /** The record controls come and go without a layout pass, so the button looks for itself. */
@@ -110,7 +120,7 @@ public final class CameraButton implements View.OnAttachStateChangeListener, Run
         }
         boolean ready = ready();
         if (ready && button == null && activity.getWindow().getDecorView() instanceof FrameLayout decor) {
-            button = GalleryVideoPreview.action(activity, CameraQuality.badge(activity));
+            button = GalleryVideoPreview.action(activity, "");
             button.setContentDescription(L10n.t(activity, "Recording quality"));
             button.setOnClickListener(tapped -> choose());
             FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
@@ -119,36 +129,62 @@ public final class CameraButton implements View.OnAttachStateChangeListener, Run
             params.topMargin = SettingsUi.dp(activity, 112);
             decor.addView(button, params);
         }
-        if (button != null) button.setVisibility(ready ? View.VISIBLE : View.GONE);
+        if (button != null) {
+            SettingsUi.setTextIfChanged(button, badge(activity));
+            button.setVisibility(ready ? View.VISIBLE : View.GONE);
+        }
         root.postDelayed(this, LOOK_AGAIN);
+    }
+
+    /** The size and frame rate, and under them what a minute takes up. */
+    static CharSequence badge(Context context) {
+        SpannableStringBuilder text = new SpannableStringBuilder(CameraQuality.picture(context)).append(" \u25be");
+        if (CameraQuality.active() == null) return text;
+        int start = text.append('\n').length();
+        text.append(L10n.f(context, "%1$d MB/min", CameraQuality.minute()));
+        text.setSpan(new RelativeSizeSpan(0.85f), start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return text;
     }
 
     private void choose() {
         if (!ready()) return;
         ask(activity, () -> {
-            if (button != null) button.setText(CameraQuality.badge(activity));
-            Utils.showToastShort(L10n.t(activity, "Reopen the camera to use this quality"));
+            if (activity.isFinishing() || activity.isDestroyed()) return;
+            if (nothingToLose(owner)) reopen(activity);
+            else Utils.showToastShort(L10n.t(activity, "Reopen the camera to use this quality"));
         });
     }
 
-    /** The list of qualities, on the camera and in the settings. {@code changed} runs after a new pick. */
+    /** What the camera films in, on the camera and in the settings. {@code changed} runs after a new pick. */
     public static void ask(Activity activity, Runnable changed) {
         if (activity.isFinishing() || activity.isDestroyed()) return;
         SettingsUi.syncDarkMode(activity);
-        String[] values = CameraQuality.values();
-        int chosen = Math.max(0, Arrays.asList(values).indexOf(Settings.CAMERA_QUALITY.get()));
-        AlertDialog dialog = new AlertDialog.Builder(activity)
-                .setTitle(L10n.t(activity, "Recording quality"))
-                .setSingleChoiceItems(CameraQuality.labels(activity), chosen, (shown, which) -> {
-                    shown.dismiss();
-                    if (which == chosen) return;
-                    Settings.CAMERA_QUALITY.save(values[which]);
-                    changed.run();
-                })
-                .setPositiveButton(L10n.t(activity, "Phone's camera"), (shown, which) -> PhoneCamera.open(activity))
-                .setNegativeButton(L10n.t(activity, "Cancel"), null)
-                .create();
-        dialog.setOnShowListener(shown -> SettingsUi.styleStandardAlertDialog(dialog));
-        dialog.show();
+        CameraPanel.open(activity, changed);
+    }
+
+    /** Whether the page holds a clip already, or is there to film one again. */
+    static boolean filmed(Object owner) {
+        Object model = Reflect.readField(Reflect.readField(owner, "LLLLII"), "cameraComponentModel");
+        return Reflect.readField(model, "mDurings") instanceof List<?> clips && !clips.isEmpty()
+                || Boolean.TRUE.equals(Reflect.readField(model, "isRetakeMode"));
+    }
+
+    /** Whether opening the camera page again loses nothing: no clip, no retake and no sound picked. */
+    static boolean nothingToLose(Object owner) {
+        Object video = Reflect.readField(owner, "LLLLII");
+        return video != null && !filmed(owner) && Reflect.invoke(video, "getMusicId") == null;
+    }
+
+    /** The camera takes its size and the recorder its bit rate as the page opens, so it opens again. */
+    static void reopen(Activity activity) {
+        if (activity.getClass().getSimpleName().equals(CAMERA_ONLY)) {
+            Intent again = new Intent(activity.getIntent());
+            activity.finish();
+            activity.startActivity(again);
+            return;
+        }
+        activity.onBackPressed();
+        Utils.runOnMainThreadDelayed(() -> activity.startActivity(
+                new Intent(Intent.ACTION_VIEW, Uri.parse(CAMERA_LINK)).setPackage(activity.getPackageName())), 400);
     }
 }

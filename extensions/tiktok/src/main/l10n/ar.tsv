@@ -5137,17 +5137,13 @@ Camera	الكاميرا
 TikTok decides	TikTok يقرر
 HD, 720p	HD, 720p
 Full HD, 1080p	Full HD, 1080p
-Full HD, more detail	Full HD، تفاصيل أكثر
 2K, 1440p	2K, 1440p
 4K, 2160p	4K, 2160p
 About %1$d MB a minute	حوالي %1$d ميغابايت في الدقيقة
 %1$d MB/min	%1$d م.ب/د
-Phone's camera	كاميرا الهاتف
 Reopen the camera to use this quality	افتح الكاميرا من جديد
-Couldn't open the camera. Try again.	تعذّر فتح الكاميرا. حاول مجددًا.
-Couldn't open it. The video is in your gallery.	تعذّر الفتح. الفيديو في المعرض.
 Quality button on the camera	زر الجودة على الكاميرا
-Shows what the camera records in and about how much a minute takes up. Tap it to change the quality or to film with your phone's own camera.	يعرض الجودة التي تسجّل بها الكاميرا والمساحة التقريبية للدقيقة الواحدة. اضغط عليه لتغيير الجودة أو للتصوير بكاميرا هاتفك.
+Shows what the camera records in and about how much a minute takes up. Tap it to change that.	يعرض ما تسجل به الكاميرا وكم تشغل الدقيقة تقريبًا. اضغط عليه لتغيير ذلك.
 Zoom on the front camera	التقريب في الكاميرا الأمامية
 Zoom while you film yourself, also when TikTok shows the wide picture.	قرّب الصورة أثناء تصوير نفسك، حتى عندما يعرض TikTok الصورة الواسعة.
 Post without extra compression	النشر بدون ضغط إضافي
@@ -5170,3 +5166,19 @@ A profile says whether it follows you	يوضّح الملف الشخصي هل ي
 Block usage reports	حظر تقارير الاستخدام
 TikTok isn't told what you tap in the app	لا يعرف TikTok ما تضغط عليه
 No newer version is out yet	لا يوجد إصدار أحدث بعد
+Frames per second	الإطارات في الثانية
+60 looks smoother when things move. 30 is better in the dark.	60 أكثر سلاسة مع الحركة. 30 أفضل في الظلام.
+This phone films this size at 30 only.	يصوّر هذا الهاتف بهذا الحجم بمعدل 30 فقط.
+Detail	التفاصيل
+High	عالية
+High keeps the picture cleaner and makes a larger file.	العالية تجعل الصورة أنقى والملف أكبر.
+The larger the number, the sharper the picture.	كلما زاد الرقم كانت الصورة أوضح.
+TikTok picks the size, frame rate and detail itself.	يختار TikTok الحجم والإطارات والتفاصيل بنفسه.
+%1$d FPS	%1$d FPS
+Film at 60 FPS	التصوير بمعدل 60 FPS
+Movement looks smoother. Dark places look darker, and some front cameras stay at 30.	تبدو الحركة أكثر سلاسة. الأماكن المظلمة تبدو أغمق، وبعض الكاميرات الأمامية تبقى على 30.
+Film with more detail	التصوير بتفاصيل أكثر
+The picture stays cleaner, and the file gets larger.	تبقى الصورة أنقى ويصبح الملف أكبر.
+Stabilization	التثبيت
+Smooths out shaky hands. The picture gets a bit narrower.	يخفف اهتزاز اليدين. تصبح الصورة أضيق قليلًا.
+Film with stabilization	التصوير مع التثبيت

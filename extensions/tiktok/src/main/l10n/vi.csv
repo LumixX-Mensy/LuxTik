@@ -4207,17 +4207,13 @@ Camera,Máy ảnh
 TikTok decides,TikTok quyết định
 "HD, 720p","HD, 720p"
 "Full HD, 1080p","Full HD, 1080p"
-"Full HD, more detail","Full HD, nhiều chi tiết hơn"
 "2K, 1440p","2K, 1440p"
 "4K, 2160p","4K, 2160p"
 About %1$d MB a minute,Khoảng %1$d MB mỗi phút
 %1$d MB/min,%1$d MB/phút
-Phone's camera,Máy ảnh của điện thoại
 Reopen the camera to use this quality,Hãy mở lại máy ảnh
-Couldn't open the camera. Try again.,Không mở được máy ảnh. Hãy thử lại.
-Couldn't open it. The video is in your gallery.,Không mở được. Video ở trong thư viện.
 Quality button on the camera,Nút chất lượng trên máy ảnh
-Shows what the camera records in and about how much a minute takes up. Tap it to change the quality or to film with your phone's own camera.,Cho biết máy ảnh quay ở chất lượng nào và một phút chiếm khoảng bao nhiêu. Chạm vào để đổi chất lượng hoặc quay bằng máy ảnh của điện thoại.
+Shows what the camera records in and about how much a minute takes up. Tap it to change that.,Cho biết máy ảnh đang quay ở chất lượng nào và một phút chiếm khoảng bao nhiêu. Chạm để thay đổi.
 Zoom on the front camera,Thu phóng trên máy ảnh trước
 "Zoom while you film yourself, also when TikTok shows the wide picture.","Thu phóng khi bạn tự quay mình, cả khi TikTok hiển thị khung hình rộng."
 Post without extra compression,Đăng không nén thêm
@@ -4240,3 +4236,19 @@ A profile says whether it follows you,Hồ sơ cho biết họ có theo dõi b�
 Block usage reports,Chặn báo cáo sử dụng
 TikTok isn't told what you tap in the app,TikTok không biết bạn chạm vào đâu
 No newer version is out yet,Chưa có phiên bản mới hơn
+Frames per second,Khung hình mỗi giây
+60 looks smoother when things move. 30 is better in the dark.,60 mượt hơn khi có chuyển động. 30 tốt hơn trong bóng tối.
+This phone films this size at 30 only.,Điện thoại này chỉ quay cỡ này ở 30.
+Detail,Chi tiết
+High,Cao
+High keeps the picture cleaner and makes a larger file.,Cao giúp hình sạch hơn và tệp lớn hơn.
+"The larger the number, the sharper the picture.","Số càng lớn, hình càng nét."
+"TikTok picks the size, frame rate and detail itself.","TikTok tự chọn kích thước, khung hình và chi tiết."
+%1$d FPS,%1$d FPS
+Film at 60 FPS,Quay ở 60 FPS
+"Movement looks smoother. Dark places look darker, and some front cameras stay at 30.","Chuyển động mượt hơn. Chỗ tối trông tối hơn, và một số camera trước vẫn ở 30."
+Film with more detail,Quay chi tiết hơn
+"The picture stays cleaner, and the file gets larger.","Hình sạch hơn, còn tệp lớn hơn."
+Stabilization,Chống rung
+Smooths out shaky hands. The picture gets a bit narrower.,Giảm rung tay. Khung hình hẹp hơn một chút.
+Film with stabilization,Quay có chống rung

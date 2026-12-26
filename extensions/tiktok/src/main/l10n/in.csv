@@ -4209,17 +4209,13 @@ Camera,Kamera
 TikTok decides,TikTok yang menentukan
 "HD, 720p","HD, 720p"
 "Full HD, 1080p","Full HD, 1080p"
-"Full HD, more detail","Full HD, lebih detail"
 "2K, 1440p","2K, 1440p"
 "4K, 2160p","4K, 2160p"
 About %1$d MB a minute,Sekitar %1$d MB per menit
 %1$d MB/min,%1$d MB/mnt
-Phone's camera,Kamera ponsel
 Reopen the camera to use this quality,Buka lagi kameranya
-Couldn't open the camera. Try again.,Kamera tidak terbuka. Coba lagi.
-Couldn't open it. The video is in your gallery.,Tidak terbuka. Video ada di galeri.
 Quality button on the camera,Tombol kualitas di kamera
-Shows what the camera records in and about how much a minute takes up. Tap it to change the quality or to film with your phone's own camera.,Menampilkan kualitas rekaman kamera dan perkiraan ukuran satu menit. Ketuk untuk mengubah kualitas atau merekam dengan kamera bawaan ponsel Anda.
+Shows what the camera records in and about how much a minute takes up. Tap it to change that.,Menampilkan kualitas rekaman kamera dan kira-kira berapa besar satu menit. Ketuk untuk mengubahnya.
 Zoom on the front camera,Zoom di kamera depan
 "Zoom while you film yourself, also when TikTok shows the wide picture.","Perbesar saat merekam diri sendiri, juga ketika TikTok menampilkan gambar lebar."
 Post without extra compression,Posting tanpa kompresi tambahan
@@ -4242,3 +4238,19 @@ A profile says whether it follows you,Profil menunjukkan apakah ia mengikutimu
 Block usage reports,Blokir laporan penggunaan
 TikTok isn't told what you tap in the app,TikTok tidak tahu apa yang kamu ketuk
 No newer version is out yet,Belum ada versi yang lebih baru
+Frames per second,Bingkai per detik
+60 looks smoother when things move. 30 is better in the dark.,60 lebih mulus saat ada gerakan. 30 lebih baik saat gelap.
+This phone films this size at 30 only.,Ponsel ini merekam ukuran ini hanya pada 30.
+Detail,Detail
+High,Tinggi
+High keeps the picture cleaner and makes a larger file.,Tinggi membuat gambar lebih bersih dan file lebih besar.
+"The larger the number, the sharper the picture.","Makin besar angkanya, makin tajam gambarnya."
+"TikTok picks the size, frame rate and detail itself.","TikTok memilih sendiri ukuran, bingkai, dan detailnya."
+%1$d FPS,%1$d FPS
+Film at 60 FPS,Rekam pada 60 FPS
+"Movement looks smoother. Dark places look darker, and some front cameras stay at 30.","Gerakan tampak lebih mulus. Tempat gelap tampak lebih gelap, dan beberapa kamera depan tetap di 30."
+Film with more detail,Rekam dengan lebih detail
+"The picture stays cleaner, and the file gets larger.","Gambar lebih bersih, dan file lebih besar."
+Stabilization,Stabilisasi
+Smooths out shaky hands. The picture gets a bit narrower.,Meredam tangan yang goyang. Gambar jadi sedikit lebih sempit.
+Film with stabilization,Rekam dengan stabilisasi

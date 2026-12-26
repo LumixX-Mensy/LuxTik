@@ -2236,7 +2236,7 @@
     },
     {
       "name": "Camera quality",
-      "description": "Pick what TikTok's camera records in, from 720p to 4K, and see about how much a minute takes up. The same button opens your phone's own camera, and the front camera can zoom. The switches are in LuxTik settings > App.",
+      "description": "Pick what TikTok's camera records in, from 720p to 4K at 30 or 60 FPS, and see about how much a minute takes up. A button on the camera has it all, with stabilization, and the front camera can zoom. The switches are in LuxTik settings > App.",
       "category": "Interaction",
       "use": true,
       "dependencies": [
@@ -2279,6 +2279,33 @@
           "required": false,
           "type": "kotlin.String",
           "default": "tiktok",
+          "values": null
+        },
+        {
+          "key": "camera_60_fps",
+          "title": "Default: camera 60 fps",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "camera_more_detail",
+          "title": "Default: camera more detail",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "camera_steady",
+          "title": "Default: camera steady",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
           "values": null
         },
         {

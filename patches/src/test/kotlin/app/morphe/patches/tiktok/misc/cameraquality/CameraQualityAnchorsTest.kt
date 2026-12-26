@@ -9,8 +9,11 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -34,7 +37,19 @@ class CameraQualityAnchorsTest {
             val holder = "$SIZE_HOLDER->LIZ()V"
             val zoom = "$CAMERA->f5()Z"
             val page = "$SCENE->onActivityCreated(Landroid/os/Bundle;)V"
-            val targets = answers.keys + holder + zoom + page
+            val sessions = listOf(
+                "$SESSION->LJIIJ(Landroid/util/Range;)Landroid/util/Range;",
+                "$PHOTO_SESSION->LJIIJ(Landroid/util/Range;)Landroid/util/Range;",
+                "$PHOTO_SESSION->LJJJLZIJ([Landroid/util/Range;)Landroid/util/Range;",
+            )
+            val bundle = "$RECORDER->LJFF(Lcom/ss/android/vesdk/VEVideoEncodeSettings;)" +
+                "Lcom/ss/android/ttve/nativePort/TEBundle;"
+            val sent = listOf(
+                "$SESSION->LJIIL(Ljava/util/List;LX/1R6F;Landroid/os/Handler;)V",
+                "$SESSION->LJJJJL(Landroid/hardware/camera2/CaptureRequest\$Builder;" +
+                    "Landroid/hardware/camera2/CameraCaptureSession\$CaptureCallback;Landroid/os/Handler;)LX/1R6p;",
+            )
+            val targets = answers.keys + holder + zoom + page + sessions + sent + bundle
             for (missing in targets) {
                 assertThrows("Missing $missing", PatchException::class.java) {
                     hookCameraQuality { owner -> owners.getValue(owner).filterNot { it === methods[missing] } }
@@ -56,6 +71,48 @@ class CameraQualityAnchorsTest {
                     assertEquals(target, answer, (call as RegisterRangeInstruction).startRegister)
                 }
             }
+            for (target in sessions) {
+                val method = methods.getValue(target)
+                val code = method.code()
+                val exits = code.indices.filter { code[it].opcode == Opcode.RETURN_OBJECT }
+                assertEquals(target, before.getValue(target) + 3 * exits.size, code.size)
+                for (exit in exits) {
+                    val answer = (code[exit] as OneRegisterInstruction).registerA
+                    assertEquals(target, answer, (code[exit - 1] as OneRegisterInstruction).registerA)
+                    val call = code[exit - 2] as FiveRegisterInstruction
+                    assertEquals(target, "frames", code[exit - 2].getReference<MethodReference>()!!.name)
+                    val camera = code[exit - 3] as TwoRegisterInstruction
+                    assertEquals(target, listOf(camera.registerA, answer), listOf(call.registerC, call.registerD))
+                    assertEquals(target, method.implementation!!.registerCount - 2, camera.registerB)
+                }
+            }
+            for (target in sent) {
+                val code = methods.getValue(target).code()
+                assertEquals(target, before.getValue(target) + 2, code.size)
+                val build = code.indices.single { code[it].getReference<MethodReference>()?.name == "build" }
+                val call = code[build - 1] as FiveRegisterInstruction
+                assertEquals(target, "steady", code[build - 1].getReference<MethodReference>()!!.name)
+                assertEquals("the request that is built next", (code[build] as FiveRegisterInstruction).registerC, call.registerD)
+                assertEquals(target, (code[build - 2] as TwoRegisterInstruction).registerA, call.registerC)
+            }
+            // The session's check for a missing session jumps past its own answer, onto the hook.
+            val repeats = methods.getValue(sent[1]).implementation!!
+            val hook = repeats.instructions.first { it.getReference<MethodReference>()?.name == "steady" }.location.index - 1
+            assertEquals(
+                1,
+                repeats.instructions.count { it is BuilderOffsetInstruction && it.target.location.index == hook },
+            )
+
+            val recorder = methods.getValue(bundle).code()
+            val asks = recorder.indices.single { recorder[it].getReference<MethodReference>()?.definingClass == QUALITY }
+            assertEquals("rate", recorder[asks].getReference<MethodReference>()!!.name)
+            assertEquals("getFps", recorder[asks - 2].getReference<MethodReference>()!!.name)
+            assertEquals("setInt", recorder[asks + 2].getReference<MethodReference>()!!.name)
+            assertEquals(
+                (recorder[asks + 1] as OneRegisterInstruction).registerA,
+                (recorder[asks + 2] as FiveRegisterInstruction).registerE,
+            )
+
             val renewed = methods.getValue(holder)
             assertEquals("fresh", renewed.code().first().getReference<MethodReference>()!!.name)
             assertEquals(renewed.implementation!!.registerCount - 1, (renewed.code().first() as RegisterRangeInstruction).startRegister)

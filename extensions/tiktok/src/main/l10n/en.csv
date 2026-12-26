@@ -1,4 +1,5 @@
 source,target
+%1$d FPS,%1$d FPS
 %1$d MB/min,%1$d MB/min
 %1$d already matched,%1$d already matched
 %1$d areas were checked and everything they need is here.,%1$d areas were checked and everything they need is here.
@@ -192,6 +193,7 @@ source,target
 5 seconds,5 seconds
 6 hours,6 hours
 6 taps a second,6 taps a second
+60 looks smoother when things move. 30 is better in the dark.,60 looks smoother when things move. 30 is better in the dark.
 8 taps a second,8 taps a second
 A LIVE in the feed can count down and take you into the room on its own. This keeps you in the feed until you tap it.,A LIVE in the feed can count down and take you into the room on its own. This keeps you in the feed until you tap it.
 "A LIVE in the feed can play a highlight from earlier in the stream, with a label over it, until you open it. This plays what's on the LIVE right now instead.","A LIVE in the feed can play a highlight from earlier in the stream, with a label over it, until you open it. This plays what's on the LIVE right now instead."
@@ -783,9 +785,7 @@ Couldn't load your comments. Try again.,Couldn't load your comments. Try again.
 Couldn't make the sticker. Try again.,Couldn't make the sticker. Try again.
 Couldn't make the video. Try again.,Couldn't make the video. Try again.
 Couldn't open full screen. Try again.,Couldn't open full screen. Try again.
-Couldn't open it. The video is in your gallery.,Couldn't open it. The video is in your gallery.
 Couldn't open that video. Try again.,Couldn't open that video. Try again.
-Couldn't open the camera. Try again.,Couldn't open the camera. Try again.
 Couldn't open the file picker to export. Try again.,Couldn't open the file picker to export. Try again.
 Couldn't open the file picker to import. Try again.,Couldn't open the file picker to import. Try again.
 Couldn't open your photos. Try again.,Couldn't open your photos. Try again.
@@ -931,6 +931,7 @@ Delivery unconfirmed: %1$d/%2$d chats. Those chats won't be retried today.,Deliv
 Description text size,Description text size
 "Descriptions, captions and text on videos stay in the language they were made in, even with TikTok's Always translate on. See translation still works when you tap it. Comments have their own switch above.","Descriptions, captions and text on videos stay in the language they were made in, even with TikTok's Always translate on. See translation still works when you tap it. Comments have their own switch above."
 Destination updated,Destination updated
+Detail,Detail
 Details: %1$s,Details: %1$s
 Deutsch,Deutsch
 Device access,Device access
@@ -1114,6 +1115,9 @@ Fill a tall screen instead,Fill a tall screen instead
 Fill the screen with the video,Fill the screen with the video
 Fill wide videos too,Fill wide videos too
 "Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for TikTok's own dark grays. Light mode doesn't change. Restart TikTok to see the change.","Fills dark mode with the color picked while patching, pure black unless another was chosen. Turn it off for TikTok's own dark grays. Light mode doesn't change. Restart TikTok to see the change."
+Film at 60 FPS,Film at 60 FPS
+Film with more detail,Film with more detail
+Film with stabilization,Film with stabilization
 Filming and posting,Filming and posting
 Filter TikTok's offline videos,Filter TikTok's offline videos
 Filter bottom tabs,Filter bottom tabs
@@ -1196,6 +1200,7 @@ Fox on a record,Fox on a record
 Fox sign,Fox sign
 Fox tail note,Fox tail note
 Frame saved to %1$s,Frame saved to %1$s
+Frames per second,Frames per second
 Free data,Free data
 Free memory early,Free memory early
 Free up space,Free up space
@@ -1210,7 +1215,6 @@ Friends tab name,Friends tab name
 From %1$s to %2$s,From %1$s to %2$s
 Frosted,Frosted
 "Full HD, 1080p","Full HD, 1080p"
-"Full HD, more detail","Full HD, more detail"
 Full changelog,Full changelog
 Full comment sort options,Full comment sort options
 Full license,Full license
@@ -1601,6 +1605,8 @@ Hides the button that turns the people you picked into a new group chat. Send se
 Hides the chat messages that scroll over a LIVE's video. The comment box and the room's buttons stay.,Hides the chat messages that scroll over a LIVE's video. The comment box and the room's buttons stay.
 "Hides the comment count, the sort, translate and close buttons and the suggestions above them. Use Back or swipe down to close comments.","Hides the comment count, the sort, translate and close buttons and the suggestions above them. Use Back or swipe down to close comments."
 Hiding,Hiding
+High,High
+High keeps the picture cleaner and makes a larger file.,High keeps the picture cleaner and makes a larger file.
 Highest,Highest
 Highlight %1$s,Highlight %1$s
 Highlighted commenters,Highlighted commenters
@@ -2055,6 +2061,7 @@ Move right,Move right
 "Move to the next video when the current one ends. Pauses, open dialogs and screen-time holds stop it. Restart TikTok to apply this.","Move to the next video when the current one ends. Pauses, open dialogs and screen-time holds stop it. Restart TikTok to apply this."
 Move up,Move up
 Move video buttons to the bottom,Move video buttons to the bottom
+"Movement looks smoother. Dark places look darker, and some front cameras stay at 30.","Movement looks smoother. Dark places look darker, and some front cameras stay at 30."
 "Moves Animated text's colors along the counts under a video's buttons, and along the view counts on profile grids.","Moves Animated text's colors along the counts under a video's buttons, and along the view counts on profile grids."
 Moves Animated text's colors along the counts under a video's buttons.,Moves Animated text's colors along the counts under a video's buttons.
 Moves Animated text's colors along the text of comments too.,Moves Animated text's colors along the text of comments too.
@@ -2385,7 +2392,6 @@ People you chat with won't see that you're typing. Needs Ghost mode on.,People y
 "People, shortcuts and sending controls","People, shortcuts and sending controls"
 Performance,Performance
 Phone model for effects,Phone model for effects
-Phone's camera,Phone's camera
 Phone's click,Phone's click
 Photo,Photo
 Photo and image posts,Photo and image posts
@@ -3235,7 +3241,7 @@ Shows every emoji in your phone's own emoji font. The newest emoji your phone do
 Shows the Duet and Stitch options even when the creator turned them off. TikTok may still refuse to accept the result.,Shows the Duet and Stitch options even when the creator turned them off. TikTok may still refuse to accept the result.
 "Shows the country's flag in place of its two letters, by the creator's name and by a commenter's time.","Shows the country's flag in place of its two letters, by the creator's name and by a commenter's time."
 "Shows the country's two letters next to its flag, so a flag you don't recognize still tells you where it is.","Shows the country's two letters next to its flag, so a flag you don't recognize still tells you where it is."
-Shows what the camera records in and about how much a minute takes up. Tap it to change the quality or to film with your phone's own camera.,Shows what the camera records in and about how much a minute takes up. Tap it to change the quality or to film with your phone's own camera.
+Shows what the camera records in and about how much a minute takes up. Tap it to change that.,Shows what the camera records in and about how much a minute takes up. Tap it to change that.
 Sideways,Sideways
 Sign in to TikTok before importing watch history.,Sign in to TikTok before importing watch history.
 Sign in to TikTok before saving or restoring seen history.,Sign in to TikTok before saving or restoring seen history.
@@ -3274,6 +3280,7 @@ Slower swipes in the feed,Slower swipes in the feed
 Small,Small
 Smaller text sizes,Smaller text sizes
 Smallest,Smallest
+Smooths out shaky hands. The picture gets a bit narrower.,Smooths out shaky hands. The picture gets a bit narrower.
 Soft blur,Soft blur
 Soft tick,Soft tick
 "Some home screens drop the icon when it changes. If yours does, add TikTok back from the app list.","Some home screens drop the icon when it changes. If yours does, add TikTok back from the app list."
@@ -3313,6 +3320,7 @@ Spin the music disc,Spin the music disc
 Split comment minimum width,Split comment minimum width
 Split the Activity page,Split the Activity page
 Spy fox,Spy fox
+Stabilization,Stabilization
 "Stack the buttons above TikTok's own on the right, starting over the avatar. They follow the column instead of staying where you dragged them.","Stack the buttons above TikTok's own on the right, starting over the avatar. They follow the column instead of staying where you dragged them."
 Standard,Standard
 Start LIVEs at,Start LIVEs at
@@ -3627,6 +3635,7 @@ The host can see you now,The host can see you now
 The host sees you next time you open it,The host sees you next time you open it
 The host won't see you next time you open it,The host won't see you next time you open it
 "The hour both budgets reset, on a 24 hour clock. The default is 4 in the morning, so a late night still counts as the same day.","The hour both budgets reset, on a 24 hour clock. The default is 4 in the morning, so a late night still counts as the same day."
+"The larger the number, the sharper the picture.","The larger the number, the sharper the picture."
 The last feed capture wasn't saved. Tap to try again.,The last feed capture wasn't saved. Tap to try again.
 The last one is still waiting for Wi-Fi,The last one is still waiting for Wi-Fi
 The last one is still waiting to start,The last one is still waiting to start
@@ -3643,6 +3652,7 @@ The note after a comment warns you once this many went out in the last hour. The
 "The override doesn't say what list to return. Edit the field values, or reset the override.","The override doesn't say what list to return. Edit the field values, or reset the override."
 The partial file couldn't be removed. Delete it from the folder you chose.,The partial file couldn't be removed. Delete it from the folder you chose.
 The picture couldn't be read. Try again.,The picture couldn't be read. Try again.
+"The picture stays cleaner, and the file gets larger.","The picture stays cleaner, and the file gets larger."
 "The port the proxy listens on, like 8080 or 1080.","The port the proxy listens on, like 8080 or 1080."
 The preset couldn't be saved. Try again.,The preset couldn't be saved. Try again.
 The presets couldn't load. Open the Lab again.,The presets couldn't load. Open the Lab again.
@@ -3713,6 +3723,7 @@ This is the newest version,This is the newest version
 This list is too long to preview here. Saving still follows the usual limit.,This list is too long to preview here. Saving still follows the usual limit.
 This original sound isn't on YouTube Music,This original sound isn't on YouTube Music
 This page is already at its defaults,This page is already at its defaults
+This phone films this size at 30 only.,This phone films this size at 30 only.
 "This phone has no file picker, so there's no way to choose a file here","This phone has no file picker, so there's no way to choose a file here"
 "This phone has no speech recognition. Choose one under Android's voice input settings, then open the LIVE again.","This phone has no speech recognition. Choose one under Android's voice input settings, then open the LIVE again."
 This photo post is already saved,This photo post is already saved
@@ -3780,6 +3791,7 @@ TikTok may show fewer replies.,TikTok may show fewer replies.
 "TikTok moves most tall videos up to the top of their space, or down to the bottom on some phones, and leaves one black strip. Turn this on to put them in the middle, with the black split evenly above and below.","TikTok moves most tall videos up to the top of their space, or down to the bottom on some phones, and leaves one black strip. Turn this on to put them in the middle, with the black split evenly above and below."
 "TikTok needs the microphone permission for speech recognition. Allow it in Android's app settings, then open the LIVE again.","TikTok needs the microphone permission for speech recognition. Allow it in Android's app settings, then open the LIVE again."
 TikTok opens a Share to sheet a few seconds after it saves a video. This stops it. The share button and the saved notice stay as they are.,TikTok opens a Share to sheet a few seconds after it saves a video. This stops it. The share button and the saved notice stay as they are.
+"TikTok picks the size, frame rate and detail itself.","TikTok picks the size, frame rate and detail itself."
 "TikTok puts a dotted line under some words in a caption, and tapping one opens a search. With this on they're plain text, and a tap on them does what it does on the rest of the caption.","TikTok puts a dotted line under some words in a caption, and tapping one opens a search. With this on they're plain text, and a tap on them does what it does on the rest of the caption."
 TikTok read it,TikTok read it
 "TikTok read it, but the override couldn't be applied. Reset it and save it again.","TikTok read it, but the override couldn't be applied. Reset it and save it again."

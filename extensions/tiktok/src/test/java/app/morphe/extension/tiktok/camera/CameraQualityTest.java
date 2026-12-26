@@ -11,9 +11,11 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
+import android.app.Activity;
 import android.content.Intent;
-import android.net.Uri;
-import android.provider.MediaStore;
+import android.os.Looper;
+import android.util.Range;
+import android.widget.TextView;
 
 import app.morphe.extension.tiktok.SettingsContextRule;
 import app.morphe.extension.tiktok.settings.Settings;
@@ -24,9 +26,14 @@ import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
+import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28)
@@ -42,15 +49,18 @@ public class CameraQualityTest {
 
     @Before public void setUp() {
         SettingsStatus.cameraQualityEnabled = true;
-        CameraQuality.encoderForTests((width, height) -> true);
+        CameraQuality.phoneForTests((width, height, rate) -> true);
     }
 
     @After public void tearDown() {
         SettingsStatus.cameraQualityEnabled = false;
         Settings.CAMERA_QUALITY.save(Settings.CAMERA_QUALITY.defaultValue);
+        Settings.CAMERA_60_FPS.save(false);
+        Settings.CAMERA_MORE_DETAIL.save(false);
+        Settings.CAMERA_STEADY.save(false);
         Settings.CAMERA_BUTTON.save(false);
         Settings.FRONT_CAMERA_ZOOM.save(false);
-        CameraQuality.encoderForTests(null);
+        CameraQuality.phoneForTests(null);
     }
 
     @Test public void leftToTikTokNothingChanges() {
@@ -60,12 +70,17 @@ public class CameraQualityTest {
         assertEquals(3.5f, CameraQuality.bitrate(3.5f), 0);
         assertFalse(CameraQuality.hardware(false));
         assertTrue(CameraQuality.hardware(true));
+        Settings.CAMERA_60_FPS.save(true);
+        assertFalse("TikTok decides on all of it", CameraQuality.fast());
+        assertEquals(-1, CameraQuality.rate(-1));
     }
 
     @Test public void theChoiceSetsTheSizeTheRateAndTheCamerasPicture() {
-        Settings.CAMERA_QUALITY.save("1080_high");
+        Settings.CAMERA_QUALITY.save("1080");
         assertArrayEquals(new int[]{1080, 1920}, CameraQuality.size(SERVER));
-        assertEquals(24f, CameraQuality.bitrate(3.5f), 0);
+        assertEquals("TikTok asks the encoder for three times this", 14f, CameraQuality.bitrate(3.5f) * 3, 0.01f);
+        Settings.CAMERA_MORE_DETAIL.save(true);
+        assertEquals(24f, CameraQuality.bitrate(3.5f) * 3, 0.01f);
         assertArrayEquals(new int[]{1080, 1920}, CameraQuality.preview(SERVER));
         // TikTok's other shapes keep their shape, and an unset size takes the choice's own.
         assertArrayEquals(new int[]{1080, 1440}, CameraQuality.preview(new int[]{720, 960}));
@@ -75,13 +90,38 @@ public class CameraQualityTest {
     }
 
     @Test public void aPhoneThatCantTakeTheChoiceGetsTheNextOneDown() {
-        CameraQuality.encoderForTests((width, height) -> width <= 1080);
+        CameraQuality.phoneForTests((width, height, rate) -> width <= 1080);
         Settings.CAMERA_QUALITY.save("2160");
         assertArrayEquals(new int[]{1080, 1920}, CameraQuality.size(SERVER));
-        assertEquals("the best of that size", 24f, CameraQuality.bitrate(1), 0);
-        CameraQuality.encoderForTests((width, height) -> false);
+        assertEquals(14f, CameraQuality.bitrate(1) * 3, 0.01f);
+        CameraQuality.phoneForTests((width, height, rate) -> false);
         assertSame("nothing fits, so TikTok's own", SERVER, CameraQuality.size(SERVER));
-        assertNull(CameraQuality.choose("from a newer version", (width, height) -> true));
+        CameraQuality.phoneForTests((width, height, rate) -> true);
+        Settings.CAMERA_QUALITY.save("from a newer version");
+        assertNull(CameraQuality.active());
+    }
+
+    @Test public void sixtyIsUsedOnlyWhereThePhoneFilmsThatSizeAtSixty() {
+        CameraQuality.phoneForTests((width, height, rate) -> rate == 30 || width <= 1080);
+        Settings.CAMERA_QUALITY.save("1080");
+        assertEquals("TikTok asks for 15 to 60 by itself", 30, CameraQuality.rate(-1));
+        Settings.CAMERA_60_FPS.save(true);
+        assertEquals(60, CameraQuality.rate(-1));
+        assertEquals("more pictures, more room", 21f, CameraQuality.bitrate(1) * 3, 0.01f);
+        Settings.CAMERA_QUALITY.save("2160");
+        assertEquals(30, CameraQuality.rate(-1));
+        assertEquals(40f, CameraQuality.bitrate(1) * 3, 0.01f);
+        Range<Integer> own = new Range<>(15, 30);
+        assertSame("no camera to ask", own, CameraQuality.frames(null, own));
+    }
+
+    @Test public void theSteadiestRangeThatReachesTheRateWins() {
+        @SuppressWarnings("unchecked") Range<Integer>[] ranges = new Range[]{
+                new Range<>(15, 15), new Range<>(15, 30), new Range<>(24, 30), new Range<>(15, 60), new Range<>(60, 60), new Range<>(30, 60), new Range<>(30, 120)};
+        assertEquals(new Range<>(60, 60), CameraQuality.steadiest(ranges, 60));
+        assertEquals(new Range<>(24, 30), CameraQuality.steadiest(ranges, 30));
+        assertNull(CameraQuality.steadiest(ranges, 90));
+        assertNull(CameraQuality.steadiest(null, 60));
     }
 
     @Test public void withoutItsPatchASavedChoiceDoesNothing() {
@@ -103,6 +143,19 @@ public class CameraQualityTest {
         CameraQuality.fresh(null);
     }
 
+    @Test public void stabilizationTakesTheKindThatHoldsTikToksPictureToo() {
+        assertEquals(2, CameraQuality.steadiness(new int[]{0, 1, 2}));
+        assertEquals(1, CameraQuality.steadiness(new int[]{0, 1}));
+        assertEquals(0, CameraQuality.steadiness(new int[]{0}));
+        assertEquals(0, CameraQuality.steadiness(null));
+        assertFalse(CameraQuality.steadyWanted());
+        Settings.CAMERA_STEADY.save(true);
+        assertTrue("also while TikTok picks the size", CameraQuality.steadyWanted());
+        CameraQuality.steady(null, null);
+        SettingsStatus.cameraQualityEnabled = false;
+        assertFalse(CameraQuality.steadyWanted());
+    }
+
     @Test public void frontZoomIsOnlyFreedWhenAskedFor() {
         assertTrue(CameraQuality.blocksFrontZoom(true));
         assertFalse(CameraQuality.blocksFrontZoom(false));
@@ -118,34 +171,126 @@ public class CameraQualityTest {
         assertEquals(values.length, labels.length);
         assertEquals(CameraQuality.TIKTOK, values[0]);
         int before = 0;
-        for (int i = 1; i < values.length; i++) {
-            int size = CameraQuality.CHOICES[i - 1].megabytesPerMinute();
+        for (CameraQuality.Choice choice : CameraQuality.CHOICES) {
+            int size = choice.megabytesPerMinute(false, false);
             assertTrue("larger than the one before", size > before);
-            assertTrue(labels[i], labels[i].endsWith("\nAbout " + size + " MB a minute"));
+            assertTrue(choice.megabytesPerMinute(true, false) > size);
+            assertTrue(choice.megabytesPerMinute(false, true) > size);
             before = size;
         }
-        assertEquals("24 of TikTok's megabits and the sound", 190, CameraQuality.CHOICES[2].megabytesPerMinute());
-        assertEquals("Quality", CameraQuality.badge(RuntimeEnvironment.getApplication()));
-        Settings.CAMERA_QUALITY.save("1080_high");
-        assertEquals("1080p · 190 MB/min", CameraQuality.badge(RuntimeEnvironment.getApplication()));
+        assertEquals("Quality \u25be", CameraButton.badge(RuntimeEnvironment.getApplication()).toString());
+        assertEquals("TikTok decides", CameraQuality.line(RuntimeEnvironment.getApplication()));
+        Settings.CAMERA_QUALITY.save("1080");
+        Settings.CAMERA_MORE_DETAIL.save(true);
+        assertEquals("24 of TikTok's megabits and the sound", 190, CameraQuality.minute());
+        assertEquals("1080p · 30 FPS · 190 MB/min", CameraQuality.line(RuntimeEnvironment.getApplication()));
+        Settings.CAMERA_60_FPS.save(true);
+        assertEquals("1080p · 60 FPS \u25be\n280 MB/min",
+                CameraButton.badge(RuntimeEnvironment.getApplication()).toString());
     }
 
-    @Test public void thePhonesCameraWritesTheBestVideoItCanAndTikTokOpensIt() {
-        Uri target = Uri.parse("content://media/external/video/media/7");
-        Intent film = PhoneCamera.request(target);
-        assertEquals(MediaStore.ACTION_VIDEO_CAPTURE, film.getAction());
-        assertEquals(1, film.getIntExtra(MediaStore.EXTRA_VIDEO_QUALITY, 0));
-        assertEquals(target, film.getParcelableExtra(MediaStore.EXTRA_OUTPUT));
-        assertFalse(PhoneCamera.request(null).hasExtra(MediaStore.EXTRA_OUTPUT));
+    @Test public void thePageSetsSizeFramesAndDetailAndSaysWhenItChangedAnything() {
+        CameraQuality.phoneForTests((width, height, rate) -> rate == 30 || width <= 1080);
+        Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+        int[] changed = {0};
+        CameraPanel page = CameraPanel.open(activity, () -> changed[0]++);
+        assertTrue("TikTok decides", page.button("Auto").isSelected());
+        for (String off : new String[]{"30", "60", "Normal", "High"}) {
+            assertFalse(off, page.button(off).isEnabled());
+            assertFalse(off, page.button(off).isSelected());
+        }
+        assertEquals("", page.total());
 
-        Intent edit = PhoneCamera.edit(RuntimeEnvironment.getApplication(), target);
-        assertEquals(Intent.ACTION_SEND, edit.getAction());
-        assertEquals("video/mp4", edit.getType());
-        assertEquals(PhoneCamera.EDITOR, edit.getComponent().getClassName());
-        assertEquals("never another TikTok", RuntimeEnvironment.getApplication().getPackageName(),
-                edit.getComponent().getPackageName());
-        assertEquals(target, edit.getParcelableExtra(Intent.EXTRA_STREAM));
-        assertTrue((edit.getFlags() & Intent.FLAG_GRANT_READ_URI_PERMISSION) != 0);
+        page.button("1080p").performClick();
+        assertEquals("1080", Settings.CAMERA_QUALITY.get());
+        assertTrue(page.button("30").isSelected());
+        assertTrue(page.button("Normal").isSelected());
+        page.button("60").performClick();
+        page.button("High").performClick();
+        assertTrue(page.button("60").isSelected());
+        assertTrue(CameraQuality.fast());
+        assertTrue(Settings.CAMERA_MORE_DETAIL.get());
+        assertEquals("About 280 MB a minute", page.total());
+
+        page.button("On").performClick();
+        assertTrue(Settings.CAMERA_STEADY.get());
+        assertTrue(page.button("On").isSelected());
+
+        page.button("4K").performClick();
+        TextView sixty = page.button("60");
+        assertFalse("this phone's 4K stops at 30", sixty.isEnabled());
+        assertTrue(page.button("30").isSelected());
+        assertTrue("and the wish stays for the other sizes", Settings.CAMERA_60_FPS.get());
+
+        page.dialog().dismiss();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        assertEquals(1, changed[0]);
+        CameraPanel again = CameraPanel.open(activity, () -> changed[0]++);
+        again.dialog().dismiss();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        assertEquals("nothing was changed", 1, changed[0]);
+    }
+
+    /** TikTok's camera page, with its names. */
+    public static class Page {
+        public final Video LLLLII = new Video();
+    }
+
+    public static class Video {
+        public final Model cameraComponentModel = new Model();
+        String music;
+        public String getMusicId() { return music; }
+    }
+
+    public static class Model {
+        public List<Object> mDurings = new ArrayList<>();
+        public boolean isRetakeMode;
+    }
+
+    @Test public void theCameraOpensAgainOnlyWhileNothingWouldBeLost() {
+        Page page = new Page();
+        assertTrue(CameraButton.nothingToLose(page));
+        assertFalse(CameraButton.filmed(page));
+        page.LLLLII.music = "7";
+        assertFalse("a picked sound", CameraButton.nothingToLose(page));
+        assertFalse("the button stays with it", CameraButton.filmed(page));
+        page.LLLLII.music = null;
+        page.LLLLII.cameraComponentModel.isRetakeMode = true;
+        assertFalse("a retake", CameraButton.nothingToLose(page));
+        assertTrue(CameraButton.filmed(page));
+        page.LLLLII.cameraComponentModel.isRetakeMode = false;
+        page.LLLLII.cameraComponentModel.mDurings.add(new Object());
+        assertFalse("a clip", CameraButton.nothingToLose(page));
+        assertTrue("TikTok's menu for the clip opens where the button is", CameraButton.filmed(page));
+        assertFalse("a page LuxTik doesn't know", CameraButton.nothingToLose(new Object()));
+    }
+
+    /** Named after TikTok's page with nothing but the camera. */
+    public static class SAASceneWrapperActivity extends Activity {
+    }
+
+    @Test public void theCameraPageIsReplacedByItsOwnCopyAndTheOneOverTheFeedIsLeftFirst() {
+        Intent start = new Intent("test").putExtra("sound", "7");
+        Activity camera = Robolectric.buildActivity(SAASceneWrapperActivity.class, start).setup().get();
+        CameraButton.reopen(camera);
+        assertTrue(camera.isFinishing());
+        assertEquals("7", Shadows.shadowOf(camera).getNextStartedActivity().getStringExtra("sound"));
+
+        boolean[] left = {false};
+        Activity feed = Robolectric.buildActivity(Feed.class).setup().get();
+        ((Feed) feed).left = left;
+        CameraButton.reopen(feed);
+        assertTrue(left[0]);
+        assertNull("not before the camera is gone", Shadows.shadowOf(feed).getNextStartedActivity());
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1));
+        Intent link = Shadows.shadowOf(feed).getNextStartedActivity();
+        assertEquals(CameraButton.CAMERA_LINK, link.getDataString());
+        assertEquals("never another TikTok", feed.getPackageName(), link.getPackage());
+    }
+
+    public static class Feed extends Activity {
+        boolean[] left;
+        @Override public void onBackPressed() { left[0] = true; }
     }
 
     @Test public void theButtonIsOffUntilAskedFor() {

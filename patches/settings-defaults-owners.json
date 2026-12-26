@@ -114,6 +114,9 @@
     ],
     "Camera quality": [
       "CAMERA_QUALITY",
+      "CAMERA_60_FPS",
+      "CAMERA_MORE_DETAIL",
+      "CAMERA_STEADY",
       "CAMERA_BUTTON",
       "FRONT_CAMERA_ZOOM"
     ],

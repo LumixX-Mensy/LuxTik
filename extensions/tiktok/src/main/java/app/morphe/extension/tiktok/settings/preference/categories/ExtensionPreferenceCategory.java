@@ -776,9 +776,26 @@ public class ExtensionPreferenceCategory extends ConditionalPreferenceCategory {
             ).withNote("A larger file looks sharper and takes longer to post."));
             addPreference(new TogglePreference(
                     context,
+                    "Film at 60 FPS",
+                    "Movement looks smoother. Dark places look darker, and some front cameras stay at 30.",
+                    Settings.CAMERA_60_FPS
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Film with more detail",
+                    "The picture stays cleaner, and the file gets larger.",
+                    Settings.CAMERA_MORE_DETAIL
+            ));
+            addPreference(new TogglePreference(
+                    context,
+                    "Film with stabilization",
+                    "Smooths out shaky hands. The picture gets a bit narrower.",
+                    Settings.CAMERA_STEADY
+            ));
+            addPreference(new TogglePreference(
+                    context,
                     "Quality button on the camera",
-                    "Shows what the camera records in and about how much a minute takes up. Tap it to change "
-                            + "the quality or to film with your phone's own camera.",
+                    "Shows what the camera records in and about how much a minute takes up. Tap it to change that.",
                     Settings.CAMERA_BUTTON
             ));
             addPreference(new TogglePreference(

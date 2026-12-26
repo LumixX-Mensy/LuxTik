@@ -4207,17 +4207,13 @@ Camera,相机
 TikTok decides,由 TikTok 决定
 "HD, 720p","HD, 720p"
 "Full HD, 1080p","Full HD, 1080p"
-"Full HD, more detail",Full HD，更多细节
 "2K, 1440p","2K, 1440p"
 "4K, 2160p","4K, 2160p"
 About %1$d MB a minute,每分钟约 %1$d MB
 %1$d MB/min,%1$d MB/分钟
-Phone's camera,手机相机
 Reopen the camera to use this quality,重新打开相机即可生效
-Couldn't open the camera. Try again.,无法打开相机. 请重试.
-Couldn't open it. The video is in your gallery.,无法打开. 视频在相册里.
 Quality button on the camera,相机上的质量按钮
-Shows what the camera records in and about how much a minute takes up. Tap it to change the quality or to film with your phone's own camera.,显示相机的录制质量以及一分钟大约占用多少空间. 点按可更改质量，或用手机自带的相机拍摄.
+Shows what the camera records in and about how much a minute takes up. Tap it to change that.,显示相机的录制质量以及一分钟大约占用多少空间。点按即可更改.
 Zoom on the front camera,前置相机变焦
 "Zoom while you film yourself, also when TikTok shows the wide picture.",自拍时可以变焦，TikTok 显示广角画面时也可以.
 Post without extra compression,发布时不再额外压缩
@@ -4240,3 +4236,19 @@ A profile says whether it follows you,主页会显示对方是否关注你
 Block usage reports,阻止使用情况报告
 TikTok isn't told what you tap in the app,TikTok 不会知道你点了什么
 No newer version is out yet,还没有更新的版本
+Frames per second,每秒帧数
+60 looks smoother when things move. 30 is better in the dark.,60 在运动时更流畅。30 在暗处更好.
+This phone films this size at 30 only.,这部手机在此尺寸下只能拍 30.
+Detail,细节
+High,高
+High keeps the picture cleaner and makes a larger file.,高细节让画面更干净，文件也更大.
+"The larger the number, the sharper the picture.",数字越大，画面越清晰.
+"TikTok picks the size, frame rate and detail itself.",尺寸、帧率和细节由 TikTok 自己选择.
+%1$d FPS,%1$d FPS
+Film at 60 FPS,以 60 FPS 拍摄
+"Movement looks smoother. Dark places look darker, and some front cameras stay at 30.",动作看起来更流畅。暗处会更暗，部分前置摄像头仍为 30.
+Film with more detail,拍摄更多细节
+"The picture stays cleaner, and the file gets larger.",画面更干净，文件更大.
+Stabilization,防抖
+Smooths out shaky hands. The picture gets a bit narrower.,减轻手抖。画面会稍微变窄.
+Film with stabilization,开启防抖拍摄

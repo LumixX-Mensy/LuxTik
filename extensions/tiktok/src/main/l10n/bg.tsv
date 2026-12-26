@@ -4849,17 +4849,13 @@ Camera	Камера
 TikTok decides	TikTok решава
 HD, 720p	HD, 720p
 Full HD, 1080p	Full HD, 1080p
-Full HD, more detail	Full HD, повече детайли
 2K, 1440p	2K, 1440p
 4K, 2160p	4K, 2160p
 About %1$d MB a minute	Около %1$d МБ на минута
 %1$d MB/min	%1$d МБ/мин
-Phone's camera	Камерата на телефона
 Reopen the camera to use this quality	Отворете камерата отново
-Couldn't open the camera. Try again.	Камерата не се отвори. Опитайте пак.
-Couldn't open it. The video is in your gallery.	Не се отвори. Видеото е в галерията.
 Quality button on the camera	Бутон за качество в камерата
-Shows what the camera records in and about how much a minute takes up. Tap it to change the quality or to film with your phone's own camera.	Показва в какво качество снима камерата и колко приблизително заема една минута. Докоснете го, за да смените качеството или да снимате със собствената камера на телефона.
+Shows what the camera records in and about how much a minute takes up. Tap it to change that.	Показва в какво снима камерата и колко място заема приблизително една минута. Докоснете, за да го промените.
 Zoom on the front camera	Мащабиране с предната камера
 Zoom while you film yourself, also when TikTok shows the wide picture.	Приближавайте, докато снимате себе си, дори когато TikTok показва широкия кадър.
 Post without extra compression	Публикуване без допълнително компресиране
@@ -4882,3 +4878,19 @@ A profile says whether it follows you	Профилът показва дали �
 Block usage reports	Блокиране на отчетите за използване
 TikTok isn't told what you tap in the app	TikTok не научава какво докосвате
 No newer version is out yet	Още няма по-нова версия
+Frames per second	Кадри в секунда
+60 looks smoother when things move. 30 is better in the dark.	60 е по-плавно при движение. 30 е по-добре на тъмно.
+This phone films this size at 30 only.	В този размер телефонът снима само с 30.
+Detail	Детайлност
+High	Висока
+High keeps the picture cleaner and makes a larger file.	Високата дава по-чиста картина и по-голям файл.
+The larger the number, the sharper the picture.	Колкото по-голямо е числото, толкова по-ясна е картината.
+TikTok picks the size, frame rate and detail itself.	TikTok сам избира размера, кадрите и детайлността.
+%1$d FPS	%1$d FPS
+Film at 60 FPS	Снимане с 60 FPS
+Movement looks smoother. Dark places look darker, and some front cameras stay at 30.	Движенията са по-плавни. На тъмно видеото е по-тъмно, а някои предни камери остават на 30.
+Film with more detail	Снимане с повече детайли
+The picture stays cleaner, and the file gets larger.	Картината е по-чиста, а файлът е по-голям.
+Stabilization	Стабилизация
+Smooths out shaky hands. The picture gets a bit narrower.	Изглажда треперенето на ръцете. Кадърът е малко по-тесен.
+Film with stabilization	Снимане със стабилизация

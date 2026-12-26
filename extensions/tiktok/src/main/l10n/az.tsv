@@ -4846,17 +4846,13 @@ Camera	Kamera
 TikTok decides	TikTok qərar versin
 HD, 720p	HD, 720p
 Full HD, 1080p	Full HD, 1080p
-Full HD, more detail	Full HD, daha çox detal
 2K, 1440p	2K, 1440p
 4K, 2160p	4K, 2160p
 About %1$d MB a minute	Dəqiqədə təxminən %1$d MB
 %1$d MB/min	%1$d MB/dəq
-Phone's camera	Telefonun kamerası
 Reopen the camera to use this quality	Kameranı yenidən açın
-Couldn't open the camera. Try again.	Kamera açılmadı. Yenidən cəhd edin.
-Couldn't open it. The video is in your gallery.	Açılmadı. Video qalereyadadır.
 Quality button on the camera	Kamerada keyfiyyət düyməsi
-Shows what the camera records in and about how much a minute takes up. Tap it to change the quality or to film with your phone's own camera.	Kameranın hansı keyfiyyətdə çəkdiyini və bir dəqiqənin təxminən nə qədər yer tutduğunu göstərir. Keyfiyyəti dəyişmək və ya telefonunuzun öz kamerası ilə çəkmək üçün ona toxunun.
+Shows what the camera records in and about how much a minute takes up. Tap it to change that.	Kameranın hansı keyfiyyətdə çəkdiyini və bir dəqiqənin təxminən nə qədər yer tutduğunu göstərir. Dəyişmək üçün toxunun.
 Zoom on the front camera	Ön kamerada yaxınlaşdırma
 Zoom while you film yourself, also when TikTok shows the wide picture.	Özünüzü çəkərkən yaxınlaşdırın, TikTok geniş görüntü göstərəndə də.
 Post without extra compression	Əlavə sıxılma olmadan paylaş
@@ -4879,3 +4875,19 @@ A profile says whether it follows you	Profil sizi izlədiyini göstərir
 Block usage reports	İstifadə hesabatlarını blokla
 TikTok isn't told what you tap in the app	TikTok nəyə toxunduğunuzu bilmir
 No newer version is out yet	Hələ daha yeni versiya yoxdur
+Frames per second	Saniyədə kadr
+60 looks smoother when things move. 30 is better in the dark.	60 hərəkətdə daha axıcıdır. 30 qaranlıqda daha yaxşıdır.
+This phone films this size at 30 only.	Bu telefon bu ölçüdə yalnız 30 ilə çəkir.
+Detail	Detallar
+High	Yüksək
+High keeps the picture cleaner and makes a larger file.	Yüksək şəkli daha təmiz, faylı daha böyük edir.
+The larger the number, the sharper the picture.	Rəqəm böyük olduqca şəkil daha aydın olur.
+TikTok picks the size, frame rate and detail itself.	Ölçünü, kadrları və detalları TikTok özü seçir.
+%1$d FPS	%1$d FPS
+Film at 60 FPS	60 FPS ilə çək
+Movement looks smoother. Dark places look darker, and some front cameras stay at 30.	Hərəkət daha axıcı görünür. Qaranlıq yerlər daha qaranlıq olur, bəzi ön kameralar 30-da qalır.
+Film with more detail	Daha çox detalla çək
+The picture stays cleaner, and the file gets larger.	Şəkil daha təmiz qalır, fayl isə böyüyür.
+Stabilization	Sabitləşdirmə
+Smooths out shaky hands. The picture gets a bit narrower.	Əllərin titrəməsini yumşaldır. Kadr bir az daralır.
+Film with stabilization	Sabitləşdirmə ilə çək

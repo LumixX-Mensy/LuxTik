@@ -7,6 +7,7 @@ extensions/tiktok/src/main/java/app/morphe/extension/tiktok/blockauthor/FeedVisi
 extensions/tiktok/src/main/java/app/morphe/extension/tiktok/blockauthor/FeedVisibility.java|q7c
 extensions/tiktok/src/main/java/app/morphe/extension/tiktok/blockauthor/FeedVisibility.java|rf9
 extensions/tiktok/src/main/java/app/morphe/extension/tiktok/blockauthor/FeedVisibility.java|y9_
+extensions/tiktok/src/main/java/app/morphe/extension/tiktok/camera/CameraButton.java|LLLLII
 extensions/tiktok/src/main/java/app/morphe/extension/tiktok/camera/GalleryVideoPreview.java|LIZJ
 extensions/tiktok/src/main/java/app/morphe/extension/tiktok/camera/GalleryVideoPreview.java|LLLLIILL
 extensions/tiktok/src/main/java/app/morphe/extension/tiktok/camera/GalleryVideoPreview.java|LLLLLL
@@ -249,6 +250,10 @@ patches/src/main/kotlin/app/morphe/patches/tiktok/misc/cameraquality/CameraQuali
 patches/src/main/kotlin/app/morphe/patches/tiktok/misc/cameraquality/CameraQualityPatch.kt|LX/05y5;
 patches/src/main/kotlin/app/morphe/patches/tiktok/misc/cameraquality/CameraQualityPatch.kt|LX/0sWU;
 patches/src/main/kotlin/app/morphe/patches/tiktok/misc/cameraquality/CameraQualityPatch.kt|LX/0sWW;
+patches/src/main/kotlin/app/morphe/patches/tiktok/misc/cameraquality/CameraQualityPatch.kt|LX/1R62;
+patches/src/main/kotlin/app/morphe/patches/tiktok/misc/cameraquality/CameraQualityPatch.kt|LX/1R6F;
+patches/src/main/kotlin/app/morphe/patches/tiktok/misc/cameraquality/CameraQualityPatch.kt|LX/1R6p;
+patches/src/main/kotlin/app/morphe/patches/tiktok/misc/cameraquality/CameraQualityPatch.kt|LX/1RAG;
 patches/src/main/kotlin/app/morphe/patches/tiktok/misc/featuregatelab/FeatureGateLabPatch.kt|LIZ
 patches/src/main/kotlin/app/morphe/patches/tiktok/misc/featuregatelab/FeatureGateLabPatch.kt|LIZIZ
 patches/src/main/kotlin/app/morphe/patches/tiktok/misc/featuregatelab/FeatureGateLabPatch.kt|LIZJ

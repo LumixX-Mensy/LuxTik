@@ -29,7 +29,9 @@ internal val READY_SETUP: Map<String, JsonPrimitive> = mapOf(
     "preserve_upload_fps" to JsonPrimitive(true),
     "upload_full_quality" to JsonPrimitive(true),
     // Filming.
-    "camera_quality" to JsonPrimitive("1080_high"),
+    "camera_quality" to JsonPrimitive("1080"),
+    "camera_more_detail" to JsonPrimitive(true),
+    "camera_steady" to JsonPrimitive(true),
     "camera_button" to JsonPrimitive(true),
     "front_camera_zoom" to JsonPrimitive(true),
     // Saving.

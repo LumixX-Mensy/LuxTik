@@ -2668,7 +2668,13 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting UPLOAD_FULL_QUALITY = new BooleanSetting("upload_full_quality", FALSE);
     /** What TikTok's camera records in: "tiktok" or a CameraQuality choice. Read as the camera opens. */
     public static final StringSetting CAMERA_QUALITY = new StringSetting("camera_quality", "tiktok");
-    /** The button on the camera with the quality, a minute's size and the phone's own camera. */
+    /** Has the camera film 60 pictures a second where it can. Read as the camera starts. */
+    public static final BooleanSetting CAMERA_60_FPS = new BooleanSetting("camera_60_fps", FALSE);
+    /** Records the chosen size at a higher bit rate. Read as the camera opens. */
+    public static final BooleanSetting CAMERA_MORE_DETAIL = new BooleanSetting("camera_more_detail", FALSE);
+    /** Has the camera hold a filmed picture still. Read as the camera starts. */
+    public static final BooleanSetting CAMERA_STEADY = new BooleanSetting("camera_steady", FALSE);
+    /** The button on the camera with the quality, and what a minute takes up. */
     public static final BooleanSetting CAMERA_BUTTON = new BooleanSetting("camera_button", FALSE);
     /** Zoom on the front camera while TikTok has it on its wide picture. */
     public static final BooleanSetting FRONT_CAMERA_ZOOM = new BooleanSetting("front_camera_zoom", FALSE);

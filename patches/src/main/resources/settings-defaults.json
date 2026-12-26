@@ -181,6 +181,9 @@
     ],
     "Camera quality": [
       "camera_quality",
+      "camera_60_fps",
+      "camera_more_detail",
+      "camera_steady",
       "camera_button",
       "front_camera_zoom"
     ],
@@ -1943,6 +1946,12 @@
       "minimum": 0,
       "maximum": 90
     },
+    "camera_60_fps": {
+      "field": "CAMERA_60_FPS",
+      "key": "camera_60_fps",
+      "type": "boolean",
+      "default": false
+    },
     "camera_button": {
       "field": "CAMERA_BUTTON",
       "key": "camera_button",
@@ -1955,11 +1964,23 @@
       "type": "boolean",
       "default": false
     },
+    "camera_more_detail": {
+      "field": "CAMERA_MORE_DETAIL",
+      "key": "camera_more_detail",
+      "type": "boolean",
+      "default": false
+    },
     "camera_quality": {
       "field": "CAMERA_QUALITY",
       "key": "camera_quality",
       "type": "string",
       "default": "tiktok"
+    },
+    "camera_steady": {
+      "field": "CAMERA_STEADY",
+      "key": "camera_steady",
+      "type": "boolean",
+      "default": false
     },
     "caption_above_comments": {
       "field": "CAPTION_ABOVE_COMMENTS",

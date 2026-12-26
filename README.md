@@ -34,7 +34,7 @@ What has to stay: your login, the feed, likes, comments and messages go through 
 
 ## Also new here
 
-- **Pick the recording quality.** The camera page has a button with the quality and about how many megabytes a minute takes up, from 720p to 4K. The same button films with your phone's own camera app, and the front camera can zoom.
+- **Pick the recording quality.** A button on the camera opens one page with the size from 720p to 4K, 30 or 60 frames a second, the detail and stabilization, and it says about how many megabytes a minute takes up. The front camera can zoom too.
 - **Post without extra compression.** A video you didn't edit goes out as the same file. TikTok's servers still make smaller copies for viewers, and no app can change that.
 - **Short, plain settings.** The first page has the switches most people want, each with a line that says what it does. Everything else is under `All settings`.
 - **Set up from the start.** Posts go up in the best quality TikTok takes, videos save in the best quality without the watermark, and a profile says when that person follows you. The box that saves stickers in chats is off.

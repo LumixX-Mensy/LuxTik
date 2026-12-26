@@ -4849,17 +4849,13 @@ Camera	กล้อง
 TikTok decides	ให้ TikTok ตัดสินใจ
 HD, 720p	HD, 720p
 Full HD, 1080p	Full HD, 1080p
-Full HD, more detail	Full HD รายละเอียดมากขึ้น
 2K, 1440p	2K, 1440p
 4K, 2160p	4K, 2160p
 About %1$d MB a minute	ประมาณ %1$d MB ต่อนาที
 %1$d MB/min	%1$d MB/นาที
-Phone's camera	กล้องของโทรศัพท์
 Reopen the camera to use this quality	เปิดกล้องใหม่
-Couldn't open the camera. Try again.	เปิดกล้องไม่ได้ ลองอีกครั้ง
-Couldn't open it. The video is in your gallery.	เปิดไม่ได้ วิดีโออยู่ในแกลเลอรี
 Quality button on the camera	ปุ่มคุณภาพบนกล้อง
-Shows what the camera records in and about how much a minute takes up. Tap it to change the quality or to film with your phone's own camera.	แสดงว่ากล้องบันทึกด้วยคุณภาพใดและหนึ่งนาทีใช้พื้นที่ประมาณเท่าใด แตะเพื่อเปลี่ยนคุณภาพหรือถ่ายด้วยกล้องของโทรศัพท์คุณเอง
+Shows what the camera records in and about how much a minute takes up. Tap it to change that.	แสดงว่ากล้องบันทึกด้วยคุณภาพใดและหนึ่งนาทีใช้พื้นที่ประมาณเท่าใด แตะเพื่อเปลี่ยน
 Zoom on the front camera	ซูมบนกล้องหน้า
 Zoom while you film yourself, also when TikTok shows the wide picture.	ซูมขณะถ่ายตัวเอง แม้ตอนที่ TikTok แสดงภาพมุมกว้าง
 Post without extra compression	โพสต์โดยไม่บีบอัดเพิ่ม
@@ -4882,3 +4878,19 @@ A profile says whether it follows you	โปรไฟล์บอกว่าเ
 Block usage reports	บล็อกรายงานการใช้งาน
 TikTok isn't told what you tap in the app	TikTok ไม่รู้ว่าคุณแตะอะไร
 No newer version is out yet	ยังไม่มีเวอร์ชันใหม่กว่านี้
+Frames per second	เฟรมต่อวินาที
+60 looks smoother when things move. 30 is better in the dark.	60 ลื่นกว่าเมื่อมีการเคลื่อนไหว 30 ดีกว่าในที่มืด
+This phone films this size at 30 only.	โทรศัพท์นี้ถ่ายขนาดนี้ได้แค่ 30
+Detail	รายละเอียด
+High	สูง
+High keeps the picture cleaner and makes a larger file.	สูงทำให้ภาพสะอาดขึ้นและไฟล์ใหญ่ขึ้น
+The larger the number, the sharper the picture.	ตัวเลขยิ่งมาก ภาพยิ่งคมชัด
+TikTok picks the size, frame rate and detail itself.	TikTok เลือกขนาด เฟรม และรายละเอียดเอง
+%1$d FPS	%1$d FPS
+Film at 60 FPS	ถ่ายที่ 60 FPS
+Movement looks smoother. Dark places look darker, and some front cameras stay at 30.	การเคลื่อนไหวดูลื่นขึ้น ที่มืดจะดูมืดลง และกล้องหน้าบางรุ่นยังคงอยู่ที่ 30
+Film with more detail	ถ่ายให้ละเอียดขึ้น
+The picture stays cleaner, and the file gets larger.	ภาพสะอาดขึ้น และไฟล์ใหญ่ขึ้น
+Stabilization	กันสั่น
+Smooths out shaky hands. The picture gets a bit narrower.	ลดการสั่นของมือ ภาพจะแคบลงเล็กน้อย
+Film with stabilization	ถ่ายพร้อมกันสั่น
