@@ -730,6 +730,12 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
 
         addPreference(new TogglePreference(
                 context,
+                "Send a random GIF",
+                "Each message is a GIF or sticker picked at random from the ones you sent lately and the ones you saved. If you have none, your emoji or message goes instead.",
+                Settings.AUTO_STREAK_RANDOM_STICKER
+        ));
+        addPreference(new TogglePreference(
+                context,
                 "Send a random emoji",
                 "Each message is one of your emojis, picked at random. Turn it off to send the text in Message.",
                 Settings.AUTO_STREAK_RANDOM_EMOJI

@@ -173,6 +173,18 @@ public final class StickerRecents {
         }
     }
 
+    /** The recent stickers kept for the signed-in account, newest first, or none. Never throws. */
+    public static List<Object> kept(Context context) {
+        try {
+            String self = SignedInUser.id();
+            Codec found = codec();
+            if (context == null || self == null || found == null) return Collections.emptyList();
+            return read(context, self, found, System.currentTimeMillis());
+        } catch (Throwable unreadable) {
+            return Collections.emptyList();
+        }
+    }
+
     /** The list as stored: each sticker's class and Gson text. Null when no sticker could be written. */
     static String encode(List<?> list, Codec found) throws Exception {
         JSONArray items = new JSONArray();

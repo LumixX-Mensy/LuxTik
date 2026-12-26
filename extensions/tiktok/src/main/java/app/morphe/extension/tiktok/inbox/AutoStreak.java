@@ -842,7 +842,10 @@ public final class AutoStreak {
             boolean uncertainDispatch = false;
             boolean spark = Settings.AUTO_STREAK_SPARK.get();
             String stickerKey = spark ? "" : Settings.AUTO_STREAK_STICKER.get();
+            boolean random = !spark && stickerKey.isEmpty() && Settings.AUTO_STREAK_RANDOM_STICKER.get();
             Object sticker = null;
+            List<Object> stickers = Collections.emptyList();
+            int dealt = 0;
             boolean lookedUp = false;
             Result failure = Result.NONE;
             String today = times().key(now());
@@ -889,11 +892,19 @@ public final class AutoStreak {
                     if (!stickerKey.isEmpty() && !lookedUp) {
                         lookedUp = true;
                         sticker = StreakMessenger.findSticker(stickerKey);
+                    } else if (random && !lookedUp) {
+                        lookedUp = true;
+                        stickers = StreakMessenger.stickers(context);
                     }
+                    // Each chat gets another one. After a try that failed the message goes, since
+                    // the streak matters more than what keeps it.
+                    boolean gif = !stickers.isEmpty() && record.triesOn(today) == 0;
+                    if (gif) sticker = stickers.get(dealt++ % stickers.size());
                     long left = deadline - SystemClock.elapsedRealtime() - StreakMessenger.settleMillis;
                     StreakMessenger.BeforeDispatch before = () -> {
                         if (spark != Settings.AUTO_STREAK_SPARK.get()
-                                || (!spark && !stickerKey.equals(Settings.AUTO_STREAK_STICKER.get()))) {
+                                || (!spark && !stickerKey.equals(Settings.AUTO_STREAK_STICKER.get()))
+                                || (gif && !Settings.AUTO_STREAK_RANDOM_STICKER.get())) {
                             throw new Cancelled(Result.NONE);
                         }
                         beginDispatch(self, handle, conversation, today, count, manual, deadline);
@@ -901,7 +912,7 @@ public final class AutoStreak {
                     long wait = Math.min(StreakMessenger.handOffMillis, left);
                     if (spark) {
                         StreakMessenger.spark(conversation, StreakMessenger.peerOf(self, conversation), before, wait, waiter);
-                    } else if (!stickerKey.isEmpty()) {
+                    } else if (gif || !stickerKey.isEmpty()) {
                         StreakMessenger.sticker(context, conversation, sticker, before, wait, waiter);
                     } else {
                         StreakMessenger.deliver(context, conversation, message(handle, today), before, wait, waiter);

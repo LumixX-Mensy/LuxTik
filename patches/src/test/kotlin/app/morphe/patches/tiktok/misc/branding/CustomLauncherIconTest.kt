@@ -216,31 +216,39 @@ class CustomLauncherIconTest {
     }
 
     @Test
-    fun `the notification icon keeps TikTok's note unless LuxTik's flame is picked`() {
+    fun `the notification icon is LuxTik's fox and an empty option keeps TikTok's note`() {
         val option = customLauncherIconPatch.options["notificationIcon"]
-        assertEquals(NotificationIcon.LUXTIK.key, option.default)
+        assertEquals(NotificationIcon.FOX.key, option.default)
         assertFalse("older saved options have no value for it", option.required)
         assertEquals(NotificationIcon.TIKTOK, notificationIcon(null))
         assertEquals(NotificationIcon.TIKTOK, notificationIcon(" "))
         assertEquals(NotificationIcon.LUXTIK, notificationIcon("luxtik"))
         assertEquals(NotificationIcon.LUXTIK, notificationIcon("LuxTik's flame"))
+        assertEquals(NotificationIcon.FOX, notificationIcon("fox"))
         assertThrows(PatchException::class.java) { notificationIcon("purple") }
     }
 
     @Test
-    fun `LuxTik's flame is one white shape inside a status bar icon's middle`() {
-        val vector = parse(LUXTIK_STATUS_ICON).documentElement
+    fun `LuxTik's fox and flame are each one white shape inside a status bar icon's middle`() {
+        // The flame and its two eyes. The fox is two ears, crown, brim and face, with two eyes and a nose.
+        checkStatusIcon(LUXTIK_FLAME_PATH, 3)
+        checkStatusIcon(LUXTIK_FOX_PATH, 8)
+        assertEquals(listOf(null, LUXTIK_FOX_PATH, LUXTIK_FLAME_PATH), NotificationIcon.entries.map { it.path })
+    }
+
+    private fun checkStatusIcon(shape: String, parts: Int) {
+        val vector = parse(statusIcon(shape)).documentElement
         assertEquals("vector", vector.tagName)
         assertEquals("24dp", vector.getAttribute("android:width"))
         assertEquals("24", vector.getAttribute("android:viewportWidth"))
         val (data, fill) = paths(vector).single()
         assertEquals("Android draws only the shape, so it's white", GLYPH_FILL, fill)
-        // The flame and its two eyes, which the even-odd rule cuts out of it.
+        // The even-odd rule cuts the eyes out of it.
         val path = vector.getElementsByTagName("path").item(0) as org.w3c.dom.Element
         assertEquals("evenOdd", path.getAttribute("android:fillType"))
         assertEquals("only absolute moves, curves and lines", "", data.replace(Regex("[MCLZ\\d. -]"), ""))
-        assertEquals(3, data.count { it == 'M' })
-        assertEquals(3, data.count { it == 'Z' })
+        assertEquals(parts, data.count { it == 'M' })
+        assertEquals(parts, data.count { it == 'Z' })
         val numbers = Regex("-?\\d+(?:\\.\\d+)?").findAll(data).map { it.value.toDouble() }.toList()
         assertEquals("every point has both coordinates", 0, numbers.size % 2)
         // The curves bend towards their control points without reaching them, so those may sit just past 22.
@@ -331,7 +339,7 @@ class CustomLauncherIconTest {
         val option = customLauncherIconPatch.options["iconBackground"]
         assertNull(option.default)
         assertFalse(option.required)
-        assertEquals("LuxTik's flame is the icon to start with", LuxTikIcon.FLAME.key, customLauncherIconPatch.options["iconStyle"].default)
+        assertEquals("LuxTik's fox sign is the icon to start with", LuxTikIcon.SIGN.key, customLauncherIconPatch.options["iconStyle"].default)
 
         assertNull(iconBackground(null))
         assertNull(iconBackground("  "))

@@ -167,7 +167,7 @@ public class UpdateInsideTest {
         UpdateButton.resetForTests();
         now += 1000;
         try (ActivityController<Activity> controller = start("1.0.0")) {
-            assertEquals("asked again within the six hours", 1, asked.size());
+            assertEquals("asked again within the two hours", 1, asked.size());
             assertNotNull(UpdateButton.viewForTests());
         }
     }

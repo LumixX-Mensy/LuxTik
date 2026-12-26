@@ -36,12 +36,12 @@ import app.morphe.extension.tiktok.settings.L10n;
 public final class RiskNoticePreference extends Preference {
     public static final String KEY = "hushfeed_risk_notice";
     static final String TITLE = "About your TikTok account";
-    // Only what reports show: no Hushfeed user has reported a ban, so it says that, not HushGram's
-    // ban wording. The app and its company are named in words anyone can follow.
-    static final String SUMMARY = "TikTok's terms don't allow changed versions of its app like this one, but so "
-            + "far nobody has reported an account banned for using LuxTik. Switches with a red ! change what "
-            + "the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off "
-            + "if you'd rather play it safe.";
+    // No promise about bans: nobody knows how TikTok will treat LuxTik. The app and its company are
+    // named in words anyone can follow.
+    static final String SUMMARY = "TikTok's terms don't allow changed versions of its app like this one, and nobody can "
+            + "promise how TikTok treats an account that uses LuxTik. Ads, usage reports and "
+            + "tracking are off from the start. TikTok can see when a switch with a red ! is on, so "
+            + "turn those off if you'd rather play it safe.";
     static final String GOT_IT = "Got it";
     /** Tags the Got it button, for a test to find. */
     static final String BUTTON_TAG = "hushfeed_risk_notice_got_it";

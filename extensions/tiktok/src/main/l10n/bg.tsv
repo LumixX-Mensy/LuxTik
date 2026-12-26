@@ -3874,7 +3874,7 @@ Hide the Popular LIVE list of accounts streaming now on TikTok's search page bef
 # context: Settings main page, the title of the notice card at the top about what using LuxTik means for your TikTok account. Got it under it hides the card for good. The About row that shows the card again has the same title
 About your TikTok account	За акаунта ти в TikTok
 # context: Body of that notice card. ByteDance is TikTok's parent company. The red ! is the red exclamation mark drawn beside the switches TikTok can see
-TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using LuxTik. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe.	Условията на TikTok не позволяват променени версии на приложението му като тази, но досега никой не е съобщил за блокиран акаунт заради LuxTik. Превключвателите с червен ! променят това, което приложението казва на ByteDance, компанията зад TikTok, така че тя вижда кога са включени. Остави ги изключени, ако предпочиташ да не рискуваш.
+TikTok's terms don't allow changed versions of its app like this one, and nobody can promise how TikTok treats an account that uses LuxTik. Ads, usage reports and tracking are off from the start. TikTok can see when a switch with a red ! is on, so turn those off if you'd rather play it safe.	Условията на TikTok не позволяват променени версии на приложението му като тази и никой не може да обещае как TikTok ще се отнесе към акаунт с LuxTik. Рекламите, отчетите за използване и проследяването са изключени от самото начало. TikTok вижда кога е включен превключвател с червен !, така че ги изключи, ако предпочиташ да не рискуваш.
 # context: Line under a switch marked with the red exclamation mark, also shown in the popup the mark opens
 TikTok can see this.	TikTok може да види това.
 # context: Settings main page, a group label over the Feed filter, Feed navigation, Comments, Inbox and Share tiles
@@ -4441,9 +4441,7 @@ Show glass behind Following, For You and the other tabs at the top of the feed.	
 Choose streak friends	Избери приятели за серията
 Pick from your message contacts, recent chats first.	Избери от контактите в съобщенията. Последните чатове са най-отгоре.
 Saved sticker	Запазен стикер
-Choose a saved sticker for your streaks.	Избери запазен стикер за сериите си.
 Your sticker replaces the message while sparks are off.	Стикерът замества съобщението, когато искрите са изключени.
-Use message instead	Използвай съобщение вместо стикер
 Open your Inbox first	Първо отвори входящата поща
 Couldn't load the list. Try again.	Списъкът не се зареди. Опитай пак.
 Sticker %1$d	Стикер %1$d
@@ -4784,6 +4782,10 @@ A new message goes out every time this many hours pass. Set it to 0 for one mess
 Once a day	Веднъж на ден
 Send a random emoji	Изпращане на случайно емоджи
 Each message is one of your emojis, picked at random. Turn it off to send the text in Message.	Всяко съобщение е едно от вашите емоджита, избрано случайно. Изключете го, за да се изпраща текстът от „Съобщение“.
+Send a random GIF	Изпращай случаен GIF
+Each message is a GIF or sticker picked at random from the ones you sent lately and the ones you saved. If you have none, your emoji or message goes instead.	Всяко съобщение е GIF или стикер, избран случайно от наскоро изпратените и запазените. Ако нямате такива, вместо това се изпраща вашето емоджи или съобщение.
+Send the same saved sticker every time instead of a random one.	Изпращай всеки път един и същ запазен стикер вместо случаен.
+Don't use one sticker	Без един и същ стикер
 My emojis	Моите емоджита
 Another emoji	Друго емоджи
 Pick at least one emoji	Изберете поне едно емоджи
@@ -4838,4 +4840,8 @@ Update downloads only what changed, %1$s MB, and installs it. Your account and s
 The button on the feed shows progress	Бутонът в емисията показва напредъка
 A few times a day when TikTok opens, ask GitHub if a newer LuxTik is out and show an Update button on the feed when it is. The request carries your LuxTik version and nothing else.	Няколко пъти на ден при отваряне на TikTok пита GitHub дали има по-нов LuxTik и ако има, показва бутон „Обнови“ в емисията. Заявката носи само версията на твоя LuxTik и нищо друго.
 Look for an update now	Провери за актуализация сега
+Looking for a newer version…	Търси се по-нова версия…
+This is the newest version	Това е най-новата версия
+Newest version: %1$s	Най-нова версия: %1$s
+Check	Провери
 An update downloads only what changed and always goes straight to the newest LuxTik, however many you skipped.	Изтегля се само промененото и винаги се минава направо към най-новия LuxTik, колкото и версии да си пропуснал.

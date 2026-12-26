@@ -6,7 +6,9 @@
  */
 package app.morphe.extension.tiktok.settings.preference;
 
+import android.app.Activity;
 import android.content.Context;
+import android.content.ContextWrapper;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.preference.Preference;
@@ -15,6 +17,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -22,11 +25,13 @@ import android.widget.TextView;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.diagnostics.BuildDetails;
 import app.morphe.extension.tiktok.settings.L10n;
+import app.morphe.extension.tiktok.settings.UpdateStatus;
 
 /**
  * The top of the main page: Hushfeed's 44 dp logo at the start, with its name in bold over the
- * version line beside it, lined up with the text in the cards under it. Nothing on it can be
- * tapped. The bar above the list leaves the name off while this one shows it. The row follows
+ * version line beside it, lined up with the text in the cards under it. Under the version it says
+ * whether this LuxTik is the newest, with a button that updates it or looks again (see
+ * {@link UpdateStatus}). Nothing else on it can be tapped. The bar above the list leaves the name off while this one shows it. The row follows
  * HushGram's SettingsHeader, the shared look of the Hush settings.
  */
 @SuppressWarnings("deprecation")
@@ -36,6 +41,8 @@ public final class SettingsHeader extends Preference {
     static final String ICON = "hushfeed-header-icon";
     static final String NAME = "hushfeed-header-name";
     static final String VERSION = "hushfeed-header-version";
+    static final String STATUS = "luxtik-header-status";
+    static final String UPDATE = "luxtik-header-update";
     /** The resource patch that gives TikTok Hushfeed's launcher icon. */
     static final String LAUNCHER_ICON_PATCH = "customLauncherIcon";
     /** The product name, which reads the same in every language and is not translated. */
@@ -45,6 +52,10 @@ public final class SettingsHeader extends Preference {
     public static final int LOGO_GAP_DP = 12;
     /** The logo's start edge: the cards' 18 dp side plus the 14 dp their text sits in from it. */
     public static final int SIDE_DP = ScreenColors.CARD_SIDE_DP + 14;
+
+    /** Held here, because {@link UpdateStatus} lets go of it with this row. */
+    private final Runnable statusChanged = this::showStatus;
+    private java.lang.ref.WeakReference<View> shown = new java.lang.ref.WeakReference<>(null);
 
     SettingsHeader(Context context) {
         super(context);
@@ -106,6 +117,8 @@ public final class SettingsHeader extends Preference {
         version.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         text.addView(version, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        // Without a version of its own there's nothing to compare with the newest.
+        if (!UpdateStatus.current().isEmpty()) addStatus(context, density, row, text);
         return row;
     }
 
@@ -118,6 +131,78 @@ public final class SettingsHeader extends Preference {
         if (name instanceof TextView) ((TextView) name).setTextColor(colors.title);
         View version = view.findViewWithTag(VERSION);
         if (version instanceof TextView) ((TextView) version).setTextColor(colors.summary);
+        shown = new java.lang.ref.WeakReference<>(view);
+        if (view.findViewWithTag(UPDATE) == null) return;
+        UpdateStatus.watch(statusChanged);
+        showStatus();
+        UpdateStatus.onSettingsShown();
+    }
+
+    private void addStatus(Context context, float density, LinearLayout row, LinearLayout text) {
+        TextView status = new TextView(context);
+        status.setTag(STATUS);
+        status.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        status.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+        text.addView(status, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        TextView button = new TextView(context);
+        button.setTag(UPDATE);
+        button.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        button.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        button.setGravity(Gravity.CENTER);
+        button.setSingleLine(true);
+        button.setMinHeight(Math.round(48 * density));
+        button.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(host, info);
+                info.setClassName(android.widget.Button.class.getName());
+            }
+        });
+        button.setOnClickListener(ignored -> {
+            Activity activity = activityOf(context);
+            if (activity != null) UpdateStatus.tap(activity);
+        });
+        LinearLayout.LayoutParams space = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        space.setMarginStart(Math.round(LOGO_GAP_DP * density));
+        row.addView(button, space);
+    }
+
+    /** The status line and the button as {@link UpdateStatus} has them now. */
+    private void showStatus() {
+        View row = shown.get();
+        if (row == null) return;
+        TextView status = row.findViewWithTag(STATUS);
+        TextView button = row.findViewWithTag(UPDATE);
+        if (status == null || button == null) return;
+        Context context = row.getContext();
+        String line = UpdateStatus.line(context);
+        status.setText(line);
+        status.setVisibility(line.isEmpty() ? View.GONE : View.VISIBLE);
+        boolean waits = UpdateStatus.waits();
+        status.setTextColor(waits ? SettingsUi.accent() : ScreenColors.current().summary);
+        String words = UpdateStatus.button(context);
+        // Kept in place while GitHub is asked, so the text beside it doesn't jump.
+        button.setVisibility(words == null ? View.INVISIBLE : View.VISIBLE);
+        if (words != null) button.setText(words);
+        float density = context.getResources().getDisplayMetrics().density;
+        android.graphics.drawable.GradientDrawable pill = new android.graphics.drawable.GradientDrawable();
+        pill.setCornerRadius(SettingsUi.RADIUS_ROUND_ENDS * density);
+        if (waits) pill.setColor(SettingsUi.badgeFill());
+        else pill.setStroke(Math.max(1, Math.round(density)), SettingsUi.border());
+        button.setTextColor(waits ? SettingsUi.badgeText() : ScreenColors.current().title);
+        int inset = Math.round(6 * density);
+        button.setBackground(new android.graphics.drawable.InsetDrawable(pill, 0, inset, 0, inset));
+        int side = Math.round(14 * density);
+        button.setPadding(side, inset, side, inset);
+    }
+
+    private static Activity activityOf(Context context) {
+        for (Context at = context; at instanceof ContextWrapper; at = ((ContextWrapper) at).getBaseContext()) {
+            if (at instanceof Activity) return (Activity) at;
+        }
+        return null;
     }
 
     /**

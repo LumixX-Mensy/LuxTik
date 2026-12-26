@@ -4,6 +4,25 @@ LuxTik is built on [Hushfeed](https://github.com/SysAdminDoc/hushfeed). Its own 
 
 ## Unreleased
 
+## 1.0.2 (2026-12-26)
+
+### Features
+
+* TikTok can't reach AppsFlyer, Google Analytics, Google's ad servers, Facebook's tracking servers or ByteDance's performance monitor from LuxTik any more. The advertising ID permission and the ad libraries' own parts are out of the app.
+* `Stop analytics and tracking`, `Stop on-device AI profiling`, `Block the advertising ID` and the blocks on your contacts, location, clipboard, motion sensors and list of apps start on. A switch you already changed stays the way you left it.
+* Ads and paid promotion start hidden everywhere LuxTik can hide them: in the feed, on LIVE, when TikTok opens, over the comments, and TikTok Shop posts.
+* The top of LuxTik settings says which version you have and which is the newest, with an `Update` or `Check` button beside it. It looks by itself when you open the settings, and an update still goes straight to the newest version.
+* LuxTik starts set up. Posts go up in the best quality TikTok takes and keep their frame rate, videos and photos save in the best quality with a progress bar, and stories and profile pictures can be saved. The box that saves stickers in chats starts off. A switch you already changed stays the way you left it.
+* `Send a random GIF` in Keep a streak going sends a GIF or sticker picked at random from the ones you sent lately and the ones you saved, a different one to each chat. If you have none, or one can't be sent, your emoji goes instead.
+* `Keep a streak going` and `Posting` sit right on the first page of LuxTik settings, and the streak row says when the next message goes.
+* LuxTik looks for an update every two hours while you use TikTok. It was every six.
+* The fox sign is LuxTik's main icon now, on the home screen, in the status bar and as the icon that takes your wallpaper's color. An icon you picked yourself stays, and the flame is still in LuxTik settings > `App icon`.
+* The card at the top of LuxTik settings says what's off from the start and that nobody can promise how TikTok treats an account that uses LuxTik.
+
+### Bug Fixes
+
+* `Stop analytics and tracking` covers the first moments after TikTok opens too.
+
 ## 1.0.1 (2026-12-25)
 
 ### Features

@@ -1457,6 +1457,8 @@ public class SettingsStatus {
     public static void enableRunBesideStoreApp() { runBesideStoreAppEnabled = true; }
     public static boolean installBesideTikTokEnabled = false;
     public static void enableInstallBesideTikTok() { installBesideTikTokEnabled = true; }
+    public static boolean noTrackersEnabled = false;
+    public static void enableNoTrackers() { noTrackersEnabled = true; }
     public static boolean tabletRotationEnabled = false;
     public static void enableTabletRotation() { tabletRotationEnabled = true; }
     public static boolean oppoPushFixEnabled = false;

@@ -110,9 +110,10 @@ internal val MATERIAL_YOU_COLORS = linkedMapOf(
 internal const val STATUS_ICON = "status_icon_l"
 
 /** What the status bar shows for TikTok's notifications (Discussion #114). */
-internal enum class NotificationIcon(val key: String, val label: String) {
-    TIKTOK("tiktok", "TikTok's note"),
-    LUXTIK("luxtik", "LuxTik's flame"),
+internal enum class NotificationIcon(val key: String, val label: String, val path: String?) {
+    TIKTOK("tiktok", "TikTok's note", null),
+    FOX("fox", "LuxTik's fox", LUXTIK_FOX_PATH),
+    LUXTIK("luxtik", "LuxTik's flame", LUXTIK_FLAME_PATH),
 }
 
 /** LuxTik's flame on a 24 by 24 square, its eyes cut out by the even-odd rule. */
@@ -128,26 +129,45 @@ internal const val LUXTIK_FLAME_PATH =
         "8C13.55 16.78 13.07 16.13 13.07 15.33Z"
 
 /**
- * LuxTik's flame as a status bar icon, white on clear inside the 20dp middle a status bar icon
+ * LuxTik's fox sign on the same square, one shape: ears, crown, brim and face are apart, and the
+ * eyes and nose are cut out by the even-odd rule.
+ */
+internal const val LUXTIK_FOX_PATH =
+        "M5.32 2.3C3.83 4.52 3.53 6.49 3.71 8.35L6.34 7.87C6.4 6.34 6.58 5.14 7.12 3.92ZM18.74 2." +
+        "3C20.29 4.58 20.53 5.89 20.32 6.97L17.42 6.97C17.24 5.89 17 5.11 16.58 4.22ZM7.03 7.45C6" +
+        ".97 5.89 7.24 3.02 9.57 3.02C10.71 3.02 10.89 3.65 11.43 3.65C12.03 3.65 12.27 2.66 13.6" +
+        "2 2.66C15.32 2.66 16.22 4.58 16.61 6.67C13.47 7.87 10.17 8.17 7.03 7.45ZM7.03 9.01C10.17" +
+        " 9.43 13.47 9.25 16.82 8.17C19.46 7.63 22 7.87 22 8.77C22 9.79 20.35 10.74 18.35 11.28C1" +
+        "4.66 12 10.77 11.94 7.03 11.85C3.89 11.73 2 11.16 2 10.44C2 9.61 4.19 9.01 7.03 9.01ZM5." +
+        "11 12.78C5.02 13.23 4.9 13.68 4.78 14.07L3.05 15.71L5.74 16.31L4.84 17.81C6.28 18.05 7.4" +
+        "8 18.05 8.26 18.47C9.57 20.5 10.77 21.58 12.03 21.7C13.29 21.58 14.66 20.14 15.8 18.47C1" +
+        "6.58 18.05 17.78 18.05 19.22 17.81L18.32 16.31L21.01 15.71L19.28 14.07C19.1 13.38 18.86 " +
+        "12.72 18.53 12.09C14.66 12.84 9.87 13.02 5.11 12.78ZM6.22 13.5C8.44 13.68 10.11 14.46 10" +
+        ".95 15.77C8.68 16.25 6.7 15.59 6.22 13.5ZM17.84 13.02C15.62 13.38 13.95 14.46 13.11 15.7" +
+        "7C15.38 16.25 17.48 15.47 17.84 13.02ZM10.35 18.83C11.37 18.47 12.69 18.47 13.71 18.83C1" +
+        "3.95 19.9 13.11 20.56 12.03 20.56C10.95 20.56 10.11 19.9 10.35 18.83Z"
+
+/**
+ * A shape of LuxTik's as a status bar icon, white on clear inside the 20dp middle a status bar icon
  * keeps to. Android draws only the shape, in the status bar's own color, so it's one path whose
  * eyes are cut out by the even-odd rule.
  */
-internal const val LUXTIK_STATUS_ICON =
+internal fun statusIcon(path: String): String =
     "<vector xmlns:android=\"http://schemas.android.com/apk/res/android\"\n" +
         "    android:width=\"24dp\" android:height=\"24dp\"\n" +
         "    android:viewportWidth=\"24\" android:viewportHeight=\"24\">\n" +
         "    <path android:fillColor=\"#ffffffff\" android:fillType=\"evenOdd\"\n" +
         "        android:pathData=\"" +
-        LUXTIK_FLAME_PATH + "\" />\n" +
+        path + "\" />\n" +
         "</vector>\n"
 
 @Suppress("unused")
 val customLauncherIconPatch = patch(
     name = "Custom launcher icon",
-    description = "Puts LuxTik's flame or one of ten foxes on the home screen, and a row in LuxTik's " +
-        "settings to switch between them. TikTok's own icon gets a themed version that takes your " +
+    description = "Puts LuxTik's fox on the home screen, and a row in LuxTik's " +
+        "settings to switch to a flame or one of nine other foxes. TikTok's own icon gets a themed version that takes your " +
         "wallpaper's color on Android 13 and up. The options can also make it black, plain, " +
-        "Material You, any background color or your own picture, and put LuxTik's flame in the " +
+        "Material You, any background color or your own picture, and put LuxTik's fox or flame in the " +
         "status bar. Only patching again without it puts the old icons back.",
     default = true,
 ) {
@@ -156,7 +176,7 @@ val customLauncherIconPatch = patch(
     dependsOn(buildDetailsPatch)
     val style by stringOption(
         key = "iconStyle",
-        default = LuxTikIcon.FLAME.key,
+        default = LuxTikIcon.SIGN.key,
         values = LuxTikIcon.entries.associate { it.label to it.key } + IconStyle.entries.associate { it.label to it.key },
         title = "Icon style",
         description = "Flame and the foxes are LuxTik's own. TikTok colors keeps the icon as it is. Black background puts TikTok's note " +
@@ -188,11 +208,11 @@ val customLauncherIconPatch = patch(
     )
     val notification by stringOption(
         key = "notificationIcon",
-        default = NotificationIcon.LUXTIK.key,
+        default = NotificationIcon.FOX.key,
         values = NotificationIcon.entries.associate { it.label to it.key },
         title = "Notification icon",
         description = "The small icon TikTok's notifications show in the status bar. TikTok's " +
-            "note keeps it as it is. LuxTik's flame swaps it for a sharp flame on every screen.",
+            "note keeps it as it is. LuxTik's fox and flame are sharp on every screen.",
         required = false,
     )
     val iconPicker by booleanOption(
@@ -297,11 +317,11 @@ val customLauncherIconPatch = patch(
             val enabled = if (CUSTOM_ICON_KEY in pickerKeys) CUSTOM_ICON_KEY else lux?.key ?: chosen.key
             document("AndroidManifest.xml").use { addIconPicker(it, pickerKeys, enabled) }
         }
-        if (statusIcon == NotificationIcon.LUXTIK) {
+        statusIcon.path?.let { path ->
             // An anydpi file wins over TikTok's xhdpi picture on every screen, and the picture
             // itself stays byte for byte, so only a configuration is added.
             res.resolve("drawable-anydpi/$STATUS_ICON.xml").apply { parentFile.mkdirs() }
-                .writeText(LUXTIK_STATUS_ICON, Charsets.UTF_8)
+                .writeText(statusIcon(path), Charsets.UTF_8)
         }
         BuildDetails.applied(resourceFile(BUILD_DETAILS_ASSET), "customLauncherIcon")
         releaseResourceTable()

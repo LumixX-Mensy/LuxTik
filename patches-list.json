@@ -1,5 +1,5 @@
 {
-  "version": "v1.0.1",
+  "version": "v1.0.2",
   "appNames": {
     "com.zhiliaoapp.musically": "TikTok",
     "com.zhiliaoapp.musically.go": "TikTok Lite"
@@ -3436,7 +3436,7 @@
     },
     {
       "name": "Custom launcher icon",
-      "description": "Puts LuxTik's flame or one of ten foxes on the home screen, and a row in LuxTik's settings to switch between them. TikTok's own icon gets a themed version that takes your wallpaper's color on Android 13 and up. The options can also make it black, plain, Material You, any background color or your own picture, and put LuxTik's flame in the status bar. Only patching again without it puts the old icons back.",
+      "description": "Puts LuxTik's fox on the home screen, and a row in LuxTik's settings to switch to a flame or one of nine other foxes. TikTok's own icon gets a themed version that takes your wallpaper's color on Android 13 and up. The options can also make it black, plain, Material You, any background color or your own picture, and put LuxTik's fox or flame in the status bar. Only patching again without it puts the old icons back.",
       "category": "Interface",
       "use": true,
       "dependencies": [
@@ -3478,14 +3478,14 @@
           "description": "Flame and the foxes are LuxTik's own. TikTok colors keeps the icon as it is. Black background puts TikTok's note on pure black, and the two plain styles draw only the note in one color. Material You colors the note and its background from your wallpaper on Android 12 and up, light or dark with the system, even with themed icons off, and is white on black before that. Every style gets the themed icon.",
           "required": true,
           "type": "kotlin.String",
-          "default": "flame",
+          "default": "fox-sign",
           "values": {
+            "Fox sign": "fox-sign",
             "Flame": "flame",
             "DJ fox": "fox-dj",
             "Spy fox": "fox-spy",
             "Bandit fox": "fox-bandit",
             "Fox tail note": "fox-note",
-            "Fox sign": "fox-sign",
             "Play button fox": "fox-play",
             "Rapper fox": "fox-rapper",
             "Neon fox": "fox-neon",
@@ -3519,12 +3519,13 @@
         {
           "key": "notificationIcon",
           "title": "Notification icon",
-          "description": "The small icon TikTok's notifications show in the status bar. TikTok's note keeps it as it is. LuxTik's flame swaps it for a sharp flame on every screen.",
+          "description": "The small icon TikTok's notifications show in the status bar. TikTok's note keeps it as it is. LuxTik's fox and flame are sharp on every screen.",
           "required": false,
           "type": "kotlin.String",
-          "default": "luxtik",
+          "default": "fox",
           "values": {
             "TikTok's note": "tiktok",
+            "LuxTik's fox": "fox",
             "LuxTik's flame": "luxtik"
           }
         },
@@ -9705,6 +9706,15 @@
           "values": null
         },
         {
+          "key": "auto_streak_random_sticker",
+          "title": "Default: auto streak random sticker",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
           "key": "auto_streak_random_emoji",
           "title": "Default: auto streak random emoji",
           "description": null,
@@ -11560,6 +11570,45 @@
       "options": []
     },
     {
+      "name": "No ads or tracking",
+      "description": "Takes AppsFlyer, Google's and Facebook's statistics and the ad permissions out of TikTok and blocks their servers. Turns on LuxTik's switches against ads, usage reports and reading your contacts, location, clipboard and installed apps from the start. TikTok can see some of them.",
+      "category": "Privacy",
+      "use": true,
+      "dependencies": [
+        "Patch",
+        "Settings"
+      ],
+      "compatiblePackages": {
+        "com.zhiliaoapp.musically": [
+          "48.3.3"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "TikTok",
+          "packageName": "com.zhiliaoapp.musically",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+          ],
+          "targets": [
+            {
+              "version": "48.3.3",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Not interested button",
       "description": "Adds a button on videos that tells TikTok you're not interested in one tap, so it can show you fewer like it. Starts off. Turn it on in LuxTik settings > Feed screen.",
       "category": "Feed",
@@ -12467,6 +12516,44 @@
           "values": null
         }
       ]
+    },
+    {
+      "name": "Ready-made setup",
+      "description": "Starts LuxTik with the switches most people want already on: posts go up in the best quality, downloads are saved in the best quality with a progress bar, stories and profile pictures can be saved, and nothing is saved from chats. Every one of them is still in LuxTik settings.",
+      "category": "Interface",
+      "use": true,
+      "dependencies": [
+        "Patch"
+      ],
+      "compatiblePackages": {
+        "com.zhiliaoapp.musically": [
+          "48.3.3"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "TikTok",
+          "packageName": "com.zhiliaoapp.musically",
+          "description": null,
+          "appIconColor": 16657493,
+          "signatures": [
+            "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba"
+          ],
+          "targets": [
+            {
+              "version": "48.3.3",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2024803030,
+                "ARMEABI_V7A": 2024803030,
+                "X86": 2024803030,
+                "X86_64": 2024803030
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Region spoof",

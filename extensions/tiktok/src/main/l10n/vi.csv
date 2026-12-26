@@ -3435,7 +3435,7 @@ Moves Animated text's colors along the view counts on profile grids.,Làm màu c
 Hide Popular LIVE on the search page,Ẩn LIVE phổ biến trên trang tìm kiếm
 Hide the Popular LIVE list of accounts streaming now on TikTok's search page before you type. Your search history stays.,Ẩn danh sách LIVE phổ biến gồm các tài khoản đang phát trực tiếp trên trang tìm kiếm của TikTok trước khi bạn nhập. Lịch sử tìm kiếm của bạn được giữ lại.
 About your TikTok account,Về tài khoản TikTok của bạn
-"TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using LuxTik. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe.","Điều khoản của TikTok không cho phép các phiên bản ứng dụng đã bị thay đổi như bản này, nhưng đến nay chưa ai báo tài khoản bị cấm vì dùng LuxTik. Các công tắc có dấu ! màu đỏ thay đổi những gì ứng dụng gửi cho ByteDance, công ty đứng sau TikTok, nên họ có thể thấy khi chúng đang bật. Hãy để chúng tắt nếu bạn muốn an toàn."
+"TikTok's terms don't allow changed versions of its app like this one, and nobody can promise how TikTok treats an account that uses LuxTik. Ads, usage reports and tracking are off from the start. TikTok can see when a switch with a red ! is on, so turn those off if you'd rather play it safe.","Điều khoản của TikTok không cho phép các phiên bản ứng dụng đã bị thay đổi như bản này, và không ai có thể hứa TikTok sẽ xử lý tài khoản dùng LuxTik ra sao. Quảng cáo, báo cáo sử dụng và theo dõi đã tắt ngay từ đầu. TikTok có thể thấy khi một công tắc có dấu ! màu đỏ đang bật, nên hãy tắt chúng nếu bạn muốn an toàn."
 TikTok can see this.,TikTok có thể thấy điều này.
 Content,Nội dung
 Media and storage,Phương tiện và bộ nhớ
@@ -3858,9 +3858,7 @@ Glass feed tabs,Thẻ bảng tin dạng kính
 Choose streak friends,Chọn bạn để duy trì chuỗi
 "Pick from your message contacts, recent chats first.",Chọn từ danh bạ tin nhắn. Các cuộc trò chuyện gần đây hiện trước.
 Saved sticker,Nhãn dán đã lưu
-Choose a saved sticker for your streaks.,Chọn một nhãn dán đã lưu cho chuỗi của bạn.
 Your sticker replaces the message while sparks are off.,Nhãn dán thay thế tin nhắn khi bạn tắt tia lửa.
-Use message instead,Dùng tin nhắn thay thế
 Open your Inbox first,Mở Hộp thư trước
 Couldn't load the list. Try again.,Không tải được danh sách. Thử lại.
 Sticker %1$d,Nhãn dán %1$d
@@ -4142,6 +4140,10 @@ A new message goes out every time this many hours pass. Set it to 0 for one mess
 Once a day,Mỗi ngày một lần
 Send a random emoji,Gửi emoji ngẫu nhiên
 "Each message is one of your emojis, picked at random. Turn it off to send the text in Message.","Mỗi tin nhắn là một emoji của bạn, chọn ngẫu nhiên. Tắt để gửi nội dung trong Tin nhắn."
+Send a random GIF,Gửi GIF ngẫu nhiên
+"Each message is a GIF or sticker picked at random from the ones you sent lately and the ones you saved. If you have none, your emoji or message goes instead.","Mỗi tin nhắn là một GIF hoặc nhãn dán chọn ngẫu nhiên từ những cái bạn mới gửi và đã lưu. Nếu không có, biểu tượng cảm xúc hoặc tin nhắn của bạn sẽ được gửi."
+Send the same saved sticker every time instead of a random one.,Luôn gửi cùng một nhãn dán đã lưu thay vì chọn ngẫu nhiên.
+Don't use one sticker,Không dùng một nhãn dán
 My emojis,Emoji của tôi
 Another emoji,Emoji khác
 Pick at least one emoji,Chọn ít nhất một emoji
@@ -4196,4 +4198,8 @@ You have the latest LuxTik,Bạn đang có LuxTik mới nhất
 The button on the feed shows progress,Nút trên bảng tin cho biết tiến độ
 "A few times a day when TikTok opens, ask GitHub if a newer LuxTik is out and show an Update button on the feed when it is. The request carries your LuxTik version and nothing else.","Vài lần mỗi ngày khi mở TikTok, hỏi GitHub xem có LuxTik mới hơn không và hiện nút Cập nhật trên bảng tin nếu có. Yêu cầu chỉ gửi phiên bản LuxTik của bạn."
 Look for an update now,Tìm bản cập nhật ngay
+Looking for a newer version…,Đang tìm phiên bản mới hơn…
+This is the newest version,Đây là phiên bản mới nhất
+Newest version: %1$s,Phiên bản mới nhất: %1$s
+Check,Kiểm tra
 "An update downloads only what changed and always goes straight to the newest LuxTik, however many you skipped.","Bản cập nhật chỉ tải phần đã thay đổi và luôn lên thẳng LuxTik mới nhất, dù bạn đã bỏ qua bao nhiêu phiên bản."

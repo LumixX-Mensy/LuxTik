@@ -31,9 +31,11 @@ import android.preference.PreferenceScreen;
 
 import app.morphe.extension.tiktok.featuregatelab.FeatureGateLabFragment;
 import app.morphe.extension.tiktok.featuregatelab.FeatureGateLabRuntime;
+import app.morphe.extension.tiktok.inbox.AutoStreak;
 import app.morphe.extension.tiktok.settings.L10n;
 import app.morphe.extension.tiktok.settings.ProblemReport;
 import app.morphe.extension.tiktok.settings.Settings;
+import app.morphe.extension.tiktok.settings.SettingsStatus;
 import app.morphe.extension.tiktok.settings.preference.TikTokPreferenceFragment.Hub;
 import app.morphe.extension.tiktok.settings.preference.TikTokPreferenceFragment.Section;
 import app.morphe.extension.tiktok.settings.preference.categories.DebugPreferenceCategory;
@@ -132,6 +134,7 @@ final class SettingsHomePage {
                     return true;
                 });
         if (!settingsAsList()) screen.addPreference(gridToggle);
+        addQuickRows(screen);
         groupLabels.clear();
         categoryGrid = new CategoryGrid(context, this::gridTiles);
         // Right before the groups, which it stands in for while the grid is picked.
@@ -482,6 +485,44 @@ final class SettingsHomePage {
         lab.setTileColor(CategoryTiles.TEAL);
         screen.addPreference(lab);
         return lab;
+    }
+
+    static final String QUICK_STREAK_KEY = "quick_streak";
+    static final String QUICK_POSTING_KEY = "quick_posting";
+
+    /**
+     * What people look for first, on a card of its own over the categories: each row goes straight
+     * to its switches, which sit deep on a long page otherwise.
+     */
+    private void addQuickRows(PreferenceScreen screen) {
+        Context context = fragment.getActivity();
+        if (SettingsStatus.autoStreakEnabled) {
+            SettingsMenuPreference streak = addQuickRow(screen, QUICK_STREAK_KEY, "Keep a streak going",
+                    SettingsMenuPreference.Icon.INBOX, CategoryTiles.ORANGE, Section.INBOX, Settings.AUTO_STREAK.key);
+            streak.setStatus(() -> {
+                if (!Settings.AUTO_STREAK.savedValue()) return L10n.t(context, "Off");
+                String next = AutoStreak.statusLine(context);
+                return next == null ? L10n.t(context, "On") : next;
+            });
+            streak.setOrder(9_990);
+        }
+        if (SettingsStatus.hdUploadEnabled) {
+            addQuickRow(screen, QUICK_POSTING_KEY, "Posting", SettingsMenuPreference.Icon.PLAYBACK,
+                    CategoryTiles.PINK, Section.BEHAVIOR, Settings.ALWAYS_UPLOAD_HD.key).setOrder(9_991);
+        }
+    }
+
+    private SettingsMenuPreference addQuickRow(PreferenceScreen screen, String key, String title,
+                                               SettingsMenuPreference.Icon icon, int color, Section section, String target) {
+        SettingsMenuPreference row = new SettingsMenuPreference(fragment.getActivity(), title, "", icon, preference -> {
+            fragment.openSection(section, target);
+            return true;
+        });
+        row.setKey(key);
+        row.setCompact(true);
+        row.setTileColor(color);
+        screen.addPreference(row);
+        return row;
     }
 
     /** A category's row on the main page: its tile and name, opening its page. */

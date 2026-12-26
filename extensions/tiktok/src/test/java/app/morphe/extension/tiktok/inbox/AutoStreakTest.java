@@ -601,6 +601,76 @@ public class AutoStreakTest {
         assertEquals(AutoStreak.Result.DISPATCHED, AutoStreak.state().result);
     }
 
+    /** A sticker panel with {@code stickers} in it, which keeps what went out. */
+    private static List<Object> stickerPanel(List<Object> sent, boolean refuse, Object... stickers) {
+        StreakMessenger.stickerForTests = new StreakMessenger.SavedSticker() {
+            @Override public Object find(String key) { throw new AssertionError("no fixed sticker is picked"); }
+            @Override public List<Object> all() { return List.of(stickers); }
+            @Override public boolean send(String chat, Object sticker, StreakMessenger.Listener listener) {
+                sent.add(sticker);
+                if (refuse) throw new IllegalStateException("this one can't go");
+                listener.heard(new PushQuickActionReceiver.Chat(), new PushQuickActionReceiver.Message(true));
+                return true;
+            }
+        };
+        return sent;
+    }
+
+    @Test public void aRandomGifGoesInPlaceOfTheEmojiAndEachChatGetsAnother() throws Exception {
+        assertTrue(Settings.AUTO_STREAK_RANDOM_STICKER.defaultValue);
+        contacts("200", "100", "friend.one", "Friend");
+        contacts("200", "101", "friend.two", "Other");
+        Settings.AUTO_STREAK.save(true);
+        Settings.AUTO_STREAK_RANDOM_EMOJI.save(true);
+        Settings.AUTO_STREAK_RECIPIENT.save("friend.one, friend.two");
+        List<Object> sent = stickerPanel(new java.util.ArrayList<>(), false, "gif one", "gif two");
+        assertTrue(sendNow().contains("Sent to 2/2 chats."));
+        assertEquals(List.of("gif one", "gif two"), sent);
+        assertTrue("no emoji beside the GIF", PushQuickActionReceiver.RECEIVED.isEmpty());
+    }
+
+    @Test public void withoutAGifOrWithTheSwitchOffTheEmojiGoes() throws Exception {
+        contacts("200", "100", "friend.one", "Friend");
+        Settings.AUTO_STREAK.save(true);
+        Settings.AUTO_STREAK_RANDOM_EMOJI.save(true);
+        Settings.AUTO_STREAK_EMOJIS.save("😎");
+        Settings.AUTO_STREAK_RECIPIENT.save("friend.one");
+        List<Object> sent = stickerPanel(new java.util.ArrayList<>(), false);
+        assertTrue(sendNow().contains("Sent to 1/1 chats."));
+        assertEquals(List.of("😎"), receivedTexts());
+
+        AutoStreak.nowForTests = AutoStreak.now() + 24 * HOUR;
+        Settings.AUTO_STREAK_RANDOM_STICKER.save(false);
+        try {
+            stickerPanel(sent, false, "gif one");
+            assertTrue(sendNow().contains("Sent to 1/1 chats."));
+            assertEquals(List.of("😎", "😎"), receivedTexts());
+            assertTrue(sent.isEmpty());
+        } finally {
+            Settings.AUTO_STREAK_RANDOM_STICKER.resetToDefault();
+        }
+    }
+
+    @Test public void aGifThatFailsLeavesTheNextTryToTheEmoji() throws Exception {
+        contacts("200", "100", "friend.one", "Friend");
+        Settings.AUTO_STREAK.save(true);
+        Settings.AUTO_STREAK_RANDOM_EMOJI.save(true);
+        Settings.AUTO_STREAK_EMOJIS.save("😎");
+        Settings.AUTO_STREAK_RECIPIENT.save("friend.one");
+        List<Object> sent = stickerPanel(new java.util.ArrayList<>(), true, "gif one");
+        AutoStreak.Result first = attemptOnWorker(false, true);
+        assertEquals(List.of("gif one"), sent);
+        assertTrue(receivedTexts().isEmpty());
+        AutoStreak.Result second = attemptOnWorker(false, true);
+        if (first == AutoStreak.Result.UNCONFIRMED) {
+            assertEquals("it may have gone, so nothing goes twice", AutoStreak.Result.NONE, second);
+        } else {
+            assertEquals(AutoStreak.Result.DISPATCHED, second);
+            assertEquals(List.of("😎"), receivedTexts());
+        }
+        assertEquals(1, sent.size());
+    }
+
     @Test public void aRemovedStickerDoesNotSendTextOrRecordASend() throws Exception {
         contacts("200", "100", "Friend.One", "Friend");
         Settings.AUTO_STREAK.save(true);

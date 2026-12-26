@@ -5,11 +5,15 @@
 package app.morphe.extension.tiktok.telemetry;
 
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.EarlySwitch;
 import app.morphe.extension.tiktok.settings.Settings;
 
 import com.bytedance.applog.priority.PriorityHttpResponse;
 
 public final class DisableTelemetryPatch {
+    /** {@link Settings#DISABLE_ANALYTICS}'s key, for the read before the settings context. */
+    static final String SWITCH_KEY = "disable_analytics";
+
     private DisableTelemetryPatch() {}
 
     /** The reply the AppLog priority uploader's callers take as delivered: TikTok's own success data. */
@@ -59,7 +63,7 @@ public final class DisableTelemetryPatch {
     }
 
     public static boolean isTelemetryDisabled() {
-        // Keep analytics enabled if the context isn't initialized yet
-        return Utils.getContext() != null && Settings.DISABLE_ANALYTICS.get();
+        // Before the settings context the saved file answers, so TikTok's first reports are held back too.
+        return Utils.getContext() != null ? Settings.DISABLE_ANALYTICS.get() : EarlySwitch.isOn(SWITCH_KEY);
     }
 }

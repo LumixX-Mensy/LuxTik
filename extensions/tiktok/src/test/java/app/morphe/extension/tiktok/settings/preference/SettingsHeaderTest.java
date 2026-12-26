@@ -25,6 +25,7 @@ import app.morphe.extension.shared.diagnostics.BuildDetailsTest;
 import app.morphe.extension.tiktok.SettingsContextRule;
 import app.morphe.extension.tiktok.settings.L10n;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
+import app.morphe.extension.tiktok.settings.UpdateStatus;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -79,6 +80,28 @@ public class SettingsHeaderTest {
         if (owner != null) owner.close();
         for (var entry : statuses.entrySet()) entry.getKey().setBoolean(null, entry.getValue());
         Utils.setIsDarkModeEnabled(true);
+        UpdateStatus.forgetForTests();
+    }
+
+    @Test public void theHeaderSaysWhetherThisIsTheNewestWithAButtonBesideIt() {
+        UpdateStatus.showForTests("1.0.2", null);
+        TikTokPreferenceFragment home = openHome();
+        ListView list = list(home);
+        TextView status = list.findViewWithTag(SettingsHeader.STATUS);
+        TextView button = list.findViewWithTag(SettingsHeader.UPDATE);
+        assertEquals("This is the newest version", status.getText().toString());
+        assertEquals("Check", button.getText().toString());
+        assertTrue(button.isClickable());
+        assertTrue("too small to tap", button.getHeight() >= dp(button, 48));
+
+        UpdateStatus.showForTests("1.0.2", "v1.0.5");
+        idle();
+        layout(home);
+        assertEquals("Newest version: 1.0.5", status.getText().toString().replaceAll("[\\u2066-\\u2069]", ""));
+        assertEquals("Update", button.getText().toString());
+        assertEquals("the button was cut", 0, button.getLayout().getEllipsisCount(0));
+        TextView name = list.findViewWithTag(SettingsHeader.NAME);
+        assertEquals("the name was cut", 0, name.getLayout().getEllipsisCount(0));
     }
 
     private TikTokPreferenceFragment openHome() {

@@ -600,6 +600,7 @@ Changes in LuxTik %1$s,Changes in LuxTik %1$s
 Changes to %1$s at %2$s,Changes to %1$s at %2$s
 Chat is off while you watch unseen.,Chat is off while you watch unseen.
 Chats marked as read: %s,Chats marked as read: %s
+Check,Check
 Check actions to hide them. Use the arrows to change their order.,Check actions to hide them. Use the arrows to change their order.
 Check for LuxTik updates,Check for LuxTik updates
 Check for already-saved videos,Check for already-saved videos
@@ -615,7 +616,6 @@ Choose 10 to 100 for the country and date. Lower values let more of the video sh
 Choose a backup file. Your current settings are kept for Undo.,Choose a backup file. Your current settings are kept for Undo.
 Choose a collection in landscape,Choose a collection in landscape
 "Choose a preset file. It's added to your presets, and you see what it changes before anything does.","Choose a preset file. It's added to your presets, and you see what it changes before anything does."
-Choose a saved sticker for your streaks.,Choose a saved sticker for your streaks.
 Choose a second color for TikTok's primary buttons. The gradient starts with your accent color.,Choose a second color for TikTok's primary buttons. The gradient starts with your accent color.
 Choose a subfolder under %1$s.,Choose a subfolder under %1$s.
 Choose counts for this signed-in account. Leave a field empty to use TikTok's count. Zero shows zero. Choices stay on this phone.,Choose counts for this signed-in account. Leave a field empty to use TikTok's count. Zero shows zero. Choices stay on this phone.
@@ -955,6 +955,7 @@ Don't save new searches,Don't save new searches
 Don't show again,Don't show again
 Don't start the feed on returning,Don't start the feed on returning
 Don't start the first video,Don't start the first video
+Don't use one sticker,Don't use one sticker
 Done,Done
 "Done. %1$d removed, %2$d skipped.","Done. %1$d removed, %2$d skipped."
 Done. %1$d removed.,Done. %1$d removed.
@@ -990,6 +991,7 @@ Each area shows how many of the things LuxTik looks for were found in this TikTo
 "Each chat gets a random time of its own in the window, so the messages don't all go out at once.","Each chat gets a random time of its own in the window, so the messages don't all go out at once."
 "Each creator's videos and photos go in a folder named after them, inside the destinations above. It's the same as starting a filename with {creator}/.","Each creator's videos and photos go in a folder named after them, inside the destinations above. It's the same as starting a filename with {creator}/."
 "Each line on the Account facts sheet sits in a rounded bar of its own, its name small over its value, so long values are easier to read. Tap a bar to copy its value.","Each line on the Account facts sheet sits in a rounded bar of its own, its name small over its value, so long values are easier to read. Tap a bar to copy its value."
+"Each message is a GIF or sticker picked at random from the ones you sent lately and the ones you saved. If you have none, your emoji or message goes instead.","Each message is a GIF or sticker picked at random from the ones you sent lately and the ones you saved. If you have none, your emoji or message goes instead."
 "Each message is one of your emojis, picked at random. Turn it off to send the text in Message.","Each message is one of your emojis, picked at random. Turn it off to send the text in Message."
 "Each time LuxTik reads your whole followers or following list, it notes who's new and who's gone, with the date. Export followers and following, Unfollow accounts that don't follow you back and Update now under Follow history all read them. It stays on this phone.","Each time LuxTik reads your whole followers or following list, it notes who's new and who's gone, with the date. Export followers and following, Unfollow accounts that don't follow you back and Update now under Follow history all read them. It stays on this phone."
 "Each time TikTok starts, deletes the offline videos you've already watched, so the next download fills their places with new ones. A video counts as watched once it's been on screen.","Each time TikTok starts, deletes the offline videos you've already watched, so the next download fills their places with new ones. A video counts as watched once it's been on screen."
@@ -1935,6 +1937,7 @@ Longest first,Longest first
 Look,Look
 Look for an update now,Look for an update now
 Look up a commenter's country,Look up a commenter's country
+Looking for a newer version…,Looking for a newer version…
 Looking for apps,Looking for apps
 Looking up the song,Looking up the song
 Loop a story,Loop a story
@@ -2072,6 +2075,7 @@ Newest first,Newest first
 Newest likes,Newest likes
 Newest saves,Newest saves
 Newest stories first,Newest stories first
+Newest version: %1$s,Newest version: %1$s
 Next LIVE,Next LIVE
 Next lock starts %1$s,Next lock starts %1$s
 Next message: today at %1$s.,Next message: today at %1$s.
@@ -2949,10 +2953,12 @@ Select every tab,Select every tab
 Selected,Selected
 Semi-bold,Semi-bold
 Send TikTok through a proxy,Send TikTok through a proxy
+Send a random GIF,Send a random GIF
 Send a random emoji,Send a random emoji
 Send a spark instead,Send a spark instead
 Send it now,Send it now
 Send links to another app,Send links to another app
+Send the same saved sticker every time instead of a random one.,Send the same saved sticker every time instead of a random one.
 Sending feedback,Sending feedback
 Sending the message,Sending the message
 "Sends TikTok's feed, search, comments and other app traffic through the proxy below. Videos and LIVE streams still connect directly. Saves and short-link lookups from LuxTik also connect directly, after their own address checks. Other apps aren't affected.","Sends TikTok's feed, search, comments and other app traffic through the proxy below. Videos and LIVE streams still connect directly. Saves and short-link lookups from LuxTik also connect directly, after their own address checks. Other apps aren't affected."
@@ -3668,6 +3674,7 @@ This configuration has no fields that can be copied and changed safely on this b
 This file has no loaded values in it,This file has no loaded values in it
 This file isn't a loaded-values export,This file isn't a loaded-values export
 This gate type isn't supported,This gate type isn't supported
+This is the newest version,This is the newest version
 "This key isn't in LuxTik's list, so its type can't be checked. Reset the override.","This key isn't in LuxTik's list, so its type can't be checked. Reset the override."
 "This key touches account safety. Forcing it can change login, region, payment or security checks.","This key touches account safety. Forcing it can change login, region, payment or security checks."
 "This line opens a rule and doesn't finish it: %1$s. Write two phrases as ""a"" & ""b"" for both, or ""a"" !& ""b"" for the first without the second.","This line opens a rule and doesn't finish it: %1$s. Write two phrases as ""a"" & ""b"" for both, or ""a"" !& ""b"" for the first without the second."
@@ -3795,7 +3802,7 @@ TikTok's store region: %1$s,TikTok's store region: %1$s
 "TikTok's store region: %1$s, from the account","TikTok's store region: %1$s, from the account"
 "TikTok's store region: %1$s, from the device","TikTok's store region: %1$s, from the device"
 "TikTok's store region: %1$s, worked out on the phone","TikTok's store region: %1$s, worked out on the phone"
-"TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using LuxTik. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe.","TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using LuxTik. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe."
+"TikTok's terms don't allow changed versions of its app like this one, and nobody can promise how TikTok treats an account that uses LuxTik. Ads, usage reports and tracking are off from the start. TikTok can see when a switch with a red ! is on, so turn those off if you'd rather play it safe.","TikTok's terms don't allow changed versions of its app like this one, and nobody can promise how TikTok treats an account that uses LuxTik. Ads, usage reports and tracking are off from the start. TikTok can see when a switch with a red ! is on, so turn those off if you'd rather play it safe."
 TikTok's width,TikTok's width
 Time and well-being,Time and well-being
 Time zone,Time zone
@@ -3952,7 +3959,6 @@ Use an imported emoji font,Use an imported emoji font
 Use an imported font,Use an imported font
 Use black for the LIVE icon above the feed.,Use black for the LIVE icon above the feed.
 "Use glass for sheets, long-press menus, message alerts and block warnings. Android 12 and up can blur the background. LIVE panels stay as they are.","Use glass for sheets, long-press menus, message alerts and block warnings. Android 12 and up can blur the background. LIVE panels stay as they are."
-Use message instead,Use message instead
 Use non-personalized search,Use non-personalized search
 Use screen lock,Use screen lock
 Use system emoji,Use system emoji

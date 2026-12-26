@@ -1328,6 +1328,9 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
 
     void openSection(Section section) { openSection(section, null, null); }
 
+    /** The section's page, at the row with [targetKey]. */
+    void openSection(Section section, String targetKey) { openSection(section, targetKey, null); }
+
     /** A row found by a choice it isn't set to opens with that list showing, so the match is visible. */
     private void openChoices(Section section, String key) {
         openSection(section, key, null);

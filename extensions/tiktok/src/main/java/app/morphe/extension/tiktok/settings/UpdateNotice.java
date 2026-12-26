@@ -41,7 +41,7 @@ import app.morphe.extension.tiktok.settings.preference.SettingsUi;
  * <p>A patched TikTok gets no update prompt of its own, and Morphe Manager only looks at its
  * sources while it's open, so a release reached nobody who didn't go looking. With
  * {@link Settings#CHECK_FOR_UPDATES} on, an opening of TikTok (see {@link StartupMessage}) asks
- * GitHub for the latest release at most every six hours, on a worker. A newer one shows a card with
+ * GitHub for the latest release at most every two hours, on a worker. A newer one shows a card with
  * the start of its notes, as the patches' own update card in YouTube does, and with
  * Update and Dismiss, which keeps that release's card away for good. Back or a tap outside only
  * closes it, so the next check shows it again.
@@ -56,7 +56,9 @@ import app.morphe.extension.tiktok.settings.preference.SettingsUi;
  * redirect followed, no cookie, short timeouts, a cap on the answer and a User-Agent naming
  * LuxTik and its version. Only the release's tag, notes and file names are read from the answer, and the
  * notes are shown as plain text. The time of each try
- * is kept before the request goes out, so a failed one waits its six hours too.
+ * is kept before the request goes out, so a failed one waits its two hours too.
+ *
+ * <p>{@link UpdateStatus} keeps what each check found, for the top of LuxTik settings.
  */
 public final class UpdateNotice {
     static final String LATEST_RELEASE = "https://api.github.com/repos/LumixX-Mensy/LuxTik/releases/latest";
@@ -65,7 +67,7 @@ public final class UpdateNotice {
     /** Where a release's files are. The file's address is built from the tag too. */
     static final String DOWNLOADS = "https://github.com/LumixX-Mensy/LuxTik/releases/download/";
     static final String MANAGER = "app.morphe.manager";
-    static final long INTERVAL_MS = TimeUnit.HOURS.toMillis(6);
+    static final long INTERVAL_MS = TimeUnit.HOURS.toMillis(2);
     static final int TIMEOUT_MS = 10_000;
     /** The latest release with its notes and assets is about 60 KB. Nothing past this is read. */
     static final int MAX_BODY_BYTES = 512 * 1024;
@@ -108,7 +110,7 @@ public final class UpdateNotice {
 
     /**
      * Called when TikTok opens, on the main thread. Returns whether a check was started. A switch
-     * that's off, Pause, or a check in the last six hours starts none.
+     * that's off, Pause, or a check in the last two hours starts none.
      */
     static boolean onOpening(Activity activity) {
         // The patcher writes the bundle's version into this method; an unpatched build says "".
@@ -140,20 +142,46 @@ public final class UpdateNotice {
         boolean ready;
         try {
             String answer = fetcher.fetch("LuxTik/" + current);
+            UpdateStatus.Release release = record(answer, current);
             newer = newerRelease(answer, current, Settings.UPDATE_DISMISSED.get());
-            UpdateOffer small = newer == null ? null : offerIn(answer, newer);
+            UpdateOffer small = newer == null || release == null ? null : release.small;
             keep(small);
             if (newer == null || small != null) return;
             notes = notesOf(notesText(answer));
             ready = hasReadyApk(answer, newer);
         } catch (IOException | RuntimeException failure) {
             Logger.printInfo(() -> "Update check failed: " + failure.getClass().getSimpleName());
+            UpdateStatus.failed();
             return;
         }
         Utils.runOnMainThread(() -> {
             Activity activity = screen.get();
             if (activity != null) show(activity, newer, current, notes, ready);
         });
+    }
+
+    /** Tells the settings what {@code answer} holds, a dismissed release too. Null when nothing is newer. */
+    @Nullable
+    private static UpdateStatus.Release record(String answer, String current) throws IOException {
+        if (tagOf(answer) == null) throw new IOException("No release in the answer");
+        String tag = newerRelease(answer, current, "");
+        UpdateStatus.Release release = tag == null ? null : new UpdateStatus.Release(tag, offerIn(answer, tag),
+                notesOf(notesText(answer)), hasReadyApk(answer, tag));
+        UpdateStatus.found(release);
+        return release;
+    }
+
+    /** For the top of the settings: asks and says nothing but what {@link UpdateStatus} then shows. On the worker. */
+    static void look(String current) {
+        try {
+            UpdateStatus.Release release = record(fetcher.fetch("LuxTik/" + current), current);
+            Settings.UPDATE_CHECKED_AT.save(clock.now());
+            boolean dismissed = release != null && release.tag.equals(Settings.UPDATE_DISMISSED.get());
+            keep(release == null || dismissed ? null : release.small);
+        } catch (IOException | RuntimeException failure) {
+            Logger.printInfo(() -> "Update check failed: " + failure.getClass().getSimpleName());
+            UpdateStatus.failed();
+        }
     }
 
     /** The small update {@code answer} has for the installed APK, or null. On the worker: it reads the APK. */
@@ -211,30 +239,25 @@ public final class UpdateNotice {
     }
 
     static void checkNow(WeakReference<Activity> screen, String current) {
-        String answer;
+        UpdateStatus.Release release;
         try {
-            answer = fetcher.fetch("LuxTik/" + current);
-            if (tagOf(answer) == null) throw new IOException("No release in the answer");
+            release = record(fetcher.fetch("LuxTik/" + current), current);
         } catch (IOException | RuntimeException failure) {
             Logger.printInfo(() -> "Update check failed: " + failure.getClass().getSimpleName());
             Utils.showToastLong(L10n.t("Couldn't ask GitHub. Check the internet."));
             return;
         }
         Settings.UPDATE_CHECKED_AT.save(clock.now());
-        String newer = newerRelease(answer, current, "");
-        UpdateOffer small = newer == null ? null : offerIn(answer, newer);
-        keep(small);
-        if (newer == null) {
+        keep(release == null ? null : release.small);
+        if (release == null) {
             Utils.showToastShort(L10n.t("You have the latest LuxTik"));
             return;
         }
-        Notes notes = notesOf(notesText(answer));
-        boolean ready = hasReadyApk(answer, newer);
         Utils.runOnMainThread(() -> {
             Activity activity = screen.get();
             if (activity == null) return;
-            if (small != null) show(activity, small);
-            else show(activity, newer, current, notes, ready);
+            if (release.small != null) show(activity, release.small);
+            else show(activity, release.tag, current, release.notes, release.ready);
         });
     }
 

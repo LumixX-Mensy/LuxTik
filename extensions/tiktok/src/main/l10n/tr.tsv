@@ -3871,7 +3871,7 @@ Hide the Popular LIVE list of accounts streaming now on TikTok's search page bef
 # context: Settings main page, the title of the notice card at the top about what using LuxTik means for your TikTok account. Got it under it hides the card for good. The About row that shows the card again has the same title
 About your TikTok account	TikTok hesabınız hakkında
 # context: Body of that notice card. ByteDance is TikTok's parent company. The red ! is the red exclamation mark drawn beside the switches TikTok can see
-TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using LuxTik. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe.	TikTok'un koşulları bunun gibi değiştirilmiş uygulama sürümlerine izin vermez, ancak şu ana kadar kimse LuxTik kullandığı için hesabının yasaklandığını bildirmedi. Kırmızı ! işaretli anahtarlar, uygulamanın TikTok'un arkasındaki şirket olan ByteDance'e ilettiklerini değiştirir, bu yüzden şirket bunların açık olduğunu görebilir. Riske girmek istemiyorsanız bunları kapalı bırakın.
+TikTok's terms don't allow changed versions of its app like this one, and nobody can promise how TikTok treats an account that uses LuxTik. Ads, usage reports and tracking are off from the start. TikTok can see when a switch with a red ! is on, so turn those off if you'd rather play it safe.	TikTok'un koşulları bunun gibi değiştirilmiş uygulama sürümlerine izin vermez ve TikTok'un LuxTik kullanan bir hesaba nasıl davranacağına kimse söz veremez. Reklamlar, kullanım raporları ve izleme en baştan kapalıdır. TikTok, kırmızı ! işaretli bir anahtarın açık olduğunu görebilir, bu yüzden riske girmek istemiyorsanız bunları kapatın.
 # context: Line under a switch marked with the red exclamation mark, also shown in the popup the mark opens
 TikTok can see this.	TikTok bunu görebilir.
 # context: Settings main page, a group label over the Feed filter, Feed navigation, Comments, Inbox and Share tiles
@@ -4438,9 +4438,7 @@ Show glass behind Following, For You and the other tabs at the top of the feed.	
 Choose streak friends	Seri arkadaşlarını seç
 Pick from your message contacts, recent chats first.	Mesaj kişilerinden seç. Son sohbetler en üstte görünür.
 Saved sticker	Kaydedilen çıkartma
-Choose a saved sticker for your streaks.	Serilerin için kayıtlı bir çıkartma seç.
 Your sticker replaces the message while sparks are off.	Kıvılcımlar kapalıyken mesaj yerine çıkartman gönderilir.
-Use message instead	Bunun yerine mesajı kullan
 Open your Inbox first	Önce Gelen Kutusu’nu aç
 Couldn't load the list. Try again.	Liste yüklenemedi. Tekrar dene.
 Sticker %1$d	Çıkartma %1$d
@@ -4781,6 +4779,10 @@ A new message goes out every time this many hours pass. Set it to 0 for one mess
 Once a day	Günde bir kez
 Send a random emoji	Rastgele emoji gönder
 Each message is one of your emojis, picked at random. Turn it off to send the text in Message.	Her mesaj, rastgele seçilen emojilerinizden biridir. Mesaj satırındaki metni göndermek için kapatın.
+Send a random GIF	Rastgele bir GIF gönder
+Each message is a GIF or sticker picked at random from the ones you sent lately and the ones you saved. If you have none, your emoji or message goes instead.	Her mesaj, son gönderdiğin ve kaydettiğin GIF ve çıkartmalardan rastgele seçilir. Hiç yoksa yerine emojin ya da mesajın gider.
+Send the same saved sticker every time instead of a random one.	Rastgele biri yerine her seferinde aynı kayıtlı çıkartmayı gönder.
+Don't use one sticker	Tek çıkartma kullanma
 My emojis	Emojilerim
 Another emoji	Başka bir emoji
 Pick at least one emoji	En az bir emoji seçin
@@ -4835,4 +4837,8 @@ Update downloads only what changed, %1$s MB, and installs it. Your account and s
 The button on the feed shows progress	Akıştaki düğme ilerlemeyi gösterir
 A few times a day when TikTok opens, ask GitHub if a newer LuxTik is out and show an Update button on the feed when it is. The request carries your LuxTik version and nothing else.	TikTok açıldığında günde birkaç kez GitHub'a daha yeni bir LuxTik çıkıp çıkmadığını sorar ve çıktıysa akışta Güncelle düğmesini gösterir. İstek yalnızca LuxTik sürümünü taşır.
 Look for an update now	Şimdi güncelleme ara
+Looking for a newer version…	Daha yeni bir sürüm aranıyor…
+This is the newest version	Bu en yeni sürüm
+Newest version: %1$s	En yeni sürüm: %1$s
+Check	Denetle
 An update downloads only what changed and always goes straight to the newest LuxTik, however many you skipped.	Güncelleme yalnızca değişeni indirir ve kaç sürüm atlamış olursan ol her zaman doğrudan en yeni LuxTik'e geçer.

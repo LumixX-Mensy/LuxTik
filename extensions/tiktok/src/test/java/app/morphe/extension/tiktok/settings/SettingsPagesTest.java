@@ -55,6 +55,8 @@ public class SettingsPagesTest {
      * page now.
      */
     private static final String[] HOME_LAYOUT = {
+            // LuxTik: what people look for first, over the categories.
+            "Keep a streak going", "Posting",
             "# Privacy", "Privacy", "Region",
             "# Content", "Feed filter", "Feed tabs", "Comments", "Inbox", "Share sheet",
             "# Media and storage", "Playback", "Downloads",
@@ -482,7 +484,7 @@ public class SettingsPagesTest {
             }
             assertEquals(java.util.Arrays.asList(HOME_LAYOUT), layout);
             for (var row : menuRows(home)) {
-                assertTrue(row.getTitle() + " opens a menu of more menus", row.getKey().startsWith("section_")
+                assertTrue(row.getTitle() + " opens a menu of more menus", row.getKey().startsWith("section_") || row.getKey().startsWith("quick_")
                         || "hub_about".equals(row.getKey()) || row.getKey().startsWith("action_")
                         || "hushfeed_suspended".equals(row.getKey()));
             }
@@ -1189,8 +1191,11 @@ public class SettingsPagesTest {
             TextView heading = home.getView().findViewWithTag("hushfeed_page_title");
             assertTextFits(heading);
             assertRootRowsReadable(list);
-            assertTrue("the saving and sharing destinations still need a scroll on a standard phone",
-                    positionOf(list, "section_share") <= list.getLastVisiblePosition());
+            // LuxTik: the rows people look for first sit over the categories.
+            for (String key : new String[]{"quick_streak", "quick_posting", "section_privacy"}) {
+                assertTrue(key + " needs a scroll on a standard phone",
+                        positionOf(list, key) >= 0 && positionOf(list, key) <= list.getLastVisiblePosition());
+            }
             UiCapture.save(home.getView(), "pages/" + theme + "/settings-quiet-index.png", 390, 844);
         }
     }

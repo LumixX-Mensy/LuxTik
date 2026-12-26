@@ -89,7 +89,7 @@ public final class StreakPicker extends Preference implements ImmediateAction {
     public void refreshStickerSummary() {
         if (who != null) return;
         setSummary(Settings.AUTO_STREAK_STICKER.get().isEmpty()
-                ? L10n.t(getContext(), "Choose a saved sticker for your streaks.")
+                ? L10n.t(getContext(), "Send the same saved sticker every time instead of a random one.")
                 : L10n.t(getContext(), "Your sticker replaces the message while sparks are off."));
     }
 
@@ -115,7 +115,7 @@ public final class StreakPicker extends Preference implements ImmediateAction {
         AlertDialog.Builder builder = new AlertDialog.Builder(context)
                 .setTitle(getTitle()).setView(body).setNegativeButton(L10n.t(context, "Cancel"), null);
         if (who != null) builder.setPositiveButton(L10n.t(context, "Done"), null);
-        else builder.setNeutralButton(L10n.t(context, "Use message instead"), (dialog, which) -> saveSticker(account, ""));
+        else builder.setNeutralButton(L10n.t(context, "Don't use one sticker"), (dialog, which) -> saveSticker(account, ""));
         AlertDialog dialog = builder.show();
         SettingsUi.dialogOpened(getKey(), context, dialog);
         SettingsUi.styleStandardAlertDialog(dialog);

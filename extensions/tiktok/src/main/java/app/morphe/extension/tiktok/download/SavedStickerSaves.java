@@ -16,6 +16,7 @@ import app.morphe.extension.shared.diagnostics.HookStatus;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.tiktok.blockauthor.Reflect;
 import app.morphe.extension.tiktok.comment.StickerCreator;
+import app.morphe.extension.tiktok.comment.StickerRecents;
 import app.morphe.extension.tiktok.settings.L10n;
 import app.morphe.extension.tiktok.settings.Settings;
 import app.morphe.extension.tiktok.settings.SettingsStatus;
@@ -58,6 +59,8 @@ public final class SavedStickerSaves {
     static final long PAGE = 200;
     /** Reads before a list that keeps saying it has more is taken as all there is. */
     static final int MAX_PAGES = 50;
+    /** Reads for a random sticker: 400 to pick from is plenty. */
+    private static final int RANDOM_PAGES = 2;
     /**
      * The waits before each look on Saved for a sticker whose add just started, 20 seconds in all:
      * the add goes to the server first and the sticker shows up on Saved once it went through.
@@ -126,6 +129,36 @@ public final class SavedStickerSaves {
             return true;
         });
         return chosen[0];
+    }
+
+    /**
+     * The GIFs this account sent lately and the ones on its Saved list, each once, shuffled: the
+     * ones that move, or the still stickers when none does. What can't be read is left out, so
+     * with no answer from TikTok the recent ones still count.
+     */
+    public static List<Object> randomStickers(Context context) throws InterruptedException {
+        Map<String, Object> moving = new LinkedHashMap<>();
+        Map<String, Object> still = new LinkedHashMap<>();
+        keep(moving, still, StickerRecents.kept(context));
+        try {
+            readPages(reader(), RANDOM_PAGES, page -> {
+                keep(moving, still, page);
+                return true;
+            });
+        } catch (RuntimeException unread) {
+            Logger.printInfo(() -> "Could not read the saved stickers for a streak", unread);
+        }
+        List<Object> all = new ArrayList<>((moving.isEmpty() ? still : moving).values());
+        Collections.shuffle(all);
+        return all;
+    }
+
+    private static void keep(Map<String, Object> moving, Map<String, Object> still, List<?> stickers) {
+        for (Object sticker : stickers) {
+            Item item = item(sticker);
+            if (item == null || item.key.startsWith("url ")) continue;
+            (item.asset.animated ? moving : still).putIfAbsent(item.key, sticker);
+        }
     }
 
     /** Fetch this account's Saved list, without creating gallery files. */

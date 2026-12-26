@@ -8,7 +8,11 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import android.content.Context;
+
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.EarlyApplication;
+import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.tiktok.settings.Settings;
 
 import com.bytedance.applog.priority.PriorityHttpResponse;
@@ -78,11 +82,28 @@ public class DisableTelemetryPatchTest {
         assertEquals(null, DisableTelemetryPatch.orbuBaseUrl(null));
     }
 
+    /** TikTok's first reports are made before the settings context, so the saved file answers for them. */
     @Test
-    public void telemetryStaysEnabledBeforeTheContextIsSet() {
-        Utils.setContext(null);
-        Settings.DISABLE_ANALYTICS.save(true);
-        assertFalse(DisableTelemetryPatch.isTelemetryDisabled());
+    public void theSavedFileAnswersBeforeTheContextIsSet() {
+        assertEquals(Settings.DISABLE_ANALYTICS.key, DisableTelemetryPatch.SWITCH_KEY);
+        Context application = RuntimeEnvironment.getApplication();
+        EarlyApplication.set(application);
+        try {
+            Settings.DISABLE_ANALYTICS.save(true);
+            save(application, true);
+            Utils.setContext(null);
+            assertTrue(DisableTelemetryPatch.isTelemetryDisabled());
+            save(application, false);
+            assertFalse(DisableTelemetryPatch.isTelemetryDisabled());
+        } finally {
+            Utils.setContext(application);
+            EarlyApplication.reset();
+        }
+    }
+
+    private static void save(Context application, boolean on) {
+        application.getSharedPreferences(Setting.PREFERENCES_NAME, Context.MODE_PRIVATE).edit()
+                .putBoolean(DisableTelemetryPatch.SWITCH_KEY, on).commit();
     }
 
     /**

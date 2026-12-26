@@ -782,6 +782,7 @@
       "auto_streak_latest_minute",
       "auto_streak_random_each",
       "auto_streak_interval_hours",
+      "auto_streak_random_sticker",
       "auto_streak_random_emoji",
       "auto_streak_emojis",
       "auto_streak_message",
@@ -1622,6 +1623,12 @@
     "auto_streak_random_emoji": {
       "field": "AUTO_STREAK_RANDOM_EMOJI",
       "key": "auto_streak_random_emoji",
+      "type": "boolean",
+      "default": true
+    },
+    "auto_streak_random_sticker": {
+      "field": "AUTO_STREAK_RANDOM_STICKER",
+      "key": "auto_streak_random_sticker",
       "type": "boolean",
       "default": true
     },

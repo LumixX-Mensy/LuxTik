@@ -21,12 +21,12 @@ internal const val LUXTIK_ICON_PREFIX = "luxtik_icon_"
  * shape and nothing has to be resized on the phone that patches.
  */
 internal enum class LuxTikIcon(val key: String, val label: String) {
+    SIGN("fox-sign", "Fox sign"),
     FLAME("flame", "Flame"),
     DJ("fox-dj", "DJ fox"),
     SPY("fox-spy", "Spy fox"),
     BANDIT("fox-bandit", "Bandit fox"),
     NOTE("fox-note", "Fox tail note"),
-    SIGN("fox-sign", "Fox sign"),
     PLAY("fox-play", "Play button fox"),
     RAPPER("fox-rapper", "Rapper fox"),
     NEON("fox-neon", "Neon fox"),
@@ -36,6 +36,13 @@ internal enum class LuxTikIcon(val key: String, val label: String) {
 
     val foreground get() = "$LUXTIK_ICON_PREFIX${iconId(key)}_foreground"
     val background get() = "$LUXTIK_ICON_PREFIX${iconId(key)}_background"
+
+    /** The one shape Android colors from the wallpaper, for the icons that have one. */
+    val themed get() = when (this) {
+        SIGN -> LUXTIK_FOX_PATH
+        FLAME -> LUXTIK_FLAME_PATH
+        else -> null
+    }
 
     /** The two pictures, by the name of the drawable each one becomes. */
     fun pictures(): Map<String, ByteArray> = listOf("foreground" to foreground, "background" to background)
@@ -58,8 +65,9 @@ internal enum class LuxTikIcon(val key: String, val label: String) {
 internal fun luxTikPictureFile(res: File, drawable: String): File = res.resolve("drawable-nodpi/$drawable.webp")
 
 /**
- * Draws [icon] into TikTok's adaptive icon in place. Only the flame has a themed layer: Android
- * would show any fox as that same flame, and leaving it out keeps the fox that was picked.
+ * Draws [icon] into TikTok's adaptive icon in place. Only the fox sign and the flame have a themed
+ * layer: the other foxes are pictures with no shape of one color, and leaving it out keeps the fox
+ * that was picked.
  */
 internal fun drawLuxTikIcon(document: Document, icon: LuxTikIcon) {
     val root = document.documentElement
@@ -68,11 +76,11 @@ internal fun drawLuxTikIcon(document: Document, icon: LuxTikIcon) {
     fun layer(tag: String): Element = document.createElement(tag).also { root.appendChild(it) }
     layer("background").setAttribute("android:drawable", "@drawable/${icon.background}")
     layer("foreground").setAttribute("android:drawable", "@drawable/${icon.foreground}")
-    if (icon == LuxTikIcon.FLAME) layer("monochrome").appendChild(themedFlame(document))
+    icon.themed?.let { layer("monochrome").appendChild(themedShape(document, it)) }
 }
 
-/** The status bar flame, in the middle 72dp a themed icon shows. */
-private fun themedFlame(document: Document): Element {
+/** A status bar [shape], in the middle 72dp a themed icon shows. */
+private fun themedShape(document: Document, shape: String): Element {
     val vector = document.createElement("vector")
     for ((name, value) in listOf("width" to "108.0dp", "height" to "108.0dp", "viewportWidth" to "44.0", "viewportHeight" to "44.0")) {
         vector.setAttribute("android:$name", value)
@@ -83,7 +91,7 @@ private fun themedFlame(document: Document): Element {
     val path = document.createElement("path")
     path.setAttribute("android:fillColor", GLYPH_FILL)
     path.setAttribute("android:fillType", "evenOdd")
-    path.setAttribute("android:pathData", LUXTIK_FLAME_PATH)
+    path.setAttribute("android:pathData", shape)
     vector.appendChild(group).appendChild(path)
     return vector
 }

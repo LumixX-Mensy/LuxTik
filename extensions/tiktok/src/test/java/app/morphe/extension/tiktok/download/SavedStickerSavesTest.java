@@ -134,6 +134,24 @@ public class SavedStickerSavesTest {
         assertNull(SavedStickerSaves.streakSticker("id 3"));
     }
 
+    @Test public void aRandomStickerComesFromEveryPageAndMovesWhenAnyDoes() throws Exception {
+        Object first = moving(1, STILL);
+        Object second = moving(2, OTHER);
+        SavedStickerSaves.readerForTests = (cursor, count) -> cursor == 0
+                ? new Page(List.of(first, still(3, STILL)), true, 1L)
+                : new Page(List.of(second, first), false, 2L);
+        List<Object> picked = SavedStickerSaves.randomStickers(context);
+        assertEquals("each moving one once", 2, picked.size());
+        assertTrue(picked.contains(first) && picked.contains(second));
+
+        Object only = still(3, STILL);
+        SavedStickerSaves.readerForTests = (cursor, count) -> new Page(List.of(only), false, 1L);
+        assertEquals(List.of(only), SavedStickerSaves.randomStickers(context));
+
+        SavedStickerSaves.readerForTests = (cursor, count) -> { throw new IllegalStateException("offline"); };
+        assertTrue("no answer is no sticker, not a crash", SavedStickerSaves.randomStickers(context).isEmpty());
+    }
+
     private static StickerItemFake still(long id, String url) {
         return sticker(id, StickerGallerySaver.TYPE_STATIC, "png", url);
     }

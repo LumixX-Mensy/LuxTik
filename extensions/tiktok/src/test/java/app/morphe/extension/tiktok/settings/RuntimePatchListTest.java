@@ -137,7 +137,7 @@ public class RuntimePatchListTest {
                                 || source.startsWith(RELEASE_THEN_END, call.end())));
             }
         }
-        assertEquals(new TreeSet<>(Arrays.asList("accentColor", "changeAppName", "customLauncherIcon", "trustUserCertificates",
+        assertEquals(new TreeSet<>(Arrays.asList("accentColor", "changeAppName", "customLauncherIcon", "readySetup", "trustUserCertificates",
                 "voiceToolsDebloat")), applied);
     }
 
@@ -203,7 +203,7 @@ public class RuntimePatchListTest {
         }
         assertEquals(new TreeSet<>(Arrays.asList("enableCommentPublishDiagnostics", "enableCommentSendFix",
                 "enableFeatureGateLab", "enableFollowDiagnostics", "enableGoogleLoginFix",
-                "enableHideCaptionExtras", "enableHideTikTokStickerSets", "enableInstallBesideTikTok", "enableLiteDarkMode", "enableNetworkRequestReport", "enableNoLoginRequirement", "enableNoScreenCaptureDetection",
+                "enableHideCaptionExtras", "enableHideTikTokStickerSets", "enableInstallBesideTikTok", "enableLiteDarkMode", "enableNetworkRequestReport", "enableNoLoginRequirement", "enableNoScreenCaptureDetection", "enableNoTrackers",
                 "enableOppoPushFix", "enableRepostDiagnostics", "enableRiskControlCaptcha", "enableRunBesideStoreApp",
                 "enableSavedStickers", "enableSettings", "enableSpotifyLoginFix", "enableStickerCreator",
                 "enableStickerRecents", "enableTabletRotation")), registered);

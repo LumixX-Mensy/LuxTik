@@ -3435,7 +3435,7 @@ Moves Animated text's colors along the view counts on profile grids.,让“动�
 Hide Popular LIVE on the search page,在搜索页面上隐藏热门 LIVE
 Hide the Popular LIVE list of accounts streaming now on TikTok's search page before you type. Your search history stays.,在 TikTok 的搜索页面上键入内容之前，隐藏正在直播的账号组成的“热门 LIVE”列表。你的搜索历史记录会保留.
 About your TikTok account,关于你的 TikTok 账号
-"TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using LuxTik. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe.",TikTok 的条款不允许使用像这样修改过的应用版本，但到目前为止，还没有人报告过账号因使用 LuxTik 而被封禁。标有红色 ! 的开关会改变应用告诉 ByteDance（TikTok 背后的公司）的内容，因此它能看出这些开关已打开。如果你想稳妥一些，请保持关闭.
+"TikTok's terms don't allow changed versions of its app like this one, and nobody can promise how TikTok treats an account that uses LuxTik. Ads, usage reports and tracking are off from the start. TikTok can see when a switch with a red ! is on, so turn those off if you'd rather play it safe.",TikTok 的条款不允许使用像这样修改过的应用版本，也没有人能保证 TikTok 会如何对待使用 LuxTik 的账号。广告、使用情况报告和跟踪从一开始就是关闭的。标有红色 ! 的开关打开时，TikTok 能看出来，如果你想稳妥一些，请关闭它们.
 TikTok can see this.,TikTok 能看到这一点.
 Content,内容
 Media and storage,媒体和存储
@@ -3858,9 +3858,7 @@ Glass feed tabs,信息流玻璃标签栏
 Choose streak friends,选择续火花的好友
 "Pick from your message contacts, recent chats first.",从消息联系人中选择，最近的聊天排在前面.
 Saved sticker,已收藏的贴纸
-Choose a saved sticker for your streaks.,选择一张已收藏的贴纸来续火花.
 Your sticker replaces the message while sparks are off.,关闭发送火花后，将用贴纸代替消息.
-Use message instead,改用消息
 Open your Inbox first,请先打开收件箱
 Couldn't load the list. Try again.,无法加载列表。请重试.
 Sticker %1$d,贴纸 %1$d
@@ -4142,6 +4140,10 @@ A new message goes out every time this many hours pass. Set it to 0 for one mess
 Once a day,每天一次
 Send a random emoji,发送随机表情
 "Each message is one of your emojis, picked at random. Turn it off to send the text in Message.",每条消息都是从你的表情中随机选出的一个。关闭后将发送“消息”中的文字.
+Send a random GIF,发送随机动图
+"Each message is a GIF or sticker picked at random from the ones you sent lately and the ones you saved. If you have none, your emoji or message goes instead.",每条消息都是从你最近发送和已保存的动图或贴纸中随机选出的一个。如果没有，则改发你的表情或消息.
+Send the same saved sticker every time instead of a random one.,每次发送同一个已保存的贴纸，而不是随机的.
+Don't use one sticker,不固定使用一个贴纸
 My emojis,我的表情
 Another emoji,其他表情
 Pick at least one emoji,请至少选择一个表情
@@ -4196,4 +4198,8 @@ You have the latest LuxTik,你的 LuxTik 已是最新版本
 The button on the feed shows progress,信息流上的按钮会显示进度
 "A few times a day when TikTok opens, ask GitHub if a newer LuxTik is out and show an Update button on the feed when it is. The request carries your LuxTik version and nothing else.",打开 TikTok 时，每天几次向 GitHub 询问是否有新的 LuxTik，如果有，就在信息流上显示“更新”按钮。请求只包含你的 LuxTik 版本.
 Look for an update now,立即检查更新
+Looking for a newer version…,正在查找新版本…
+This is the newest version,已是最新版本
+Newest version: %1$s,最新版本：%1$s
+Check,检查
 "An update downloads only what changed and always goes straight to the newest LuxTik, however many you skipped.",更新只下载有变化的部分，无论跳过了多少个版本，都会直接升级到最新的 LuxTik.

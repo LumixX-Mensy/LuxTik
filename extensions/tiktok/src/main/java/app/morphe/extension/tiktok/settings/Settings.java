@@ -747,6 +747,12 @@ public class Settings extends BaseSettings {
      */
     public static final IntegerSetting AUTO_STREAK_INTERVAL = new IntegerSetting(
             "auto_streak_interval_hours", 22, false, Setting.parent(AUTO_STREAK)).withRange(0, 23);
+    /**
+     * LuxTik: sends a GIF or sticker picked at random from the recent and saved ones. With none,
+     * or after a try that failed, the emoji or message goes, so the streak is kept either way.
+     */
+    public static final BooleanSetting AUTO_STREAK_RANDOM_STICKER = new BooleanSetting(
+            "auto_streak_random_sticker", TRUE, false, Setting.parent(AUTO_STREAK));
     /** LuxTik: sends one of {@link #AUTO_STREAK_EMOJIS}, picked at random each time, as the message. */
     public static final BooleanSetting AUTO_STREAK_RANDOM_EMOJI = new BooleanSetting(
             "auto_streak_random_emoji", TRUE, false, Setting.parent(AUTO_STREAK));

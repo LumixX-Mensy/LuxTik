@@ -4158,7 +4158,7 @@ Hide the Popular LIVE list of accounts streaming now on TikTok's search page bef
 # context: Settings main page, the title of the notice card at the top about what using LuxTik means for your TikTok account. Got it under it hides the card for good. The About row that shows the card again has the same title
 About your TikTok account	عن حسابك على TikTok
 # context: Body of that notice card. ByteDance is TikTok's parent company. The red ! is the red exclamation mark drawn beside the switches TikTok can see
-TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using LuxTik. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe.	لا تسمح شروط TikTok بالنسخ المعدّلة من تطبيقه مثل هذه النسخة، لكن حتى الآن لم يُبلغ أحد عن حظر حساب بسبب استخدام LuxTik. المفاتيح التي عليها علامة ! حمراء تغيّر ما يخبر به التطبيق ByteDance، الشركة المالكة لـ TikTok، لذا يمكنها أن ترى متى تكون مفعّلة. اتركها متوقفة إذا كنت تفضّل الحذر.
+TikTok's terms don't allow changed versions of its app like this one, and nobody can promise how TikTok treats an account that uses LuxTik. Ads, usage reports and tracking are off from the start. TikTok can see when a switch with a red ! is on, so turn those off if you'd rather play it safe.	لا تسمح شروط TikTok بالنسخ المعدّلة من تطبيقه مثل هذه النسخة، ولا يمكن لأحد أن يعد بكيفية تعامل TikTok مع حساب يستخدم LuxTik. الإعلانات وتقارير الاستخدام والتتبّع متوقفة منذ البداية. يستطيع TikTok أن يرى متى يكون مفتاح عليه علامة ! حمراء مفعّلاً، لذا أوقف هذه المفاتيح إذا كنت تفضّل الحذر.
 # context: Line under a switch marked with the red exclamation mark, also shown in the popup the mark opens
 TikTok can see this.	يستطيع TikTok رؤية هذا.
 # context: Settings main page, a group label over the Feed filter, Feed navigation, Comments, Inbox and Share tiles
@@ -4725,9 +4725,7 @@ Show glass behind Following, For You and the other tabs at the top of the feed.	
 Choose streak friends	اختيار أصدقاء السلسلة
 Pick from your message contacts, recent chats first.	اختر من جهات اتصال الرسائل، مع عرض أحدث المحادثات أولًا.
 Saved sticker	ملصق محفوظ
-Choose a saved sticker for your streaks.	اختر ملصقًا محفوظًا لسلاسل المحادثات.
 Your sticker replaces the message while sparks are off.	يحل الملصق محل الرسالة عند إيقاف الشرارات.
-Use message instead	استخدام الرسالة بدلًا منه
 Open your Inbox first	افتح صندوق الوارد أولًا
 Couldn't load the list. Try again.	تعذر تحميل القائمة. حاول مرة أخرى.
 Sticker %1$d	الملصق %1$d
@@ -5068,6 +5066,10 @@ A new message goes out every time this many hours pass. Set it to 0 for one mess
 Once a day	مرة في اليوم
 Send a random emoji	إرسال رمز تعبيري عشوائي
 Each message is one of your emojis, picked at random. Turn it off to send the text in Message.	كل رسالة هي أحد رموزك التعبيرية، يُختار عشوائيا. أوقفه لإرسال النص الموجود في الرسالة.
+Send a random GIF	إرسال صورة GIF عشوائية
+Each message is a GIF or sticker picked at random from the ones you sent lately and the ones you saved. If you have none, your emoji or message goes instead.	كل رسالة هي صورة GIF أو ملصق يُختار عشوائيًا مما أرسلته مؤخرًا وما حفظته. إن لم يكن لديك أي منها، يُرسل الإيموجي أو الرسالة بدلًا منه.
+Send the same saved sticker every time instead of a random one.	أرسل الملصق المحفوظ نفسه في كل مرة بدلًا من ملصق عشوائي.
+Don't use one sticker	عدم استخدام ملصق واحد
 My emojis	رموزي التعبيرية
 Another emoji	رمز تعبيري آخر
 Pick at least one emoji	اختر رمزا تعبيريا واحدا على الأقل
@@ -5126,4 +5128,8 @@ Update downloads only what changed, %1$s MB, and installs it. Your account and s
 The button on the feed shows progress	يعرض الزر في الخلاصة مدى التقدم
 A few times a day when TikTok opens, ask GitHub if a newer LuxTik is out and show an Update button on the feed when it is. The request carries your LuxTik version and nothing else.	عدة مرات في اليوم عند فتح TikTok، يسأل GitHub عن صدور LuxTik أحدث ويعرض زر التحديث في الخلاصة عند توفره. يحمل الطلب إصدار LuxTik لديك ولا شيء غيره.
 Look for an update now	البحث عن تحديث الآن
+Looking for a newer version…	جارٍ البحث عن إصدار أحدث…
+This is the newest version	هذا أحدث إصدار
+Newest version: %1$s	أحدث إصدار: %1$s
+Check	تحقّق
 An update downloads only what changed and always goes straight to the newest LuxTik, however many you skipped.	يُنزّل التحديث ما تغيّر فقط وينتقل دائمًا مباشرة إلى أحدث LuxTik مهما كان عدد الإصدارات التي فاتتك.

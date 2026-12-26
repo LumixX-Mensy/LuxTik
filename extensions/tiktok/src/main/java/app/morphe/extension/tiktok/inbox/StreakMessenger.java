@@ -515,6 +515,11 @@ final class StreakMessenger {
     interface SavedSticker {
         Object find(String key) throws InterruptedException;
         boolean send(String conversation, Object sticker, Listener listener);
+
+        /** The stickers a random one is picked from. */
+        default java.util.List<Object> all() {
+            return java.util.Collections.emptyList();
+        }
     }
 
     static volatile SavedSticker stickerForTests;
@@ -523,6 +528,13 @@ final class StreakMessenger {
         SavedSticker fake = stickerForTests;
         return fake != null ? fake.find(key)
                 : app.morphe.extension.tiktok.download.SavedStickerSaves.streakSticker(key);
+    }
+
+    /** The account's recent and saved stickers in a random order, or none. On a worker. */
+    static java.util.List<Object> stickers(Context context) throws InterruptedException {
+        SavedSticker fake = stickerForTests;
+        return fake != null ? fake.all()
+                : app.morphe.extension.tiktok.download.SavedStickerSaves.randomStickers(context);
     }
 
     /** Sticker and spark use the same IM send listener. A queued sticker isn't a confirmed send. */

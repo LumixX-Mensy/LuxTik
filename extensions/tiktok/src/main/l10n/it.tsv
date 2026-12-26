@@ -3871,7 +3871,7 @@ Hide the Popular LIVE list of accounts streaming now on TikTok's search page bef
 # context: Settings main page, the title of the notice card at the top about what using LuxTik means for your TikTok account. Got it under it hides the card for good. The About row that shows the card again has the same title
 About your TikTok account	Il tuo account TikTok
 # context: Body of that notice card. ByteDance is TikTok's parent company. The red ! is the red exclamation mark drawn beside the switches TikTok can see
-TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using LuxTik. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe.	I termini di TikTok non consentono versioni modificate della sua app come questa, ma finora nessuno ha segnalato un account bannato per aver usato LuxTik. Gli interruttori con un ! rosso cambiano ciò che l'app comunica a ByteDance, l'azienda dietro TikTok, quindi può vedere quando sono attivi. Lasciali disattivati se preferisci andare sul sicuro.
+TikTok's terms don't allow changed versions of its app like this one, and nobody can promise how TikTok treats an account that uses LuxTik. Ads, usage reports and tracking are off from the start. TikTok can see when a switch with a red ! is on, so turn those off if you'd rather play it safe.	I termini di TikTok non consentono versioni modificate della sua app come questa, e nessuno può promettere come TikTok tratterà un account che usa LuxTik. Annunci, rapporti sull'uso e tracciamento sono disattivati fin dall'inizio. TikTok può vedere quando un interruttore con un ! rosso è attivo, quindi disattivali se preferisci andare sul sicuro.
 # context: Line under a switch marked with the red exclamation mark, also shown in the popup the mark opens
 TikTok can see this.	TikTok può vederlo.
 # context: Settings main page, a group label over the Feed filter, Feed navigation, Comments, Inbox and Share tiles
@@ -4438,9 +4438,7 @@ Show glass behind Following, For You and the other tabs at the top of the feed.	
 Choose streak friends	Scegli gli amici per la serie
 Pick from your message contacts, recent chats first.	Scegli tra i contatti dei messaggi. Le chat recenti sono in cima.
 Saved sticker	Sticker salvato
-Choose a saved sticker for your streaks.	Scegli uno sticker salvato per le tue serie.
 Your sticker replaces the message while sparks are off.	Lo sticker sostituisce il messaggio quando le scintille sono disattivate.
-Use message instead	Usa il messaggio
 Open your Inbox first	Apri prima la posta in arrivo
 Couldn't load the list. Try again.	Lista non caricata. Riprova.
 Sticker %1$d	Adesivo %1$d
@@ -4781,6 +4779,10 @@ A new message goes out every time this many hours pass. Set it to 0 for one mess
 Once a day	Una volta al giorno
 Send a random emoji	Invia un'emoji a caso
 Each message is one of your emojis, picked at random. Turn it off to send the text in Message.	Ogni messaggio è una delle tue emoji, scelta a caso. Disattivalo per inviare il testo di Messaggio.
+Send a random GIF	Invia una GIF casuale
+Each message is a GIF or sticker picked at random from the ones you sent lately and the ones you saved. If you have none, your emoji or message goes instead.	Ogni messaggio è una GIF o uno sticker scelto a caso tra quelli inviati di recente e quelli salvati. Se non ne hai, parte la tua emoji o il tuo messaggio.
+Send the same saved sticker every time instead of a random one.	Invia ogni volta lo stesso sticker salvato invece di uno casuale.
+Don't use one sticker	Non usare un solo sticker
 My emojis	Le mie emoji
 Another emoji	Un'altra emoji
 Pick at least one emoji	Scegli almeno un'emoji
@@ -4835,4 +4837,8 @@ Update downloads only what changed, %1$s MB, and installs it. Your account and s
 The button on the feed shows progress	Il pulsante nel feed mostra l'avanzamento
 A few times a day when TikTok opens, ask GitHub if a newer LuxTik is out and show an Update button on the feed when it is. The request carries your LuxTik version and nothing else.	Qualche volta al giorno, all'apertura di TikTok, chiede a GitHub se c'è un LuxTik più nuovo e, se c'è, mostra il pulsante Aggiorna nel feed. La richiesta contiene solo la tua versione di LuxTik.
 Look for an update now	Cerca un aggiornamento ora
+Looking for a newer version…	Ricerca di una versione più recente…
+This is the newest version	Questa è la versione più recente
+Newest version: %1$s	Versione più recente: %1$s
+Check	Controlla
 An update downloads only what changed and always goes straight to the newest LuxTik, however many you skipped.	Un aggiornamento scarica solo ciò che è cambiato e porta sempre direttamente al LuxTik più nuovo, per quanti tu ne abbia saltati.

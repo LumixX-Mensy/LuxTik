@@ -71,6 +71,13 @@ public final class SettingsMenuPreference extends PreferenceGroup {
     private int tileColor;
     /** Whether a tap opens the row's own page rather than folding it open in place. */
     private boolean opensPage;
+    /** What the row says under its name, read each time it's drawn, or null for the name alone. */
+    private Status status;
+
+    /** What a row says under its name right now, or null for nothing. */
+    interface Status {
+        String line();
+    }
     /** Drawn as the head of its own open page: the large tile and the name, centred. */
     private boolean hero;
 
@@ -128,6 +135,11 @@ public final class SettingsMenuPreference extends PreferenceGroup {
     /** The category colour, which its page's rows tint their icons with. */
     public int pageColor() {
         return tileColor;
+    }
+
+    /** Says how things stand under the name, on a row that has a tile too. */
+    void setStatus(Status status) {
+        this.status = status;
     }
 
     /** The row's glyph, which the grid's tile for it wears too. */
@@ -291,7 +303,13 @@ public final class SettingsMenuPreference extends PreferenceGroup {
         bindExpansionAccessibility(view);
         // A category's row on the main page is its tile and its name, as in every Hush package.
         TextView summary = view.findViewById(android.R.id.summary);
-        if (summary != null && tileColor != 0) summary.setVisibility(View.GONE);
+        String line = status == null ? null : status.line();
+        if (summary != null && line != null) {
+            summary.setText(line);
+            summary.setVisibility(View.VISIBLE);
+        } else if (summary != null && tileColor != 0) {
+            summary.setVisibility(View.GONE);
+        }
     }
 
     /**

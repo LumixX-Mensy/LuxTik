@@ -5,6 +5,7 @@
 package app.morphe.extension.tiktok.settings;
 
 import android.app.Activity;
+import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -143,24 +144,26 @@ public final class UpdateButton {
 
     /** How far the update is, on the button. From any thread. */
     static void refresh() {
+        UpdateStatus.changed();
         Utils.runOnMainThread(() -> {
             TextView view = button.get();
             UpdateOffer now = offer;
             if (view == null || now == null) return;
-            String words;
-            switch (UpdateInstaller.stage()) {
-                case DOWNLOADING:
-                    words = L10n.f(view.getContext(), "Downloading · %1$s%%", UpdateInstaller.percent());
-                    break;
-                case INSTALLING:
-                    words = L10n.t(view.getContext(), "Installing…");
-                    break;
-                default:
-                    words = L10n.f(view.getContext(), "Update · %1$s MB", now.megabytes());
-                    break;
-            }
+            String words = words(view.getContext(), now);
             if (!words.contentEquals(view.getText())) view.setText(words);
         });
+    }
+
+    /** What a button for {@code waiting} says: its size, or how far it is. */
+    static String words(Context context, UpdateOffer waiting) {
+        switch (UpdateInstaller.stage()) {
+            case DOWNLOADING:
+                return L10n.f(context, "Downloading · %1$s%%", UpdateInstaller.percent());
+            case INSTALLING:
+                return L10n.t(context, "Installing…");
+            default:
+                return L10n.f(context, "Update · %1$s MB", waiting.megabytes());
+        }
     }
 
     /** Only over the feed itself, and never over comments, a cleared screen or the time limit. */

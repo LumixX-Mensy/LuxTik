@@ -3437,7 +3437,7 @@ Moves Animated text's colors along the view counts on profile grids.,Menggerakka
 Hide Popular LIVE on the search page,Sembunyikan LIVE Populer di halaman pencarian
 Hide the Popular LIVE list of accounts streaming now on TikTok's search page before you type. Your search history stays.,Sembunyikan daftar LIVE Populer berisi akun yang sedang siaran di halaman pencarian TikTok sebelum mengetik. Riwayat pencarian tetap ada.
 About your TikTok account,Tentang akun TikTok-mu
-"TikTok's terms don't allow changed versions of its app like this one, but so far nobody has reported an account banned for using LuxTik. Switches with a red ! change what the app tells ByteDance, the company behind TikTok, so it can see when they're on. Leave those off if you'd rather play it safe.","Ketentuan TikTok tidak mengizinkan versi aplikasinya yang diubah seperti ini, tapi sejauh ini belum ada yang melaporkan akun diblokir karena memakai LuxTik. Sakelar bertanda ! merah mengubah apa yang dikirim aplikasi ke ByteDance, perusahaan di balik TikTok, jadi mereka bisa melihat saat sakelar itu aktif. Biarkan mati kalau kamu ingin main aman."
+"TikTok's terms don't allow changed versions of its app like this one, and nobody can promise how TikTok treats an account that uses LuxTik. Ads, usage reports and tracking are off from the start. TikTok can see when a switch with a red ! is on, so turn those off if you'd rather play it safe.","Ketentuan TikTok tidak mengizinkan versi aplikasinya yang diubah seperti ini, dan tidak ada yang bisa menjanjikan bagaimana TikTok memperlakukan akun yang memakai LuxTik. Iklan, laporan penggunaan, dan pelacakan mati sejak awal. TikTok bisa melihat saat sakelar bertanda ! merah aktif, jadi matikan kalau kamu ingin main aman."
 TikTok can see this.,TikTok bisa melihat ini.
 Content,Konten
 Media and storage,Media dan penyimpanan
@@ -3860,9 +3860,7 @@ Glass feed tabs,Tab beranda kaca
 Choose streak friends,Pilih teman untuk streak
 "Pick from your message contacts, recent chats first.",Pilih dari kontak pesanmu. Obrolan terbaru muncul lebih dulu.
 Saved sticker,Stiker tersimpan
-Choose a saved sticker for your streaks.,Pilih stiker tersimpan untuk streak kamu.
 Your sticker replaces the message while sparks are off.,Stiker menggantikan pesan saat percikan dinonaktifkan.
-Use message instead,Gunakan pesan saja
 Open your Inbox first,Buka Kotak Masuk dulu
 Couldn't load the list. Try again.,Daftar gagal dimuat. Coba lagi.
 Sticker %1$d,Stiker %1$d
@@ -4144,6 +4142,10 @@ A new message goes out every time this many hours pass. Set it to 0 for one mess
 Once a day,Sekali sehari
 Send a random emoji,Kirim emoji acak
 "Each message is one of your emojis, picked at random. Turn it off to send the text in Message.","Setiap pesan adalah salah satu emoji Anda, dipilih secara acak. Matikan untuk mengirim teks di Pesan."
+Send a random GIF,Kirim GIF acak
+"Each message is a GIF or sticker picked at random from the ones you sent lately and the ones you saved. If you have none, your emoji or message goes instead.","Setiap pesan adalah GIF atau stiker yang dipilih acak dari yang baru kamu kirim dan yang kamu simpan. Jika tidak ada, emoji atau pesanmu yang dikirim."
+Send the same saved sticker every time instead of a random one.,"Kirim stiker tersimpan yang sama setiap kali, bukan yang acak."
+Don't use one sticker,Jangan pakai satu stiker
 My emojis,Emoji saya
 Another emoji,Emoji lain
 Pick at least one emoji,Pilih setidaknya satu emoji
@@ -4198,4 +4200,8 @@ You have the latest LuxTik,Kamu memiliki LuxTik terbaru
 The button on the feed shows progress,Tombol di feed menunjukkan kemajuan
 "A few times a day when TikTok opens, ask GitHub if a newer LuxTik is out and show an Update button on the feed when it is. The request carries your LuxTik version and nothing else.","Beberapa kali sehari saat TikTok dibuka, tanyakan ke GitHub apakah ada LuxTik yang lebih baru dan tampilkan tombol Perbarui di feed jika ada. Permintaan hanya membawa versi LuxTik-mu."
 Look for an update now,Cari pembaruan sekarang
+Looking for a newer version…,Mencari versi yang lebih baru…
+This is the newest version,Ini versi terbaru
+Newest version: %1$s,Versi terbaru: %1$s
+Check,Periksa
 "An update downloads only what changed and always goes straight to the newest LuxTik, however many you skipped.","Pembaruan hanya mengunduh yang berubah dan selalu langsung ke LuxTik terbaru, berapa pun versi yang kamu lewati."
