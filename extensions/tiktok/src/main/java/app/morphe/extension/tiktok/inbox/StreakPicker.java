@@ -18,6 +18,7 @@ import android.view.ViewGroup;
 import android.widget.AbsListView;
 import android.widget.BaseAdapter;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.GridView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -99,7 +100,8 @@ public final class StreakPicker extends Preference implements ImmediateAction {
         return bitmap != null && !bitmap.isRecycled();
     }
 
-    private void open() {
+    /** Also from the streak page's Add someone. */
+    public void open() {
         Context context = getContext();
         if (SettingsUi.dialogOpen(getKey(), context)) return;
         String account = SignedInUser.id();
@@ -171,13 +173,9 @@ public final class StreakPicker extends Preference implements ImmediateAction {
             @Override public View getView(int index, View recycled, ViewGroup parent) {
                 StreakContacts.Friend friend = shown.get(index);
                 boolean picked = selected.contains(friend.handle);
-                TextView cell = recycled instanceof TextView ? (TextView) recycled : new TextView(context);
-                cell.setText((picked ? "✓ " : "") + friend.name + "\n@" + friend.handle);
-                cell.setMaxLines(3);
-                cell.setGravity(Gravity.CENTER);
-                cell.setTextSize(13);
-                cell.setTextColor(SettingsUi.textPrimary());
-                return tile(cell, picked);
+                FriendCell cell = recycled instanceof FriendCell ? (FriendCell) recycled : new FriendCell(context);
+                cell.bind(friend, picked);
+                return cell;
             }
         };
         grid.setAdapter(adapter);
@@ -267,6 +265,73 @@ public final class StreakPicker extends Preference implements ImmediateAction {
             saveSticker(account, saved.get(position).key);
             dialog.dismiss();
         });
+    }
+
+    /** LuxTik: somebody to pick: their picture with a ring and a check once picked, and their name under it. */
+    private static final class FriendCell extends LinearLayout {
+        private static final int PHOTO_DP = 60;
+        private static final int RING_DP = 3;
+        private final FriendPhoto photo;
+        private final FrameLayout ring;
+        private final TextView check;
+        private final TextView name;
+        private final TextView handle;
+
+        FriendCell(Context context) {
+            super(context);
+            setOrientation(VERTICAL);
+            setGravity(Gravity.CENTER_HORIZONTAL);
+            setPadding(dp(context, 4), dp(context, 8), dp(context, 4), dp(context, 8));
+            ring = new FrameLayout(context);
+            photo = new FriendPhoto(context, PHOTO_DP);
+            int gap = dp(context, RING_DP + 2);
+            FrameLayout.LayoutParams inside = new FrameLayout.LayoutParams(dp(context, PHOTO_DP), dp(context, PHOTO_DP));
+            inside.setMargins(gap, gap, gap, gap);
+            ring.addView(photo, inside);
+            check = new TextView(context);
+            check.setText("✓");
+            check.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 13);
+            check.setTextColor(SettingsUi.onAccentOn(SettingsUi.isDarkMode()));
+            check.setGravity(Gravity.CENTER);
+            check.setIncludeFontPadding(false);
+            GradientDrawable badge = new GradientDrawable();
+            badge.setShape(GradientDrawable.OVAL);
+            badge.setColor(SettingsUi.accent());
+            check.setBackground(badge);
+            ring.addView(check, new FrameLayout.LayoutParams(dp(context, 22), dp(context, 22), Gravity.BOTTOM | Gravity.END));
+            addView(ring, new LayoutParams(-2, -2));
+            name = line(context, 13, SettingsUi.textPrimary());
+            handle = line(context, 11, SettingsUi.textSecondary());
+            setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
+        }
+
+        private TextView line(Context context, int size, int color) {
+            TextView line = new TextView(context);
+            line.setTextSize(size);
+            line.setTextColor(color);
+            line.setGravity(Gravity.CENTER);
+            line.setSingleLine(true);
+            line.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            addView(line, new LayoutParams(-1, -2));
+            return line;
+        }
+
+        void bind(StreakContacts.Friend friend, boolean picked) {
+            photo.picture(friend.name, friend.photo);
+            name.setText(friend.name);
+            String at = "@" + friend.handle;
+            handle.setText(at);
+            check.setVisibility(picked ? VISIBLE : GONE);
+            GradientDrawable circle = null;
+            if (picked) {
+                circle = new GradientDrawable();
+                circle.setShape(GradientDrawable.OVAL);
+                circle.setStroke(dp(getContext(), RING_DP), SettingsUi.accent());
+            }
+            ring.setBackground(circle);
+            setSelected(picked);
+            setContentDescription(L10n.f(getContext(), "%1$s, %2$s", friend.name, at));
+        }
     }
 
     private GridView grid(LinearLayout body) {

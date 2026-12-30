@@ -9,6 +9,10 @@ import android.database.Cursor;
 import android.database.DatabaseErrorHandler;
 import android.database.sqlite.SQLiteDatabase;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.io.File;
 
 import app.morphe.extension.shared.Logger;
@@ -32,6 +36,34 @@ public final class ImContacts {
     public static SQLiteDatabase openReadOnly(File file) {
         return SQLiteDatabase.openDatabase(file.getPath(), null,
                 SQLiteDatabase.OPEN_READONLY | SQLiteDatabase.NO_LOCALIZED_COLLATORS, KEEP_FILE);
+    }
+
+    /**
+     * LuxTik: the two columns with a person's profile picture, the larger first, or two empty ones
+     * on a TikTok that keeps no pictures here.
+     */
+    static String photoColumns(SQLiteDatabase db) {
+        try (Cursor none = db.rawQuery("SELECT * FROM IM_USER_BASE_INFO LIMIT 0", null)) {
+            return none.getColumnIndex("AVATAR_MEDIUM") >= 0 && none.getColumnIndex("AVATAR_THUMB") >= 0
+                    ? "AVATAR_MEDIUM, AVATAR_THUMB" : "NULL, NULL";
+        }
+    }
+
+    /** LuxTik: the picture's address out of the {@link #photoColumns} at {@code column}, or null. */
+    static String photo(Cursor row, int column) {
+        for (int index = column; index < column + 2; index++) {
+            if (row.isNull(index)) continue;
+            try {
+                JSONArray addresses = new JSONObject(row.getString(index)).optJSONArray("url_list");
+                for (int each = 0; addresses != null && each < addresses.length(); each++) {
+                    String address = addresses.optString(each);
+                    if (address.startsWith("https://")) return address;
+                }
+            } catch (JSONException unreadable) {
+                // The next column, or the first letter of the name.
+            }
+        }
+        return null;
     }
 
     /** What {@code account}'s chats call the person with this id, or null when that isn't known. */

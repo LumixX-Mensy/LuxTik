@@ -53,8 +53,8 @@ final class SettingsSimpleView {
 
         if (SettingsStatus.autoStreakEnabled) {
             group("Streaks");
-            opens("simple_streak", "Keep a streak going", Icon.INBOX, CategoryTiles.ORANGE,
-                    Section.INBOX, Settings.AUTO_STREAK.key).setStatus(() -> streakLine(context));
+            opens("simple_streak", "Keep a streak going", Icon.STREAK, CategoryTiles.ORANGE,
+                    Section.STREAK, Settings.AUTO_STREAK.key).setStatus(() -> streakLine(context));
         }
         if (SettingsStatus.cameraQualityEnabled || SettingsStatus.hdUploadEnabled) {
             group("Filming and posting");
@@ -102,6 +102,10 @@ final class SettingsSimpleView {
             fragment.selectSection(Section.LOOK);
             return true;
         }).setStatus(() -> L10n.t(context, "Theme, accent color and language"));
+        row("simple_channel", "Telegram channel", Icon.NEWS, CategoryTiles.CYAN, tapped -> {
+            LuxChannel.ask(fragment.getActivity());
+            return true;
+        }).setStatus(() -> L10n.t(context, "New versions, and a link for your friends"));
         row(ALL_KEY, "All settings", Icon.LIST, CategoryTiles.GREY, tapped -> {
             show(false);
             return true;

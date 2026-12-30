@@ -103,6 +103,8 @@ class ExtensionHostsTest {
             "github.com", "api.github.com", "ko-fi.com", "gitlab.com", "www.gnu.org", "www.tiktok.com",
             "music.youtube.com", "git.iem.at", "central.sonatype.com", "www.apache.org",
             "accounts.spotify.com", "amp.shazam.com", "localhost", "openfontlicense.org",
+            // The Telegram channel the settings open on a tap.
+            "t.me",
             // The source link for Kveld's patches in the licence notice (1f5ac77cb).
             "codeberg.org",
             // TikTok's help page for banned accounts, which the settings' suspended account row opens on a tap.

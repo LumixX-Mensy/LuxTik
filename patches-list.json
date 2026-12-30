@@ -1,5 +1,5 @@
 {
-  "version": "v1.0.3",
+  "version": "v1.0.4",
   "appNames": {
     "com.zhiliaoapp.musically": "TikTok",
     "com.zhiliaoapp.musically.go": "TikTok Lite"
@@ -9757,6 +9757,24 @@
         {
           "key": "auto_streak_everyone",
           "title": "Default: auto streak everyone",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "auto_streak_skip",
+          "title": "Default: auto streak skip",
+          "description": null,
+          "required": false,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
+        },
+        {
+          "key": "auto_streak_restore_notice",
+          "title": "Default: auto streak restore notice",
           "description": null,
           "required": false,
           "type": "kotlin.Boolean",

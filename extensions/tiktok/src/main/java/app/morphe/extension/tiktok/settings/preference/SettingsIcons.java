@@ -61,11 +61,29 @@ final class SettingsIcons {
      */
     static String forKey(@Nullable String key, String fallback) {
         if (key == null) return fallback;
+        String own = forStreak(key);
+        if (own != null) return own;
         List<String> words = Arrays.asList(key.toLowerCase(Locale.ROOT).split("_"));
         for (String[] rule : BY_WORD) {
             for (int i = 1; i < rule.length; i++) if (words.contains(rule[i])) return rule[0];
         }
         return fallback;
+    }
+
+    /** LuxTik: the streak page's rows. Every key there has the word streak in it, which says nothing. */
+    @Nullable
+    private static String forStreak(String key) {
+        switch (key) {
+            case "auto_streak_random_sticker": return GIF;
+            case "auto_streak_random_emoji": case "auto_streak_emojis": case "auto_streak_built_in": return SMILE;
+            case "auto_streak_restore_notice": return NOTIFICATIONS;
+            case "auto_streak_everyone": case "auto_streak_recipient": return PERSON;
+            case "auto_streak_mix": return WRITING;
+            case "auto_streak_spark": return FLAME;
+            case "action_more_streak": return SETTINGS;
+            case "action_streak_tasks": return FLAME;
+            default: return null;
+        }
     }
 
     /**
@@ -84,6 +102,7 @@ final class SettingsIcons {
             case PLAYBACK: return PLAYBACK;
             case SCREEN_TIME: return UPDATES;
             case INBOX: return CHATS;
+            case STREAK: return FLAME;
             case SHARE: return NETWORK;
             case REGION: return PLACE;
             case PRIVACY: return PRIVACY;
@@ -115,6 +134,11 @@ final class SettingsIcons {
     static final String COMMENTS = "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAJ1BMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADdEvm1AAAADXRSTlMAKo7V8v8Fkvy6kdR/OQjJgwAAALJJREFUeAFiGExgFAiZhBIAzorI6tNbQwmCiDKEerapoUSAyAS4Bq5QosACuAYJ4jQ0wjWoEqchCK5hK3EaouEaXInTEALXAOIRiilA+2VoBCAAAzEG6IgMi+leoKKD5Eh0c7FfbhISEhISEv4rJCTM24G1bsIhjByJCOtmKMLIoYuwbkojjBzrCCvfAYSH83AgXFqwAbABsAGwAbABsAGwAbABsAGwAbABsAGwASAQn+EGdstpXl9Qsz8AAAAASUVORK5CYII=";
     static final String WRITING = "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAQAAABIkb+zAAABJklEQVR42u3ZsU3DUBhF4dMgUVjZgEkyQHagzwh0KG6ZKxgmoKBgjJQI0yFE4vjFDf9Vzn0LfKew5SeDc84555z7/2144cAbT9wm8neMP+eZLo3f/+KPjAxZCX/5YQmn+EEJU/yQhHP8gIQ5fvGEdQO/eMLD9STsuUlPeKxDXi1KeK/z5vngbkHCoQp/ZFyU8FqHvyThi00l/uUJu2r8yxL6ivz2hLL8toTS/PmE8vzzCRH86YQY/umEdVX+wJbPpoSi/A64r5/Qz1xMiifM8QG2E8/CKoPfMWR9NMiXL1++fPny5cuXL1++fPny5cuXL19+Bp90Pul80vnHAWH844Aw/nRACH8qIIZP80/qonzS+aTzSeeTziedTzqfdL5zzjnn3DXsGy14sPZOWXqBAAAAAElFTkSuQmCC";
     static final String CHATS = "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAHlBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC3KG9qAAAACnRSTlMAG6Xm/+zlDMR/UZ8JmgAAAMhJREFUeAHt07ENg1AMRdFHhdLRMAFMwAjIQnLJDgzBAAzgIgOnpPj5lm5HlH/7o1dY1nNqdZNVWwaVjZa0q2zOwKqyIwObyiztd4C+9izQwP0ZANhOwUrBRoH9DWiggf6ysgycxkB/QXAaBNWBrQKqrRTsECxDHbhqVUBA4IIgIHBBEBC4IAgIPD9gCQICFwQBgQuCgMAFQTBwd1AwUzBS0E0EJL0peN2ATYhOiE6ITohOiE6ITohOiE6ITohOiE6ITohO6DG1PpbhgjVDME0HAAAAAElFTkSuQmCC";
+    /** LuxTik: a flame drawn for the streak page. */
+    static final String FLAME = "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAQAAABIkb+zAAADq0lEQVR42u1bLZSCQBDeRqPZbDYijWaj0WjXbDYbkWaz2Ww02jXbNZuNaKPRbDRu8O9wd1bhZBb2vZ1poM/5dnf+vh0ZM2LEiBEjRuhlwlydzbfYkW11BpCwip30NX8B5teq6SGasfIGYKMngMPN/IqdwRe0k+XD/FoXuplvw6o3AWS6AVg/mV9rqJP504f7aroH4vpr5Qf8+b9rDm+0Sl+iapIPjlIApQ45efZkctJIZ7Uex5/Sooa5BzA34nYh1qeAKCCc8jtSqzfu9kVMXUchGk3GCyB8mLl/PPsS9uB7vAA2j3jjNLqyXIAQjd0Dti8q0yvA+TgB3HPwlOuMMwFCwX1mJEXc1bhUeOMjaW2EOWF+My1A3qUIhGTYgJlIYlAh+XyBQBjMmR0wpxSexogDYyG2qf4Q5vs3Z52gAALp97YIgAJytXLzS0lRkFye2i95ugrp1ZQ6s9doF5eIo57e1KrFsM7sPBmwQwCkb/cP84QvVZHnxJ1fEUDcqeCukNKDUPbCD7sCgDZrmQ6T1rCV2wlRKGxFumfqO2YX4XpKLorXAJyWjSfmzB7tRUX1lm1btgbAIFtgx4ipoWqvukJzrfMR/bVUR1UlaJDtAsDiGIsrEU9CfsVvs2d4KQisjrcxM8SvYjXr7yKF9OkSHrux0CsVeyCu//ZFobboGBwyej/IW62RBTmhfrvuXBoSE/FBh1PqgvmrD6iwiuJWMyE/o2Kjs2YEPIOsAu0jSfJZ+dB/m/6nFHyO2KnZVAVcQZIoA7pl4gvolFFTwj2H0lxNrSL8zrqvHKyq4D3Q7LQjAKBi9lMaAKJzMb0AhMLdiuYA6MYFvtUAqMiYg4wm38+VRaGSpq2xW/TB/dCVZEwdv7U/ihgnh67MmiiYrjhTllkRAWFc0VVcltAP5L1Hoi0tV50QN93ieFrZb8/nIZdCE8IURnDdcSQ8o18qKN6QjMN0EGbuR0W1LhLrn19XkeZ6D70U8gnM3zFGO0bTV04I0NFMwsFMSzKLuP/HzIl9IyErJZQNe30pVB+luMO62eD+Z4n5K8aoZ1FKyU+fYU3dFrdsG6nxlZp/2vhSCNcEt4P19bg0Z8OTBbzJX3yzUvdHIV9ykHg9QSGecdfico0ZUzlskLU0q52e1f+zwELHZv6n+6Em57we9iEf+h8F4QcgcnD3UYz8BVAOl52PTTiueUUbiuK0RXQq4FPLMc9NT2E/Ioj46SWE3jWFJxG8mTEjRowYMWLEyJ/8AmaqcTCjt0rHAAAAAElFTkSuQmCC";
+    /** LuxTik: a smile and a GIF, for what a streak message is. */
+    static final String SMILE = "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAQAAABIkb+zAAAD/0lEQVR42u1bLZ/yMAyPm8PN4XBIHG4ONzeHw83hJuf2CfgEc7hzuLk5HHJuDjeHu8v97u55uK3dkrbr3fXX1PDShnSkyT8vBfDkyZMnT57MUQg7yKCECm7Qwevn6PBdhZ9m+G34OwUPIIYTtP9EHhstzoxxxa+hGJ/tgyT683jgqvinRV/AERq26M+jQQ6Ln1Ka7EnLdUaHnKwr1J6o79TRIkdrtISLUeG/xgU5W3n23SzifyjTfm69LwnKcEadTmD99DyX+C7BT88ExSvnOw8hXEd/uoIUVpNcVjirGuVzncfZrUcMZgcFQfTv2yhGVLHBXzMu/l0qfK5oyRe4UraJu9ktyMU/abqhBXKYfQuhRHka2Brhv5XyD81Ynuvs1kJm3a4mfkPMOjVuJFLJY9J2WyIcuZvFTO+EmHavBxo6a+LLttDpAAwR5plP/I8tiDCSQfVJYW5KTalRIMAtJdigUoCvFKxRJrDLgaVQaegXMr6HHB7fLdiireAoMz3+UQAabNIQYBx5DBrdJ6CdLugGCsxKlPT3n1tPGuQDGWJ1OyB//gcMThocF4y4OJTgivd1FXKg/gcl3Qr0/WEhQan1t1k1ET1S1xUDDBCoKtCKiFJrEv+aiDpXqkp0GsS6dPR4mOR+YKDbSs0StiTmtSSwnyJxQF+THlJL01CKAoE0ZTtFsjQwkJQo5ONB2a5fGYKor2v5WLiPgc6SeTeGKkyr3k0y+8zHRCVxSS4UJFMAiWOOMuP7gv4hS6SOplXCqyKs2UodZcI2EgPVWI9ki9qeGLRMDmfdmqhqT9R34MtRyFV8CtOy8nPvObmvdcXouuUA1LCtxE8TWx6/Ab8BTXk4hxgs1OPYh5huRm2QghmlOjI7pODISt2MjFFSgBJUMGeHFMAcBU6/oC7+H5GyeNE3Pi9m4DQloDkZ+o/OEwGjUkBDCSmj3oyNkvibHpfITEhJC+obhWzEeGjTmAvqKWmVVDtzl0/+z8ppFUpia1g9iEEneSmqACgntmipxf2AfcJwT4/JGoxGapGa3L0IZlFCypxUBdNK7tLS66GgAeE64RUiQULyLjCOmul1aoEjEqapKmFT5XtjZiVMhUVzFDioJaadJNPWoVoUmAdNcBzw1UXSlyKuOhsoMdGLfDuFntFx8Y0U+Thl1q20GWd83CVlQ0NlVk6hO0QgxhX/RYJrUpP9EpxWg5jRSdpKTaLRVgNus0eAx/U2KfwNZwW2mj1U2m02aHNqSea6GMWtM7TbqDc8BShqgrY7x3HEV5vJYzhTw5MDLWd/vunPgbZLBxpfHWg9dqD524H2ewcuQDhxBcWBS0BOXMNy4CKcE1cRHbkM6sR1XE+ePHny9DfpDS93PCRVduhSAAAAAElFTkSuQmCC";
+    static final String GIF = "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAQAAABIkb+zAAABBElEQVR42u3aMQ6CMBSA4be59SDch2u5devm5gk4CGMv4QmwxpgoUSk0oe+V/+9qtF8AQfNEiIiIiIiI5nXiJcqkYMW0k27d5k8SVGz9fYW0q+ztD+q2/1hDLiGo3P7zKGSd+5PilXEteNUAvwyIqgFxGTApX6sBF3HV7kUufXoxwFW9nbpyQO0AAAAAAAAAAM0B/j0t9l9e96rf8EMFAADNgNz3mgNGLRcxAAAAtgF+f28B2AIYC+8DAPYHKLuIz3JN62YX8HkcAADY4XEaAADrAP4XAgAAAAAAAAAcZdjD/LiNuYEn8yNn5of+zI9dmh98bWD02PzwdwPj90REREREdITumDaEqBKiQk4AAAAASUVORK5CYII=";
     static final String MENU = "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgAQMAAADYVuV7AAAABlBMVEUAAAAAAAClZ7nPAAAAAXRSTlMAQObYZgAAABxJREFUeAFjIBOMAv7/UPCBlhzywWgYjIbBKAAANijXKaI5RRgAAAAASUVORK5CYII=";
     static final String MARKETPLACE = "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAQAAABIkb+zAAAEG0lEQVR42u2aTWhUVxTHfzPmQ9OoRGM0ilY6saAouFCQDIkiRTBW3RRXxUU37rW40W5KpQoq6sqNO101CNaoGBfW1I8Igt0ofoSiEScIfqZGjZk4Looxc86due+9iZknnvNW993/3Ht+75xz37vvDZiZmZmZmZmZmRW2enbSzTNy43w84wo7qC/V/c08H3fXRx/P2VyK+9vK6vyHY2tU91czHAuAYVZFcT/BP7FwP0eO61EAlsfG/Rw5lhdyM1kQoC1Wa2FbeIDWWAGE9qaSgbwQvqNBVMgbEeRGMYJMgnxrFL1vSOT1N4v+ASrDAawQA9z2OPBaOOAD8F2AKl6J/hXhUqhFtC+J9jzRfqBcLG45HhQd8S1XPR55AFo9AF+L9v3QWd3rGfHvYFWQLHA2HTICpQPIEbtEO+321Q2wmLq89mNVA6VH4L5nxG6G8tp1LA4OIMN1WWX4p4/AS3X/bQ0O4Cvh8YiAroKW4INnxBKWVoqnQjHfsc4UW0Zhgeh/qhQbhCIT1P0mtcZXC8VkoRiiIjRANe+EYrJQTFdPw03BUkjm2jUGPeHOkA2dQoM88oz6hJv+KkhGqoDSS9j1q3lK0eWvgmSZSjjIrSxQGWuAOaRELl8uWwQkQIo5fgBJeYsnZYvAQ/71xUADNHsTSF+re58oAroKmv0ATREAesckAi4AmUTf+oe9KdbehY7NTlZsdiY5H5iL3wegTiiyjk3LQqG55Qd4IX6inZuvdktEAkBcCNf9fJJvLp1C/aJdqxQyjFXqTg3T1Zlp6kyN2sXpBPnK450DIONde9eKdoUuLcfTU9qxXMjZ13jXxD5/CrWLoHWLaerpU+nRoXa8XUrzl7reZ5XmoYhTgotCccIP8JMadm9eTp5xvnjanjftPqfmt7x5fnFqOpg4SrNL9W/xA0xjUP3sDCuZylw2cbfgu7N20kykjjbOF9ScpJUaprCK4wU1d9jEXKbSwinVN8SMIOvzH7F6qRgygf5fJgdi6f7roPuBeyJb42K76QkqreBE7K7/KarC0FYHGPJ3Tno1pznm1ZzjV7W91Ed12IAVH+4lPwJJdhf5ijPMHpLAz4517eNz1AEmAD/Q75mRsQPIcoTZI7olnHaqOlk6ovmGo07Q8ywb0TRwmKHwAIkiAPIpJEcfPXTwp7qhp9jId6SYSRV99HCBdu6ond46vifFLGrJ0MMFjqtNewMbWE8TjVRQK3xLlAqQGOc1Z4CaIPMn+czNAAzAAAzAAAzAAAzAAAzAAAzAAAzAAAygPFb4bU+/+vtLOe0/poSNQG+sLnRv+BTqjBVABG8Wqc/Q5TuyLIpCfTA2AAejha2Szli43xn2j9+jEQ6VOZGyHIru/oda2M8N7/eTsT/6ucH+aLlvZmZmZmZmZval2Hu8T2wvjD386wAAAABJRU5ErkJggg==";
     static final String NOTIFICATIONS = "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAQAAABIkb+zAAACiklEQVR42u2bP2sUQRyGnxBzRTrRJoRYJCqSgJCz8QOogXQW4bS6QiyTFGojyjZGsfAg+QJnLxIUJBAtFJGksAhyhxIbQYJEC8lGU8jFsZCDODu73P6b3ZHfO/W88zx3O3d7yxxIJBKJRCL5H1NhjjV22WWNOSqu4Q+zgTowNhh269X/F/+vgkPvwmwAX6GYdUdg3Siw7o6AbxTw3RFQIUME7GQ0VGC07OhjLLAZiq9QbHKXsXLCV3kSiX5wPOVMueCP0OwZvjsecrQs+OfYjo2vUHzlfBnwr9FJhK9Q7HOjaPx7ieG7436R+DdT4ysUt4rCnwlF2qZJnSpDAAxRpU4zYqfUisA/zo4Rpk0t5Ma5Qo22cc4OJ2zj9/HSALLHPP2R8/qZZ88wc8W2QN0A8a3Hr6fTfDbMnrb7i+tTAOALEz3PP2aY/54BewJXA8v/ZDxWwynDDrpiT+BdBj8XLwc63tjCPxtY+gV9CXqeaS2/OWlH4EFAoJqoZ4J9reeOHYGP2rKvEjcta00fbOCPBF7/i4m7pgMX0eH8BS5pi/5I8fF3iO9a24X8BRa0JZ+nantk/8ZOv25vp2q7rrU9zl/grbbkVKq2Ka3tdf4CW9qSk6naJrW2lv3HhiOZfqZt5S/wS1tyMFXbYOCG3Ppjw7L1iYAIiIAIiIAIiIAIiIAIiIAIiIAI5BMvdwHPLn72AjkqeLkcYlK2FLycTmEpOwpeJocK4gzPbfxMFYrBz0yhOPyMFFTBQwREoGgBiUQSL37klnTgTxCtSIFW+QUakQKN8guMR5yl7sQ8WVdQFkMFFt3YxgOsGvFXbR6sTKuwpF1IHZbcwe/uhQZtfHzaNNy49iUSiUTiXv4AyhdKnD9iI5AAAAAASUVORK5CYII=";

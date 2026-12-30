@@ -1687,7 +1687,6 @@ Keep playing in the background is on in LuxTik's Playback settings, so TikTok ge
 Let the last video finish	Оставяне на последното видео да завърши
 When the budget runs out, the video on screen plays to its end before the hold starts, and you can't swipe to another video meanwhile. If the fade already dimmed the feed, the hold starts right away. Needs a hold. It waits %1$d minutes at most.	Когато лимитът се изчерпа, видеото на екрана се пуска до края си, преди да започне паузата, и междувременно не можеш да плъзнеш към друго видео. Ако избледняването вече е затъмнило лентата, паузата започва веднага. Изисква пауза. Чака най-много %1$d минути.
 The feed stops when this video ends.	Лентата спира, когато това видео свърши.
-Streak	Поредица
 Keep a streak going	Поддържане на поредицата
 Who to message	На кого да се пише
 When to send	Кога да се изпрати
@@ -1698,8 +1697,6 @@ What gets sent each day.	Какво се изпраща всеки ден.
 Send a spark instead	Изпращане на искра вместо това
 Sends TikTok's own spark, the one the streak button in a chat sends, in place of the message.	Изпраща собствената искра на TikTok, която изпраща бутонът за поредица в чата, вместо съобщението.
 Send it now	Изпрати сега
-Sends today's message right away. The daily one then waits for tomorrow.	Изпраща днешното съобщение веднага. Ежедневното след това изчаква до утре.
-Turn on Keep a streak going first	Първо включи „Поддържане на поредицата“
 Sending the message	Изпращане на съобщението
 A message is already on its way	Вече се изпраща съобщение
 Enter who to message below to start.	Въведи по-долу на кого да се пише, за да започнеш.
@@ -4778,7 +4775,6 @@ Hide the + on my profile photo	Скриване на + върху профилн
 # context: Help under that switch
 Take the small blue plus button off your picture on your own profile.	Маха малкия син бутон плюс от снимката ти в собствения ти профил.
 Hours between messages	Часове между съобщенията
-A new message goes out every time this many hours pass. Set it to 0 for one message a day at the time below.	Ново съобщение се изпраща всеки път, когато минат толкова часове. Задайте 0 за едно съобщение на ден в часа по-долу.
 Once a day	Веднъж на ден
 Send a random emoji	Изпращане на случайно емоджи
 Each message is one of your emojis, picked at random. Turn it off to send the text in Message.	Всяко съобщение е едно от вашите емоджита, избрано случайно. Изключете го, за да се изпраща текстът от „Съобщение“.
@@ -4894,3 +4890,44 @@ The picture stays cleaner, and the file gets larger.	Картината е по-
 Stabilization	Стабилизация
 Smooths out shaky hands. The picture gets a bit narrower.	Изглажда треперенето на ръцете. Кадърът е малко по-тесен.
 Film with stabilization	Снимане със стабилизация
+You can bring it back until %1$s	Можеш да я върнеш до %1$s
+Ends on %1$s if you don't both write	Приключва на %1$s, ако не пишете и двамата
+Gets no messages	Не получава съобщения
+Couldn't open the chat. Try again.	Чатът не можа да се отвори. Опитай отново.
+Tap to bring it back. You have until %1$s.	Докосни, за да я върнеш. Имаш време до %1$s.
+Your streak with %1$s ended	Поредицата ти с %1$s приключи
+Sent today at %1$s	Изпратено днес в %1$s
+Sent yesterday at %1$s	Изпратено вчера в %1$s
+Goes out today at %1$s	Ще се изпрати днес в %1$s
+Goes out tomorrow at %1$s	Ще се изпрати утре в %1$s
+Your streaks	Твоите поредици
+Can be brought back	Може да се върне
+Bring back	Върни
+Add someone	Добави някого
+No streaks yet. They show up here by themselves once TikTok starts counting one.	Още няма поредици. Появяват се тук сами, щом TikTok започне да брои.
+Turn it on, and everyone you have a streak with gets a message in time, every day.	Включи го и всички, с които имаш поредица, ще получават съобщение навреме всеки ден.
+More settings	Още настройки
+Fewer settings	По-малко настройки
+Say when a streak can be brought back	Съобщавай, когато поредица може да се върне
+If a streak ends anyway, a notification says so and opens TikTok's own window where you bring it back. TikTok allows a few of those a month.	Ако поредица все пак приключи, известие ти казва и отваря прозореца на TikTok, в който се връща. TikTok позволява това няколко пъти месечно.
+What goes out	Какво се изпраща
+When	Кога
+How often a message goes out. At 0 it goes once a day, at a set time.	Колко често се изпраща съобщение. При 0 се изпраща веднъж на ден в зададен час.
+An exact time, chosen people, your own text, sparks and missed messages.	Точен час, избрани хора, твой текст, искри и пропуснати съобщения.
+Who they're with, when and what goes out	С кого са, кога и какво се изпраща
+Do the streak pet's tasks	Изпълни задачите на любимеца
+Sends 2 videos from For You and 10 messages to whoever you pick.	Изпраща 2 видеа от За теб и 10 съобщения на когото избереш.
+Whose tasks to do?	Чии задачи да се изпълнят?
+Send	Изпрати
+No streaks yet	Още няма поредици
+Scroll the For You feed a little first	Първо превърти малко За теб
+Doing the pet's tasks. Keep TikTok open.	Задачите се изпълняват. Дръж TikTok отворен.
+The pet's tasks are done on your side	Твоята част от задачите е готова
+Not every task went out. Try again later.	Не всичко се изпрати. Опитай по-късно.
+Telegram channel	Канал в Telegram
+Open the channel	Отвори канала
+Copy the link	Копирай връзката
+Share with friends	Сподели с приятели
+LuxTik and LuxGram, new versions: %1$s	LuxTik и LuxGram, нови версии: %1$s
+New versions, and a link for your friends	Нови версии и връзка за приятелите ти
+telegram luxgram update friends	telegram luxgram обновяване приятели

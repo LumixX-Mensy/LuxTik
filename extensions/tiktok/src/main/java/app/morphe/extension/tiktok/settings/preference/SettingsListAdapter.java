@@ -165,7 +165,8 @@ final class SettingsListAdapter extends BaseAdapter implements WrapperListAdapte
                 // The chips run on the page's background, not on a card, and the grid's tiles
                 // are cards of their own.
                 || item instanceof CategoryStrip.Row
-                || item instanceof CategoryGrid;
+                || item instanceof CategoryGrid
+                || item instanceof OwnCard;
     }
 
     /**

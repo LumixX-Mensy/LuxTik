@@ -192,6 +192,14 @@ internal object MonitorCrashReportEventFingerprint : Fingerprint(
     ),
 )
 
+/** LuxTik: the report of the phone's own identifiers, sent once and again when they change. Nothing waits for it. */
+internal object DeviceIdReportFingerprint : Fingerprint(
+    definingClass = "Lcom/ss/android/ugc/aweme/lancet/DeviceManagerLancet;",
+    returnType = "V",
+    parameters = listOf("I", "Ljava/lang/String;", "Ljava/util/Map;"),
+    strings = listOf("https://cp-rp.tiktokv.com"),
+)
+
 internal object NpthCoreInitTaskFingerprint : Fingerprint(
     definingClass = "Lcom/ss/android/ugc/aweme/legoImp/task/NpthCoreInitTask;",
     name = "run",

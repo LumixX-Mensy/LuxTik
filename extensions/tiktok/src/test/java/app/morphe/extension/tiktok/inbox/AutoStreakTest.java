@@ -72,6 +72,7 @@ public class AutoStreakTest {
         PushQuickActionReceiver.reset();
         StreakMessenger.answerMillis = 200L;
         StreakMessenger.settleMillis = 0;
+        StreakRestore.settleMillis = 0;
         StreakMessenger.warmUpMillis = 0;
         StreakMessenger.readyForTests = true;
         SignedInUser.idForTests = "200";
@@ -87,6 +88,7 @@ public class AutoStreakTest {
         TimeZone.setDefault(zone);
         StreakMessenger.readyForTests = null;
         StreakMessenger.settleMillis = 8_000L;
+        StreakRestore.settleMillis = 45_000L;
         StreakMessenger.warmUpMillis = 10_000L;
         StreakMessenger.handOffMillis = 10_000L;
         SignedInUser.idForTests = null;
@@ -118,6 +120,9 @@ public class AutoStreakTest {
         Settings.AUTO_STREAK_RANDOM_EMOJI.resetToDefault();
         Settings.AUTO_STREAK_EMOJIS.resetToDefault();
         Settings.AUTO_STREAK_EVERYONE.resetToDefault();
+        Settings.AUTO_STREAK_SKIP.resetToDefault();
+        Settings.AUTO_STREAK_RESTORE.resetToDefault();
+        Settings.AUTO_STREAK_RESTORE_TOLD.resetToDefault();
         StreakFriends.forget();
     }
 

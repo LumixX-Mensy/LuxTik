@@ -59,6 +59,8 @@ The check asks api.github.com for this project's latest release, and the button 
 
 That works for the ready LuxTik APK. If you patched TikTok yourself, Morphe Manager downloads the new bundle. Keep the Manager's signing key, or Android won't accept the update over the old one. The switch is in LuxTik settings > App.
 
+`Telegram channel` in the settings opens [LuXGrame](https://t.me/LuXGrame), where new versions are posted too, in your browser or Telegram, only when you tap it.
+
 ## Know before you use it
 
 TikTok's rules don't allow changed apps or automatic messages. An account can be limited for either. Nobody can promise that it won't happen.

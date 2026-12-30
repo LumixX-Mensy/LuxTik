@@ -45,6 +45,8 @@ public final class SettingsMenuPreference extends PreferenceGroup {
         PLAYBACK,
         SCREEN_TIME,
         INBOX,
+        /** LuxTik: streaks, a flame. */
+        STREAK,
         SHARE,
         REGION,
         PRIVACY,
@@ -751,6 +753,26 @@ public final class SettingsMenuPreference extends PreferenceGroup {
                     path.moveTo(left + bounds.width() * 0.06f, top);
                     path.lineTo(right, cy);
                     path.lineTo(left + bounds.width() * 0.06f, bottom);
+                    path.close();
+                    canvas.drawPath(path, line);
+                    break;
+                case STREAK:
+                    float wide = bounds.width();
+                    float high = bounds.height();
+                    path.reset();
+                    path.moveTo(cx + wide * 0.02f, top - high * 0.02f);
+                    path.cubicTo(cx + wide * 0.05f, top + high * 0.12f, right - wide * 0.02f, cy - high * 0.04f,
+                            right - wide * 0.03f, cy + high * 0.09f);
+                    path.cubicTo(right - wide * 0.04f, bottom - high * 0.02f, cx + wide * 0.09f, bottom + high * 0.02f,
+                            cx, bottom + high * 0.02f);
+                    path.cubicTo(cx - wide * 0.09f, bottom + high * 0.02f, left + wide * 0.04f, bottom - high * 0.02f,
+                            left + wide * 0.03f, cy + high * 0.09f);
+                    path.cubicTo(left + wide * 0.03f, cy + high * 0.01f, left + wide * 0.08f, cy - high * 0.05f,
+                            left + wide * 0.12f, cy - high * 0.08f);
+                    path.cubicTo(left + wide * 0.13f, cy - high * 0.01f, left + wide * 0.15f, cy + high * 0.01f,
+                            left + wide * 0.18f, cy + high * 0.01f);
+                    path.cubicTo(left + wide * 0.16f, cy - high * 0.09f, cx - wide * 0.03f, top + high * 0.06f,
+                            cx + wide * 0.02f, top - high * 0.02f);
                     path.close();
                     canvas.drawPath(path, line);
                     break;

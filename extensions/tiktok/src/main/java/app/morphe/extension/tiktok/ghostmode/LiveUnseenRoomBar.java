@@ -1119,7 +1119,7 @@ public final class LiveUnseenRoomBar {
     }
 
     /** The first letter of the host's name, shown until or instead of their picture. */
-    static String initial(String name) {
+    public static String initial(String name) {
         if (name == null || name.isEmpty()) return "";
         return new String(Character.toChars(Character.toUpperCase(name.codePointAt(0))));
     }
@@ -1128,7 +1128,7 @@ public final class LiveUnseenRoomBar {
      * TikTok's own image view loading {@code url}, or null when there's no picture or this TikTok
      * has no such view; the initial shows then.
      */
-    static View pictureView(Context context, String url) {
+    public static View pictureView(Context context, String url) {
         if (url == null || noImageView) return null;
         try {
             Object view = Class.forName(IMAGE_VIEW, true, context.getClassLoader())

@@ -496,13 +496,23 @@ public final class AutoStreak {
         return Settings.AUTO_STREAK_EVERYONE.get() ? StreakFriends.join(typed, streakFriends()) : typed;
     }
 
+    /** LuxTik: the account the streaks are looked up for: the one that sends, or whoever is signed in. */
+    static String account() {
+        String owner = state().owner;
+        return owner.isEmpty() ? SignedInUser.id() : owner;
+    }
+
     /**
      * LuxTik: everyone with a streak on the account that sends. A process an alarm started has no
      * account service yet, so the account the streaks are kept for is asked first.
      */
     private static List<StreakFriends.Friend> streakFriends() {
-        String owner = state().owner;
-        return StreakFriends.alive(Utils.getContext(), owner.isEmpty() ? SignedInUser.id() : owner, now());
+        List<StreakFriends.Friend> alive = StreakFriends.alive(Utils.getContext(), account(), now());
+        Set<String> skipped = StreakPeople.skipped();
+        if (skipped.isEmpty()) return alive;
+        List<StreakFriends.Friend> kept = new ArrayList<>();
+        for (StreakFriends.Friend friend : alive) if (!skipped.contains(friend.conversation)) kept.add(friend);
+        return kept;
     }
 
     /** Makes {@code self} the account that sends, and keeps what was recorded before one was known. */
@@ -595,6 +605,7 @@ public final class AutoStreak {
                         && isDue(state(), now(), times())) {
                     run(context, OPEN_BUDGET_MILLIS, false);
                 }
+                StreakRestore.afterOpening(context);
             } catch (Exception ex) {
                 Logger.printException(() -> "Auto streak: app open failed", ex);
             }
@@ -622,6 +633,9 @@ public final class AutoStreak {
                 }
                 if (isDue(state(), now(), times())) {
                     run(app, ALARM_BUDGET_MILLIS, true);
+                    // Messaging has been up all through the send, so the streaks are fresh.
+                    Result sent = state().result;
+                    if (sent == Result.DISPATCHED || sent == Result.PARTIAL) StreakRestore.check(app);
                 } else {
                     reconcile(app);
                 }
@@ -1407,6 +1421,39 @@ public final class AutoStreak {
         return day(next).equals(today)
                 ? L10n.f(context, "Next message: today at %1$s.", time(context, next))
                 : L10n.f(context, "Next message: tomorrow at %1$s.", time(context, next));
+    }
+
+    /**
+     * LuxTik: under a person on the streak page: how their last message went, or when theirs goes
+     * out. {@code key} is what {@link #recipients} calls the chat.
+     */
+    static String personLine(Context context, String key) {
+        State state = state();
+        long now = now();
+        Times times = times(state.activeSince);
+        RecipientState record = state.recipient(key);
+        boolean thisStretch = record != null && record.resultAt > 0
+                && times.key(now).equals(times.key(record.resultAt));
+        if (thisStretch && isMiss(record.result)) return missReason(context, record.result);
+        if (record != null && record.result == Result.DISPATCHED && record.resultAt > 0) {
+            String at = time(context, record.resultAt);
+            String sent = day(record.resultAt);
+            if (sent.equals(day(now))) return L10n.f(context, "Sent today at %1$s", at);
+            if (sent.equals(day(at(now, 0, -1)))) return L10n.f(context, "Sent yesterday at %1$s", at);
+        }
+        long next = nextTry(state, now, times, key, recipients().size());
+        if (next == 0) next = at(now, times.forChat(key), 1);
+        return day(next).equals(day(now))
+                ? L10n.f(context, "Goes out today at %1$s", time(context, next))
+                : L10n.f(context, "Goes out tomorrow at %1$s", time(context, next));
+    }
+
+    /** LuxTik: a day and a time near today, so without the year, the way the phone writes them. */
+    static String dayAndTime(Context context, long millis) {
+        Locale locale = context.getResources().getConfiguration().locale;
+        String day = RegionSpoof.phoneClock(new java.text.SimpleDateFormat(
+                DateFormat.getBestDateTimePattern(locale, "dMMM"), locale)).format(new Date(millis));
+        return L10n.f(context, "%1$s, %2$s", day, time(context, millis));
     }
 
     private static String nobody(Context context) {

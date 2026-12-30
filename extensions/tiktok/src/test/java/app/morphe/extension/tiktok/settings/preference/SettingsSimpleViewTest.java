@@ -121,7 +121,7 @@ public class SettingsSimpleViewTest {
                     "# Saving", "Save without the watermark", "Ask for the quality on each save",
                     "# Feed", "Remove feed ads", "Hide LIVE videos", "Show follow status",
                     "# Privacy", "Block usage reports",
-                    "# Look", "Colors and language", "All settings"), shown(home));
+                    "# Look", "Colors and language", "Telegram channel", "All settings"), shown(home));
 
             tap(activity, home, SettingsSimpleView.ALL_KEY);
             assertFalse(Settings.SETTINGS_SIMPLE.savedValue());

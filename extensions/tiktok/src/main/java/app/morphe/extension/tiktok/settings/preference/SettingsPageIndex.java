@@ -38,6 +38,7 @@ import app.morphe.extension.tiktok.settings.preference.categories.PrivacyPrefere
 import app.morphe.extension.tiktok.settings.preference.categories.ScreenTimePreferenceCategory;
 import app.morphe.extension.tiktok.settings.preference.categories.SharePreferenceCategory;
 import app.morphe.extension.tiktok.settings.preference.categories.SimSpoofPreferenceCategory;
+import app.morphe.extension.tiktok.settings.preference.categories.StreakPreferenceCategory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -280,6 +281,14 @@ final class SettingsPageIndex {
                 homeTitle,
                 "Ko-fi " + L10n.t(context, "buy me a coffee donate donation")
         ));
+        results.add(new SearchResult(
+                null,
+                LuxChannel.KEY,
+                L10n.t(context, "Telegram channel"),
+                "",
+                homeTitle,
+                L10n.t(context, "telegram luxgram update friends")
+        ));
         // Somebody looking for "licence" or "notice" is looking for exactly one thing.
         results.add(new SearchResult(
                 null,
@@ -490,6 +499,7 @@ final class SettingsPageIndex {
             case COMMENTS: return CommentsPreferenceCategory.isAvailable();
             case DOWNLOADS: return DownloadsPreferenceCategory.isAvailable();
             case SHARE: return SharePreferenceCategory.isAvailable();
+            case STREAK: return StreakPreferenceCategory.isAvailable();
             case INBOX: return InboxPreferenceCategory.isAvailable();
             case PRIVACY: return PrivacyPreferenceCategory.isAvailable();
             case REGION: return SimSpoofPreferenceCategory.isAvailable();
@@ -525,6 +535,8 @@ final class SettingsPageIndex {
             case BACKUP:
                 // Its four actions are added by expandSection.
                 return null;
+            case STREAK:
+                return new StreakPreferenceCategory(context, screen);
             case INBOX:
                 return new InboxPreferenceCategory(context, screen);
             case SHARE:

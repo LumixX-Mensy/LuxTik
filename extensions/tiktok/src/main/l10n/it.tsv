@@ -1684,7 +1684,6 @@ Keep playing in the background is on in LuxTik's Playback settings, so TikTok ge
 Let the last video finish	Lascia finire l'ultimo video
 When the budget runs out, the video on screen plays to its end before the hold starts, and you can't swipe to another video meanwhile. If the fade already dimmed the feed, the hold starts right away. Needs a hold. It waits %1$d minutes at most.	Quando il budget finisce, il video sullo schermo viene riprodotto fino alla fine prima che inizi il blocco, e nel frattempo non puoi scorrere a un altro video. Se la dissolvenza ha già oscurato il feed, il blocco parte subito. Richiede un blocco. Aspetta al massimo %1$d minuti.
 The feed stops when this video ends.	Il feed si ferma quando questo video finisce.
-Streak	Serie
 Keep a streak going	Mantieni viva una serie
 Who to message	A chi scrivere
 When to send	Quando inviare
@@ -1695,8 +1694,6 @@ What gets sent each day.	Cosa viene inviato ogni giorno.
 Send a spark instead	Invia invece una scintilla
 Sends TikTok's own spark, the one the streak button in a chat sends, in place of the message.	Invia la scintilla di TikTok, quella che manda il pulsante della serie in una chat, al posto del messaggio.
 Send it now	Invia subito
-Sends today's message right away. The daily one then waits for tomorrow.	Invia subito il messaggio di oggi. Quello giornaliero aspetterà poi fino a domani.
-Turn on Keep a streak going first	Attiva prima "Mantieni viva una serie"
 Sending the message	Invio del messaggio in corso
 A message is already on its way	Un messaggio è già in viaggio
 Enter who to message below to start.	Inserisci qui sotto a chi scrivere per iniziare.
@@ -4775,7 +4772,6 @@ Hide the + on my profile photo	Nascondi il + sulla mia foto del profilo
 # context: Help under that switch
 Take the small blue plus button off your picture on your own profile.	Toglie il piccolo pulsante blu con il più dalla tua foto sul tuo profilo.
 Hours between messages	Ore tra i messaggi
-A new message goes out every time this many hours pass. Set it to 0 for one message a day at the time below.	Parte un nuovo messaggio ogni volta che passano queste ore. Imposta 0 per un messaggio al giorno all'ora qui sotto.
 Once a day	Una volta al giorno
 Send a random emoji	Invia un'emoji a caso
 Each message is one of your emojis, picked at random. Turn it off to send the text in Message.	Ogni messaggio è una delle tue emoji, scelta a caso. Disattivalo per inviare il testo di Messaggio.
@@ -4891,3 +4887,44 @@ The picture stays cleaner, and the file gets larger.	L'immagine resta più pulit
 Stabilization	Stabilizzazione
 Smooths out shaky hands. The picture gets a bit narrower.	Attenua il tremolio delle mani. L'inquadratura è un po' più stretta.
 Film with stabilization	Filma con stabilizzazione
+You can bring it back until %1$s	Puoi recuperarla fino al %1$s
+Ends on %1$s if you don't both write	Finisce il %1$s se non scrivete entrambi
+Gets no messages	Non riceve messaggi
+Couldn't open the chat. Try again.	Impossibile aprire la chat. Riprova.
+Tap to bring it back. You have until %1$s.	Tocca per recuperarla. Hai tempo fino al %1$s.
+Your streak with %1$s ended	La tua serie con %1$s è finita
+Sent today at %1$s	Inviato oggi alle %1$s
+Sent yesterday at %1$s	Inviato ieri alle %1$s
+Goes out today at %1$s	Parte oggi alle %1$s
+Goes out tomorrow at %1$s	Parte domani alle %1$s
+Your streaks	Le tue serie
+Can be brought back	Si può recuperare
+Bring back	Recupera
+Add someone	Aggiungi qualcuno
+No streaks yet. They show up here by themselves once TikTok starts counting one.	Ancora nessuna serie. Compaiono qui da sole quando TikTok inizia a contarne una.
+Turn it on, and everyone you have a streak with gets a message in time, every day.	Attivalo e tutte le persone con cui hai una serie riceveranno un messaggio in tempo, ogni giorno.
+More settings	Altre impostazioni
+Fewer settings	Meno impostazioni
+Say when a streak can be brought back	Avvisa quando una serie si può recuperare
+If a streak ends anyway, a notification says so and opens TikTok's own window where you bring it back. TikTok allows a few of those a month.	Se una serie finisce comunque, una notifica ti avvisa e apre la finestra di TikTok in cui recuperarla. TikTok lo permette poche volte al mese.
+What goes out	Cosa viene inviato
+When	Quando
+How often a message goes out. At 0 it goes once a day, at a set time.	Ogni quanto parte un messaggio. Con 0 parte una volta al giorno, a un'ora fissa.
+An exact time, chosen people, your own text, sparks and missed messages.	Un'ora precisa, persone scelte, il tuo testo, scintille e messaggi mancati.
+Who they're with, when and what goes out	Con chi sono, quando e cosa viene inviato
+Do the streak pet's tasks	Svolgi i compiti della mascotte
+Sends 2 videos from For You and 10 messages to whoever you pick.	Invia 2 video dai Per te e 10 messaggi a chi scegli.
+Whose tasks to do?	I compiti di chi?
+Send	Invia
+No streaks yet	Ancora nessuna serie
+Scroll the For You feed a little first	Prima scorri un po' i Per te
+Doing the pet's tasks. Keep TikTok open.	Compiti in corso. Tieni TikTok aperto.
+The pet's tasks are done on your side	La tua parte dei compiti è fatta
+Not every task went out. Try again later.	Non è partito tutto. Riprova più tardi.
+Telegram channel	Canale Telegram
+Open the channel	Apri il canale
+Copy the link	Copia il link
+Share with friends	Condividi con gli amici
+LuxTik and LuxGram, new versions: %1$s	LuxTik e LuxGram, nuove versioni: %1$s
+New versions, and a link for your friends	Nuove versioni e un link per i tuoi amici
+telegram luxgram update friends	telegram luxgram aggiornamento amici

@@ -84,7 +84,7 @@ import app.morphe.extension.tiktok.settings.preference.pictures.Sketches;
 public class SettingPicturesTest {
     /** Every category page with rows of its own. */
     private static final String[] SECTIONS = {"FEED_FILTER", "FEED_NAVIGATION", "INTERFACE", "PLAYBACK",
-            "SCREEN_TIME", "COMMENTS", "DOWNLOADS", "SHARE", "INBOX", "PRIVACY", "REGION", "BEHAVIOR",
+            "SCREEN_TIME", "COMMENTS", "DOWNLOADS", "SHARE", "STREAK", "INBOX", "PRIVACY", "REGION", "BEHAVIOR",
             "DIAGNOSTICS"};
     private static final String DESCRIPTION = "Hides the follow button beside the creator's picture in the feed.";
 

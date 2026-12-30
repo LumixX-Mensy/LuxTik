@@ -4,6 +4,19 @@ LuxTik is built on [Hushfeed](https://github.com/SysAdminDoc/hushfeed). Its own 
 
 ## Unreleased
 
+## 1.0.4 (2026-12-30)
+
+### Features
+
+* Streaks have a page of their own, with everyone you have a streak with on it: their picture, how many days it has been, when their message goes out or went, and a warning when a streak is about to end. A tap on somebody leaves them out or takes them back in.
+* A streak that ended shows up at the top of that page while TikTok still lets you bring it back, with a button that opens TikTok's own window for it. A notification tells you too, and `Say when a streak can be brought back` turns it off. The last tap is yours, since TikTok allows only a few of those a month.
+* Picking people for a streak shows their pictures, and `Add someone` on the page opens it.
+* A small streak pet stands by everyone's days, in the color its level gives it.
+* `Do the streak pet's tasks` sends 2 videos from For You and 10 messages to whoever you pick. TikTok's tasks are for both of you, so the other person has to do their part.
+* `Telegram channel` in the settings opens LuXGrame, copies its link or sends it to a friend.
+* `Block usage reports` also stops the report of your phone's identifiers to cp-rp.tiktokv.com.
+* The settings seldom needed for streaks wait under `More settings`.
+
 ## 1.0.3 (2026-12-26)
 
 ### Features

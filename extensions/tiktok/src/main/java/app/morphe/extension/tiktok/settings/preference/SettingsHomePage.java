@@ -69,7 +69,7 @@ final class SettingsHomePage {
     CategoryStrip.Row chipsRow;
     private RiskNoticePreference riskNotice;
     /** Rows of the main page's last part that each start a card of their own. */
-    private Preference reportRow, exportRow, suspendedMenu, supportRow;
+    private Preference reportRow, exportRow, suspendedMenu, supportRow, channelRow;
 
     SettingsHomePage(TikTokPreferenceFragment fragment) {
         this.fragment = fragment;
@@ -82,7 +82,7 @@ final class SettingsHomePage {
     private enum Group {
         PRIVACY("Privacy", Section.PRIVACY, Section.REGION),
         CONTENT("Content", Section.FEED_FILTER, Section.FEED_NAVIGATION, Section.COMMENTS,
-                Section.INBOX, Section.SHARE),
+                Section.STREAK, Section.INBOX, Section.SHARE),
         MEDIA("Media and storage", Section.PLAYBACK, Section.DOWNLOADS),
         LOOK("Look", Section.INTERFACE, Section.LOOK),
         APP("App", Section.BEHAVIOR, Section.SCREEN_TIME, Section.DIAGNOSTICS, Section.BACKUP);
@@ -171,6 +171,16 @@ final class SettingsHomePage {
         addExportImport(screen);
         suspendedMenu = addSuspended(screen);
         suspendedMenu.setOrder(30_030);
+        channelRow = new SettingsMenuPreference(fragment.getActivity(), "Telegram channel", "",
+                SettingsMenuPreference.Icon.NEWS, tapped -> {
+                    LuxChannel.ask(fragment.getActivity());
+                    return true;
+                });
+        channelRow.setKey(LuxChannel.KEY);
+        ((SettingsMenuPreference) channelRow).setCompact(true);
+        ((SettingsMenuPreference) channelRow).setTileColor(CategoryTiles.CYAN);
+        channelRow.setOrder(30_035);
+        screen.addPreference(channelRow);
         supportRow = addSupport(screen);
         supportRow.setOrder(30_040);
         // Pause and the looks are on their pages, built now so the rows are always there to find.
@@ -211,7 +221,7 @@ final class SettingsHomePage {
     boolean startsCard(Object item, Preference resetRow) {
         // The two view switches share a small card: the list switch starts it, the grid one joins.
         return item != null && (item == reportRow || item == viewToggle || item == exportRow
-                || item == suspendedMenu || item == supportRow || item == resetRow);
+                || item == suspendedMenu || item == supportRow || item == channelRow || item == resetRow);
     }
 
     /** A chip per category, the open page's outlined, each opening its page in place. */
@@ -501,7 +511,7 @@ final class SettingsHomePage {
         Context context = fragment.getActivity();
         if (SettingsStatus.autoStreakEnabled) {
             SettingsMenuPreference streak = addQuickRow(screen, QUICK_STREAK_KEY, "Keep a streak going",
-                    SettingsMenuPreference.Icon.INBOX, CategoryTiles.ORANGE, Section.INBOX, Settings.AUTO_STREAK.key);
+                    SettingsMenuPreference.Icon.STREAK, CategoryTiles.ORANGE, Section.STREAK, Settings.AUTO_STREAK.key);
             streak.setStatus(() -> SettingsSimpleView.streakLine(context));
             streak.setOrder(9_990);
         }
@@ -604,7 +614,7 @@ final class SettingsHomePage {
             case FEED_FILTER: case COMMENTS: case LOOK: return CategoryTiles.CYAN;
             case REGION: case SHARE: return CategoryTiles.TEAL;
             case INTERFACE: return CategoryTiles.PINK;
-            case PLAYBACK: return CategoryTiles.ORANGE;
+            case PLAYBACK: case STREAK: return CategoryTiles.ORANGE;
             default: return CategoryTiles.INDIGO;
         }
     }
@@ -642,7 +652,7 @@ final class SettingsHomePage {
         if (!(item instanceof SettingsMenuPreference)) return false;
         String key = ((SettingsMenuPreference) item).getKey();
         return sectionMenus.containsValue(item) || item == aboutMenu || item == reportRow || item == exportRow
-                || item == suspendedMenu || item == supportRow || IMPORT_KEY.equals(key)
+                || item == suspendedMenu || item == supportRow || item == channelRow || IMPORT_KEY.equals(key)
                 || FEATURE_GATE_LAB_KEY.equals(key) || QUICK_STREAK_KEY.equals(key) || QUICK_POSTING_KEY.equals(key);
     }
 

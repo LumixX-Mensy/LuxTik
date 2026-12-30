@@ -41,6 +41,7 @@ final class StreakFriends {
     /** TikTok's own numbers for a record about a person, and for a record that is a streak. */
     private static final int TARGET_USER = 1;
     private static final int BUSINESS_STREAK = 1;
+    private static final int BUSINESS_PET = 2;
 
     /** One send asks for the list many times over, and each read opens a database. */
     private static final long KEEP_MILLIS = 2_000L;
@@ -59,16 +60,29 @@ final class StreakFriends {
         final String handle;
         final String name;
         final int days;
+        /** The address of their profile picture, or null. */
+        final String photo;
         private final long startsAt;
+        /** When the badge starts to fade: a day left to write. */
+        private final long fadesAt;
         private final long endsAt;
+        /** Until when TikTok takes a streak that ended back, and how many times it still does. */
+        private final long backUntil;
+        private final int backLeft;
+        /** The level of the chat's streak pet, or 0 without one. */
+        int petLevel;
 
-        Friend(String conversation, String handle, String name, int days, long startsAt, long endsAt) {
+        Friend(String conversation, String handle, String name, String photo, JSONObject streak) {
             this.conversation = conversation;
             this.handle = handle;
             this.name = name;
-            this.days = days;
-            this.startsAt = startsAt;
-            this.endsAt = endsAt;
+            this.photo = photo;
+            days = streak.optInt("streak");
+            startsAt = streak.optLong("active_start");
+            fadesAt = streak.optLong("active_before");
+            endsAt = streak.optLong("end_at");
+            backUntil = streak.optLong("restorable_before");
+            backLeft = streak.optInt("remain_restore_cnt");
         }
 
         String key() {
@@ -79,6 +93,25 @@ final class StreakFriends {
         boolean alive(long nowMillis) {
             long now = nowMillis / 1000;
             return days > 0 && startsAt <= now && now < endsAt;
+        }
+
+        /** Whether the badge has faded: the streak ends at {@link #endsAt} unless both write. */
+        boolean fading(long nowMillis) {
+            return alive(nowMillis) && fadesAt > 0 && fadesAt <= nowMillis / 1000;
+        }
+
+        /** TikTok's own test for a streak that ended and can still be taken back. */
+        boolean canComeBack(long nowMillis) {
+            return !alive(nowMillis) && endsAt > 0 && endsAt <= nowMillis / 1000
+                    && backLeft > 0 && backUntil >= nowMillis / 1000;
+        }
+
+        long endsAt() {
+            return endsAt * 1000;
+        }
+
+        long backUntil() {
+            return backUntil * 1000;
         }
     }
 
@@ -95,6 +128,14 @@ final class StreakFriends {
         List<Friend> alive = new ArrayList<>();
         for (Friend friend : all(context, account)) if (friend.alive(nowMillis)) alive.add(friend);
         return alive;
+    }
+
+    /** The people whose streak ended and can still be taken back, the one with the least time first. */
+    static List<Friend> canComeBack(Context context, String account, long nowMillis) {
+        List<Friend> ended = new ArrayList<>();
+        for (Friend friend : all(context, account)) if (friend.canComeBack(nowMillis)) ended.add(friend);
+        Collections.sort(ended, (a, b) -> Long.compare(a.backUntil, b.backUntil));
+        return ended;
     }
 
     /**
@@ -162,9 +203,13 @@ final class StreakFriends {
                     streaks.put(conversation, rows.getString(1));
                 }
             }
+            Map<String, Integer> pets = pets(db, account);
             for (Map.Entry<String, String> streak : streaks.entrySet()) {
                 Friend friend = friend(db, account, streak.getKey(), streak.getValue());
-                if (friend != null) friends.add(friend);
+                if (friend == null) continue;
+                Integer level = pets.get(friend.conversation);
+                if (level != null) friend.petLevel = level;
+                friends.add(friend);
             }
         } catch (RuntimeException unreadable) {
             Logger.printInfo(() -> "Auto streak: TikTok's streaks unreadable", unreadable);
@@ -175,6 +220,34 @@ final class StreakFriends {
             return longest != 0 ? longest : a.conversation.compareTo(b.conversation);
         });
         return Collections.unmodifiableList(friends);
+    }
+
+    /** The level of the pet in each chat that has one. TikTok keys those rows by the chat and the account. */
+    private static Map<String, Integer> pets(SQLiteDatabase db, String account) {
+        Map<String, Integer> pets = new HashMap<>();
+        try (Cursor rows = db.rawQuery("SELECT ID, DATA FROM USER_INTERACTION WHERE BUSINESS_TYPE = " + BUSINESS_PET, null)) {
+            while (rows.moveToNext()) {
+                String id = rows.getString(0);
+                if (id == null || rows.isNull(1) || !id.endsWith(":" + account)) continue;
+                try {
+                    int level = petLevel(new JSONObject(rows.getString(1)).optJSONObject("streak_pet_data"));
+                    if (level > 0) pets.put(id.substring(0, id.length() - account.length() - 1), level);
+                } catch (JSONException unreadable) {
+                    Logger.printInfo(() -> "Auto streak: one of TikTok's streak pets is unreadable");
+                }
+            }
+        }
+        return pets;
+    }
+
+    /** TikTok's own count: how many of the levels' points the pet has got to. */
+    static int petLevel(JSONObject pet) {
+        org.json.JSONArray levels = pet == null ? null : pet.optJSONArray("exp_for_level");
+        if (levels == null) return 0;
+        int points = pet.optInt("experience_points");
+        int level = 0;
+        for (int index = 0; index < levels.length(); index++) if (points >= levels.optInt(index)) level = index + 1;
+        return level;
     }
 
     /** For the diagnostics: whether TikTok's record is there and how much is in it. Names nobody. */
@@ -202,15 +275,16 @@ final class StreakFriends {
         if (streak.optJSONArray("users") == null) return null;
         String handle = "";
         String name = "";
-        try (Cursor row = db.rawQuery("SELECT NICK_NAME, UNIQUE_ID FROM IM_USER_BASE_INFO WHERE UID = ? LIMIT 1",
+        String photo = null;
+        try (Cursor row = db.rawQuery("SELECT NICK_NAME, UNIQUE_ID, " + ImContacts.photoColumns(db) + " FROM IM_USER_BASE_INFO WHERE UID = ? LIMIT 1",
                 new String[]{StreakMessenger.peerOf(account, conversation)})) {
             if (row.moveToFirst()) {
                 if (!row.isNull(0)) name = row.getString(0).trim();
                 if (!row.isNull(1)) handle = row.getString(1).toLowerCase(Locale.ROOT);
+                photo = ImContacts.photo(row, 2);
             }
         }
         if (name.isEmpty()) name = handle.isEmpty() ? "—" : "@" + handle;
-        return new Friend(conversation, handle, name, streak.optInt("streak"),
-                streak.optLong("active_start"), streak.optLong("end_at"));
+        return new Friend(conversation, handle, name, photo, streak);
     }
 }

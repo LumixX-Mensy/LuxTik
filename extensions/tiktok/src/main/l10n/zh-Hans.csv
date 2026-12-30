@@ -1633,7 +1633,6 @@ Send links to another app,发送链接到另一个应用程序
 Sending feedback,发送反馈
 Sending the message,发送消息
 "Sends TikTok's feed, search, comments and other app traffic through the proxy below. Videos and LIVE streams still connect directly. Saves and short-link lookups from LuxTik also connect directly, after their own address checks. Other apps aren't affected.",通过下面的代理发送 TikTok 的信息流、搜索、评论和其他应用程序流量。视频和 LIVE 流仍然直接连接。在检查自己的地址后，来自 LuxTik 的保存和短链接查找也会直接连接。其他应用程序不受影响.
-Sends today's message right away. The daily one then waits for tomorrow.,立即发送今天的消息。日常的就等明天吧.
 Sent to %1$d/%2$d chats. The rest still need a message.,发送到 %1$d/%2$d 聊天。剩下的还需要留言.
 Sent to %1$d/%2$d chats. They won't get another message today.,发送到 %1$d/%2$d 聊天。今天他们不会再收到任何消息了.
 "Separate account handles or user IDs with commas. Videos from these accounts are always hidden. An entry between slashes, like /^news_/, is a search pattern checked against the handle and display name.",用逗号分隔账号句柄或用户 ID。来自这些账号的视频始终处于隐藏状态。斜杠之间的条目（如 /^news_/）是根据句柄和显示名称检查的搜索模式.
@@ -1898,7 +1897,6 @@ Stories,故事
 Story,故事
 Story position,故事位置
 Story saved to %1$s,故事保存至 %1$s
-Streak,连胜
 Structured value observed,观察到的结构化价值
 Subtitle language,字幕语言
 Subtitles,字幕
@@ -2195,7 +2193,6 @@ Turn off swipe to reply,关闭滑动回复功能
 Turn off the timer (TikTok closes at %1$s),关闭计时器（TikTok 在 %1$s 关闭）
 Turn off %1$s first.,首先关闭 %1$s.
 Turn on %1$s first.,首先打开 %1$s.
-Turn on Keep a streak going first,首先打开“保持连胜”
 Turn on overrides,打开覆盖
 "Turn the music disc at the bottom of the right column while a video plays, the way TikTok used to.",播放视频时，转动右栏底部的音乐光盘，就像 TikTok 以前那样.
 Turned off %1$d of %2$d gates,已关闭 %2$d 个门中的 %1$d 个
@@ -4136,7 +4133,6 @@ Image search is off for this post,此作品已关闭图片搜索
 Hide the + on my profile photo,隐藏我头像上的 +
 Take the small blue plus button off your picture on your own profile.,去掉你自己主页头像上的蓝色小加号按钮.
 Hours between messages,消息间隔小时数
-A new message goes out every time this many hours pass. Set it to 0 for one message a day at the time below.,每过这么多小时就发送一条新消息。设为 0 则每天在下方时间发送一条.
 Once a day,每天一次
 Send a random emoji,发送随机表情
 "Each message is one of your emojis, picked at random. Turn it off to send the text in Message.",每条消息都是从你的表情中随机选出的一个。关闭后将发送“消息”中的文字.
@@ -4252,3 +4248,44 @@ Film with more detail,拍摄更多细节
 Stabilization,防抖
 Smooths out shaky hands. The picture gets a bit narrower.,减轻手抖。画面会稍微变窄.
 Film with stabilization,开启防抖拍摄
+You can bring it back until %1$s,可在 %1$s 前恢复
+Ends on %1$s if you don't both write,如果双方不都发消息，将于 %1$s 结束
+Gets no messages,不接收消息
+Couldn't open the chat. Try again.,无法打开聊天。请重试.
+Tap to bring it back. You have until %1$s.,点按即可恢复。截止时间为 %1$s.
+Your streak with %1$s ended,你与 %1$s 的连胜已结束
+Sent today at %1$s,今天 %1$s 已发送
+Sent yesterday at %1$s,昨天 %1$s 已发送
+Goes out today at %1$s,将于今天 %1$s 发送
+Goes out tomorrow at %1$s,将于明天 %1$s 发送
+Your streaks,你的连胜
+Can be brought back,可以恢复
+Bring back,恢复
+Add someone,添加联系人
+No streaks yet. They show up here by themselves once TikTok starts counting one.,还没有连胜。TikTok 开始计算后会自动显示在这里.
+"Turn it on, and everyone you have a streak with gets a message in time, every day.",开启后，所有与你有连胜的人每天都会及时收到消息.
+More settings,更多设置
+Fewer settings,收起设置
+Say when a streak can be brought back,连胜可恢复时提醒
+"If a streak ends anyway, a notification says so and opens TikTok's own window where you bring it back. TikTok allows a few of those a month.",如果连胜仍然结束，会有通知提醒并打开 TikTok 自己的恢复窗口。TikTok 每月只允许几次.
+What goes out,发送内容
+When,时间
+"How often a message goes out. At 0 it goes once a day, at a set time.",消息的发送频率。设为 0 则每天在固定时间发送一次.
+"An exact time, chosen people, your own text, sparks and missed messages.",精确时间、指定的人、自定义文字、火花和错过的消息.
+"Who they're with, when and what goes out",对象、时间和发送内容
+Do the streak pet's tasks,完成连胜宠物的任务
+Sends 2 videos from For You and 10 messages to whoever you pick.,向你选择的人发送推荐中的 2 个视频和 10 条消息.
+Whose tasks to do?,完成谁的任务?
+Send,发送
+No streaks yet,还没有连胜
+Scroll the For You feed a little first,请先浏览一下推荐页
+Doing the pet's tasks. Keep TikTok open.,正在完成任务。请保持 TikTok 打开.
+The pet's tasks are done on your side,你这边的任务已完成
+Not every task went out. Try again later.,未能全部发送。请稍后重试.
+Telegram channel,Telegram 频道
+Open the channel,打开频道
+Copy the link,复制链接
+Share with friends,分享给朋友
+"LuxTik and LuxGram, new versions: %1$s",LuxTik 和 LuxGram 新版本：%1$s
+"New versions, and a link for your friends",新版本和给朋友的链接
+telegram luxgram update friends,telegram luxgram 更新 朋友

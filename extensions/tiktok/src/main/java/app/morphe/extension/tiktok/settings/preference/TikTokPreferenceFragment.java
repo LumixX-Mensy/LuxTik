@@ -170,6 +170,7 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
         COMMENTS("Comments", "Filters, translation and copy options", SettingsMenuPreference.Icon.COMMENTS),
         DOWNLOADS("Downloads", "Quality, files, subtitles and hand-off", SettingsMenuPreference.Icon.DOWNLOADS),
         SHARE("Share sheet", "People, shortcuts and sending controls", SettingsMenuPreference.Icon.SHARE),
+        STREAK("Streaks", "Who they're with, when and what goes out", SettingsMenuPreference.Icon.STREAK),
         INBOX("Inbox", "Choose which rows and controls appear", SettingsMenuPreference.Icon.INBOX),
         PRIVACY("Privacy", "Tracking, device access and links", SettingsMenuPreference.Icon.PRIVACY),
         REGION("Region", "Country and network preferences", SettingsMenuPreference.Icon.REGION),
@@ -937,6 +938,7 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
                 searchIndexStale = !LicensesPreference.KEY.equals(result.key)
                         && !MorpheTikTokAboutPreference.KEY.equals(result.key)
                         && !SUPPORT_KEY.equals(result.key)
+                        && !LuxChannel.KEY.equals(result.key)
                         && !REPORT_PROBLEM_KEY.equals(result.key);
                 if (FEATURE_GATE_LAB_KEY.equals(result.key)) {
                     FeatureGateLabFragment.open(getActivity());
@@ -944,6 +946,8 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
                     LicensesPreference.show(getActivity());
                 } else if (MorpheTikTokAboutPreference.KEY.equals(result.key)) {
                     Utils.openLink(MorpheTikTokAboutPreference.SOURCE_URL);
+                } else if (LuxChannel.KEY.equals(result.key)) {
+                    LuxChannel.ask(getActivity());
                 } else if (SUPPORT_KEY.equals(result.key)) {
                     SettingsHomePage.openWebPage(getActivity(), SUPPORT_URL);
                 } else if (REPORT_PROBLEM_KEY.equals(result.key)) {
@@ -1137,6 +1141,11 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
         refreshShownRows();
     }
 
+    /** From a row on the page that is open: which rows it shows has changed. */
+    public static void refreshOpenRows() {
+        if (activeFragment != null && activeFragment.isAdded()) activeFragment.refreshShownRows();
+    }
+
     void refreshShownRows() {
         if (styledAdapter != null) styledAdapter.setShown(this::shownOnPage);
     }
@@ -1207,6 +1216,7 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
      */
     private boolean shownOnPage(Object item) {
         if (item == restartPending && restartPending != null) return false;
+        if (MoreRowsPreference.hides(item)) return false;
         return home.showsRow(item, openPage, styledAdapter);
     }
 
@@ -1388,6 +1398,7 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
         View view = getView();
         ListView list = view == null ? null : view.findViewById(android.R.id.list);
         if (list == null) return;
+        if (MoreRowsPreference.reveal(findPreference(key))) refreshShownRows();
         list.post(() -> {
             if (!isAdded() || getView() == null) return;
             scrollToPreference(list, key);

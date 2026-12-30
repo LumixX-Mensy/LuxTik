@@ -29,8 +29,11 @@ final class StreakContacts {
         final String handle;
         final String name;
         final long updated;
+        /** LuxTik: the address of their profile picture, or null. */
+        final String photo;
 
-        Friend(String handle, String name, long updated) {
+        Friend(String handle, String name, long updated, String photo) {
+            this.photo = photo;
             this.handle = handle;
             this.name = name;
             this.updated = updated;
@@ -67,7 +70,8 @@ final class StreakContacts {
         }
         Map<String, Friend> byHandle = new LinkedHashMap<>();
         try (SQLiteDatabase db = ImContacts.openReadOnly(file);
-             Cursor rows = db.rawQuery("SELECT UID, NICK_NAME, UNIQUE_ID FROM IM_USER_BASE_INFO", null)) {
+             Cursor rows = db.rawQuery("SELECT UID, NICK_NAME, UNIQUE_ID, " + ImContacts.photoColumns(db)
+                     + " FROM IM_USER_BASE_INFO", null)) {
             while (rows.moveToNext()) {
                 String uid = rows.getString(0);
                 String handle = rows.getString(2);
@@ -78,7 +82,7 @@ final class StreakContacts {
                 String name = rows.getString(1);
                 Long when = recent.get(self + ":" + uid);
                 byHandle.put(handle, new Friend(handle, name == null || name.isEmpty() ? handle : name,
-                        when == null ? 0 : when));
+                        when == null ? 0 : when, ImContacts.photo(rows, 3)));
             }
         } catch (RuntimeException failure) {
             Logger.printInfo(() -> "Could not load streak contacts", failure);

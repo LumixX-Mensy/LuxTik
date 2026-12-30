@@ -44,10 +44,10 @@ import org.robolectric.annotation.GraphicsMode;
 public class SettingsPagesTest {
     @Rule public final SettingsContextRule settingsContext = new SettingsContextRule();
     private static final String[] SECTIONS = {"FEED_FILTER", "FEED_NAVIGATION", "INTERFACE", "PLAYBACK",
-            "SCREEN_TIME", "COMMENTS", "DOWNLOADS", "SHARE", "INBOX", "PRIVACY", "REGION", "BEHAVIOR",
+            "SCREEN_TIME", "COMMENTS", "DOWNLOADS", "SHARE", "STREAK", "INBOX", "PRIVACY", "REGION", "BEHAVIOR",
             "DIAGNOSTICS", "BACKUP"};
     private static final String[] TITLES = {"Feed filter", "Feed tabs", "Feed screen", "Playback",
-            "Screen time", "Comments", "Downloads", "Share sheet", "Inbox", "Privacy", "Region", "App",
+            "Screen time", "Comments", "Downloads", "Share sheet", "Streaks", "Inbox", "Privacy", "Region", "App",
             "Pause and diagnostics", "Backup and restore"};
     /**
      * The home list under search: each group's name over its categories, About at the end of
@@ -58,12 +58,12 @@ public class SettingsPagesTest {
             // LuxTik: what people look for first, over the categories.
             "Keep a streak going", "Posting",
             "# Privacy", "Privacy", "Region",
-            "# Content", "Feed filter", "Feed tabs", "Comments", "Inbox", "Share sheet",
+            "# Content", "Feed filter", "Feed tabs", "Comments", "Streaks", "Inbox", "Share sheet",
             "# Media and storage", "Playback", "Downloads",
             "# Look", "Feed screen", "Colors and language",
             "# App", "App", "Screen time", "Pause and diagnostics", "Backup and restore", "About LuxTik",
             "[status card]", "Report a problem", "Show the short list", "Export settings", "Import settings",
-            "If your account gets suspended", "Support"};
+            "If your account gets suspended", "Telegram channel", "Support"};
     private final Map<Field, Boolean> statuses = new LinkedHashMap<>();
 
     public static class PageActivity extends Activity {
@@ -105,7 +105,7 @@ public class SettingsPagesTest {
 
             java.util.Set<String> routes = reachableMenuTitles(home);
             for (String title : new String[]{"Feed filter", "Feed tabs", "Feed screen",
-                    "Playback", "Privacy", "Comments", "Inbox", "Downloads", "Share sheet",
+                    "Playback", "Privacy", "Comments", "Streaks", "Inbox", "Downloads", "Share sheet",
                     "Screen time", "Region", "App"}) {
                 assertFalse(title + " has nothing in it without its patches", routes.contains(title));
             }
@@ -152,6 +152,7 @@ public class SettingsPagesTest {
             app.morphe.extension.tiktok.settings.preference.categories.DownloadsPreferenceCategory.class,
             app.morphe.extension.tiktok.settings.preference.categories.PlaybackPreferenceCategory.class,
             app.morphe.extension.tiktok.settings.preference.categories.ScreenTimePreferenceCategory.class,
+            app.morphe.extension.tiktok.settings.preference.categories.StreakPreferenceCategory.class,
             app.morphe.extension.tiktok.settings.preference.categories.InboxPreferenceCategory.class,
             app.morphe.extension.tiktok.settings.preference.categories.SharePreferenceCategory.class,
             app.morphe.extension.tiktok.settings.preference.categories.SimSpoofPreferenceCategory.class,
@@ -163,7 +164,7 @@ public class SettingsPagesTest {
             app.morphe.extension.tiktok.settings.preference.categories.DebugPreferenceCategory.class,
         };
         String[] titles = {"Feed filter", "Feed tabs", "Feed screen", "Comments",
-            "Downloads", "Playback", "Screen time", "Inbox", "Share sheet", "Region", "Privacy", "App",
+            "Downloads", "Playback", "Screen time", "Streaks", "Inbox", "Share sheet", "Region", "Privacy", "App",
             "Pause and diagnostics"};
 
         // What each page builds with nothing in the bundle at all. Those rows are unconditional
@@ -525,13 +526,14 @@ public class SettingsPagesTest {
                 for (int i = 0; i < menu.getPreferenceCount(); i++) {
                     Preference row = menu.getPreference(i);
                     if (row instanceof RegionCheckPreference && !RegionCheckPreference.shows()) continue;
+                    if (app.morphe.extension.tiktok.settings.preference.MoreRowsPreference.hides(row)) continue;
                     assertSame(key + " row " + i, row, list.getItemAtPosition(position++));
                 }
                 assertEquals(key + " has extra rows", position, list.getCount());
                 collapseMenu(activity, home, key);
                 opened++;
             }
-            assertEquals(15, opened);
+            assertEquals(16, opened);
         }
     }
 
@@ -2244,7 +2246,9 @@ assertEquals(View.LAYOUT_DIRECTION_RTL, configuration.getLayoutDirection());
         for (int i = 0; i < list.getChildCount(); i++) {
             View row = list.getChildAt(i);
             android.widget.Switch control = findSwitch(row);
-            if (control == null) continue;
+            // A row that draws its own card lays its switch out itself; StreakPageTest looks at those.
+            if (control == null || list.getItemAtPosition(list.getFirstVisiblePosition() + i)
+                    instanceof app.morphe.extension.tiktok.settings.preference.OwnCard) continue;
             rows++;
             TextView title = row.findViewById(android.R.id.title);
             TextView summary = row.findViewById(android.R.id.summary);
@@ -2310,7 +2314,7 @@ assertEquals(View.LAYOUT_DIRECTION_RTL, configuration.getLayoutDirection());
      * coverage that already exists.
      */
     private static final String[] MAIN_PAGES = {"FEED_FILTER", "INTERFACE", "COMMENTS",
-            "DOWNLOADS", "PLAYBACK", "SCREEN_TIME", "INBOX", "SHARE", "PRIVACY", "BEHAVIOR",
+            "DOWNLOADS", "PLAYBACK", "SCREEN_TIME", "STREAK", "INBOX", "SHARE", "PRIVACY", "BEHAVIOR",
             "DIAGNOSTICS", "BACKUP"};
 
     /**
@@ -3159,7 +3163,7 @@ assertEquals(View.LAYOUT_DIRECTION_RTL, configuration.getLayoutDirection());
             SettingsStatus.autoStreakEnabled = true;
             Settings.AUTO_STREAK.save(true);
             Settings.AUTO_STREAK_RANDOM.save(false);
-            TikTokPreferenceFragment page = attachSection(activity, "INBOX");
+            TikTokPreferenceFragment page = attachSection(activity, "STREAK");
             Preference latest = findPreference(page.getPreferenceScreen(), "Latest time");
             assertNotNull("the Latest time row is not on the page", latest);
             assertNotNull("the Random time row is not on the page",
@@ -3194,7 +3198,7 @@ assertEquals(View.LAYOUT_DIRECTION_RTL, configuration.getLayoutDirection());
             Utils.setContext(activity);
             SettingsStatus.autoStreakEnabled = true;
             Settings.AUTO_STREAK.save(true);
-            TikTokPreferenceFragment page = attachSection(activity, "INBOX");
+            TikTokPreferenceFragment page = attachSection(activity, "STREAK");
             Preference eachTime = findPreference(page.getPreferenceScreen(), "A different time for each chat");
             Preference builtIn = findPreference(page.getPreferenceScreen(), "Add built-in messages");
             assertNotNull("the per-chat time row is not on the page", eachTime);

@@ -154,6 +154,7 @@ val disableTelemetryPatch = bytecodePatch(
         FirebaseSetCurrentScreenFingerprint.method.returnEarlyIfTelemetryDisabled { "return-void" }
         MonitorCrashReportCustomErrFingerprint.method.returnEarlyIfTelemetryDisabled { "return-void" }
         MonitorCrashReportEventFingerprint.method.returnEarlyIfTelemetryDisabled { "return-void" }
+        DeviceIdReportFingerprint.method.returnEarlyIfTelemetryDisabled { "return-void" }
         NpthCoreInitTaskFingerprint.method.returnEarlyIfTelemetryDisabled { "return-void" }
         NpthSecondInitTaskFingerprint.method.returnEarlyIfTelemetryDisabled { "return-void" }
 

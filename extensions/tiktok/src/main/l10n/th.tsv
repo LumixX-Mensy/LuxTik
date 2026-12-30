@@ -1687,7 +1687,6 @@ Keep playing in the background is on in LuxTik's Playback settings, so TikTok ge
 Let the last video finish	ปล่อยให้วิดีโอสุดท้ายเล่นจนจบ
 When the budget runs out, the video on screen plays to its end before the hold starts, and you can't swipe to another video meanwhile. If the fade already dimmed the feed, the hold starts right away. Needs a hold. It waits %1$d minutes at most.	เมื่อเวลาจำกัดหมดลง วิดีโอบนหน้าจอจะเล่นจนจบก่อนที่การระงับจะเริ่มต้น และคุณจะไม่สามารถปัดไปยังวิดีโออื่นในระหว่างนั้นได้ หากการเฟดทำให้ฟีดหรี่ลงแล้ว การระงับจะเริ่มทันที ต้องเปิดใช้งานการระงับ จะรอได้สูงสุด %1$d นาที
 The feed stops when this video ends.	ฟีดจะหยุดเมื่อวิดีโอนี้จบลง
-Streak	สตรีค
 Keep a streak going	รักษาสตรีคไว้อย่างต่อเนื่อง
 Who to message	ผู้ที่จะส่งข้อความถึง
 When to send	เวลาที่จะส่ง
@@ -1698,8 +1697,6 @@ What gets sent each day.	สิ่งที่จะถูกส่งในแ�
 Send a spark instead	ส่งประกายไฟแทน
 Sends TikTok's own spark, the one the streak button in a chat sends, in place of the message.	ส่งประกายไฟของ TikTok เอง แบบเดียวกับที่ปุ่มสตรีคในแชตส่ง แทนข้อความ
 Send it now	ส่งเลยตอนนี้
-Sends today's message right away. The daily one then waits for tomorrow.	ส่งข้อความของวันนี้ทันที ข้อความประจำวันจะรอส่งอีกครั้งในวันพรุ่งนี้
-Turn on Keep a streak going first	เปิด "รักษาสตรีคไว้อย่างต่อเนื่อง" ก่อน
 Sending the message	กำลังส่งข้อความ
 A message is already on its way	มีข้อความกำลังส่งอยู่แล้ว
 Enter who to message below to start.	ป้อนผู้ที่จะส่งข้อความถึงด้านล่างเพื่อเริ่มต้น
@@ -4778,7 +4775,6 @@ Hide the + on my profile photo	ซ่อนเครื่องหมาย + �
 # context: Help under that switch
 Take the small blue plus button off your picture on your own profile.	เอาปุ่มบวกสีฟ้าเล็กๆ ออกจากรูปของคุณในโปรไฟล์ของคุณเอง
 Hours between messages	ชั่วโมงระหว่างข้อความ
-A new message goes out every time this many hours pass. Set it to 0 for one message a day at the time below.	ส่งข้อความใหม่ทุกครั้งที่ครบจำนวนชั่วโมงนี้ ตั้งเป็น 0 เพื่อส่งวันละหนึ่งข้อความตามเวลาด้านล่าง
 Once a day	วันละครั้ง
 Send a random emoji	ส่งอีโมจิแบบสุ่ม
 Each message is one of your emojis, picked at random. Turn it off to send the text in Message.	แต่ละข้อความคืออีโมจิของคุณหนึ่งตัวที่สุ่มเลือก ปิดเพื่อส่งข้อความในช่องข้อความแทน
@@ -4894,3 +4890,44 @@ The picture stays cleaner, and the file gets larger.	ภาพสะอาดข
 Stabilization	กันสั่น
 Smooths out shaky hands. The picture gets a bit narrower.	ลดการสั่นของมือ ภาพจะแคบลงเล็กน้อย
 Film with stabilization	ถ่ายพร้อมกันสั่น
+You can bring it back until %1$s	กู้คืนได้ถึง %1$s
+Ends on %1$s if you don't both write	จะสิ้นสุด %1$s ถ้าไม่ได้ส่งข้อความหากันทั้งคู่
+Gets no messages	ไม่ได้รับข้อความ
+Couldn't open the chat. Try again.	เปิดแชทไม่ได้ ลองอีกครั้ง
+Tap to bring it back. You have until %1$s.	แตะเพื่อกู้คืน คุณมีเวลาถึง %1$s
+Your streak with %1$s ended	สตรีคของคุณกับ %1$s สิ้นสุดแล้ว
+Sent today at %1$s	ส่งแล้ววันนี้เวลา %1$s
+Sent yesterday at %1$s	ส่งแล้วเมื่อวานเวลา %1$s
+Goes out today at %1$s	จะส่งวันนี้เวลา %1$s
+Goes out tomorrow at %1$s	จะส่งพรุ่งนี้เวลา %1$s
+Your streaks	สตรีคของคุณ
+Can be brought back	กู้คืนได้
+Bring back	กู้คืน
+Add someone	เพิ่มคน
+No streaks yet. They show up here by themselves once TikTok starts counting one.	ยังไม่มีสตรีค จะปรากฏที่นี่เองเมื่อ TikTok เริ่มนับ
+Turn it on, and everyone you have a streak with gets a message in time, every day.	เปิดไว้ แล้วทุกคนที่คุณมีสตรีคด้วยจะได้รับข้อความทันเวลาทุกวัน
+More settings	การตั้งค่าเพิ่มเติม
+Fewer settings	การตั้งค่าน้อยลง
+Say when a streak can be brought back	แจ้งเมื่อกู้คืนสตรีคได้
+If a streak ends anyway, a notification says so and opens TikTok's own window where you bring it back. TikTok allows a few of those a month.	ถ้าสตรีคยังสิ้นสุดอยู่ดี การแจ้งเตือนจะบอกและเปิดหน้าต่างของ TikTok ที่ใช้กู้คืน TikTok อนุญาตเดือนละไม่กี่ครั้ง
+What goes out	สิ่งที่ส่ง
+When	เมื่อไร
+How often a message goes out. At 0 it goes once a day, at a set time.	ส่งข้อความบ่อยแค่ไหน ถ้าเป็น 0 จะส่งวันละครั้งตามเวลาที่ตั้งไว้
+An exact time, chosen people, your own text, sparks and missed messages.	เวลาที่แน่นอน คนที่เลือก ข้อความของคุณเอง สปาร์ค และข้อความที่พลาด
+Who they're with, when and what goes out	กับใคร เมื่อไร และส่งอะไร
+Do the streak pet's tasks	ทำภารกิจของสัตว์เลี้ยงสตรีค
+Sends 2 videos from For You and 10 messages to whoever you pick.	ส่ง 2 วิดีโอจากสำหรับคุณและ 10 ข้อความให้คนที่คุณเลือก
+Whose tasks to do?	ทำภารกิจของใคร?
+Send	ส่ง
+No streaks yet	ยังไม่มีสตรีค
+Scroll the For You feed a little first	เลื่อนดูฟีดสำหรับคุณสักหน่อยก่อน
+Doing the pet's tasks. Keep TikTok open.	กำลังทำภารกิจ เปิด TikTok ค้างไว้
+The pet's tasks are done on your side	ภารกิจฝั่งคุณเสร็จแล้ว
+Not every task went out. Try again later.	ส่งไม่ครบ ลองใหม่ภายหลัง
+Telegram channel	ช่อง Telegram
+Open the channel	เปิดช่อง
+Copy the link	คัดลอกลิงก์
+Share with friends	แชร์กับเพื่อน
+LuxTik and LuxGram, new versions: %1$s	LuxTik และ LuxGram เวอร์ชันใหม่: %1$s
+New versions, and a link for your friends	เวอร์ชันใหม่และลิงก์สำหรับเพื่อนของคุณ
+telegram luxgram update friends	telegram luxgram อัปเดต เพื่อน

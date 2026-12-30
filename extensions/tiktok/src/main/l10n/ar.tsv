@@ -1871,7 +1871,6 @@ Keep playing in the background is on in LuxTik's Playback settings, so TikTok ge
 Let the last video finish	السماح للفيديو الأخير بالانتهاء
 When the budget runs out, the video on screen plays to its end before the hold starts, and you can't swipe to another video meanwhile. If the fade already dimmed the feed, the hold starts right away. Needs a hold. It waits %1$d minutes at most.	عندما ينفد الحد، يكمل الفيديو على الشاشة حتى نهايته قبل بدء القفل، ولا يمكنك التمرير إلى فيديو آخر في هذه الأثناء. إذا كان التلاشي قد خفت الخلاصة بالفعل، يبدأ القفل فورا. يتطلب قفلا. ينتظر %1$d دقيقة على الأكثر.
 The feed stops when this video ends.	تتوقف الخلاصة عند انتهاء هذا الفيديو.
-Streak	سلسلة
 Keep a streak going	الحفاظ على السلسلة
 Who to message	المرسل إليه
 When to send	وقت الإرسال
@@ -1882,8 +1881,6 @@ What gets sent each day.	ما يتم إرساله كل يوم.
 Send a spark instead	إرسال شرارة بدلًا من ذلك
 Sends TikTok's own spark, the one the streak button in a chat sends, in place of the message.	يرسل شرارة تيك توك نفسها، التي يرسلها زر السلسلة في المحادثة، بدلًا من الرسالة.
 Send it now	أرسله الآن
-Sends today's message right away. The daily one then waits for tomorrow.	يرسل رسالة اليوم فورا. أما الرسالة اليومية فتنتظر حتى الغد.
-Turn on Keep a streak going first	اجعل الحفاظ على السلسلة يعمل أولاً
 Sending the message	يتم إرسال الرسالة
 A message is already on its way	رسالة في الطريق بالفعل
 Enter who to message below to start.	أدخل من تريد مراسلته أدناه للبدء.
@@ -5062,7 +5059,6 @@ Hide the + on my profile photo	إخفاء علامة + على صورة ملفي 
 # context: Help under that switch
 Take the small blue plus button off your picture on your own profile.	إزالة زر الزائد الأزرق الصغير من صورتك في ملفك الشخصي.
 Hours between messages	الساعات بين الرسائل
-A new message goes out every time this many hours pass. Set it to 0 for one message a day at the time below.	تُرسل رسالة جديدة كلما مر هذا العدد من الساعات. اختر 0 لإرسال رسالة واحدة يوميا في الوقت أدناه.
 Once a day	مرة في اليوم
 Send a random emoji	إرسال رمز تعبيري عشوائي
 Each message is one of your emojis, picked at random. Turn it off to send the text in Message.	كل رسالة هي أحد رموزك التعبيرية، يُختار عشوائيا. أوقفه لإرسال النص الموجود في الرسالة.
@@ -5182,3 +5178,44 @@ The picture stays cleaner, and the file gets larger.	تبقى الصورة أن�
 Stabilization	التثبيت
 Smooths out shaky hands. The picture gets a bit narrower.	يخفف اهتزاز اليدين. تصبح الصورة أضيق قليلًا.
 Film with stabilization	التصوير مع التثبيت
+You can bring it back until %1$s	يمكنك استعادتها حتى %1$s
+Ends on %1$s if you don't both write	تنتهي في %1$s إذا لم يكتب كلاكما
+Gets no messages	لا يتلقى رسائل
+Couldn't open the chat. Try again.	تعذر فتح المحادثة. حاول مرة أخرى.
+Tap to bring it back. You have until %1$s.	اضغط لاستعادتها. لديك حتى %1$s.
+Your streak with %1$s ended	انتهت سلسلتك مع %1$s
+Sent today at %1$s	أُرسلت اليوم الساعة %1$s
+Sent yesterday at %1$s	أُرسلت أمس الساعة %1$s
+Goes out today at %1$s	تُرسل اليوم الساعة %1$s
+Goes out tomorrow at %1$s	تُرسل غدا الساعة %1$s
+Your streaks	سلاسلك
+Can be brought back	يمكن استعادتها
+Bring back	استعادة
+Add someone	إضافة شخص
+No streaks yet. They show up here by themselves once TikTok starts counting one.	لا توجد سلاسل بعد. تظهر هنا تلقائيا عندما يبدأ TikTok في عدها.
+Turn it on, and everyone you have a streak with gets a message in time, every day.	فعّله ليتلقى كل من لديك سلسلة معه رسالة في الوقت المناسب كل يوم.
+More settings	إعدادات أكثر
+Fewer settings	إعدادات أقل
+Say when a streak can be brought back	التنبيه عندما يمكن استعادة سلسلة
+If a streak ends anyway, a notification says so and opens TikTok's own window where you bring it back. TikTok allows a few of those a month.	إذا انتهت سلسلة رغم ذلك، يخبرك إشعار ويفتح نافذة TikTok التي تستعيدها منها. يسمح TikTok بذلك بضع مرات في الشهر.
+What goes out	ما الذي يُرسل
+When	متى
+How often a message goes out. At 0 it goes once a day, at a set time.	كم مرة تُرسل رسالة. عند 0 تُرسل مرة يوميا في وقت محدد.
+An exact time, chosen people, your own text, sparks and missed messages.	وقت محدد وأشخاص مختارون ونصك الخاص والشرارات والرسائل الفائتة.
+Who they're with, when and what goes out	مع من ومتى وما الذي يُرسل
+Do the streak pet's tasks	إنجاز مهام أليف السلسلة
+Sends 2 videos from For You and 10 messages to whoever you pick.	يرسل مقطعي فيديو من صفحة لك و10 رسائل إلى من تختاره.
+Whose tasks to do?	مهام من تريد إنجازها؟
+Send	إرسال
+No streaks yet	لا توجد سلاسل بعد
+Scroll the For You feed a little first	مرر صفحة لك قليلا أولا
+Doing the pet's tasks. Keep TikTok open.	جار إنجاز المهام. أبق TikTok مفتوحا.
+The pet's tasks are done on your side	اكتمل الجزء الخاص بك من المهام
+Not every task went out. Try again later.	لم يُرسل كل شيء. حاول لاحقا.
+Telegram channel	قناة Telegram
+Open the channel	فتح القناة
+Copy the link	نسخ الرابط
+Share with friends	المشاركة مع الأصدقاء
+LuxTik and LuxGram, new versions: %1$s	LuxTik وLuxGram، إصدارات جديدة: %1$s
+New versions, and a link for your friends	إصدارات جديدة ورابط لأصدقائك
+telegram luxgram update friends	تيليجرام luxgram تحديث أصدقاء

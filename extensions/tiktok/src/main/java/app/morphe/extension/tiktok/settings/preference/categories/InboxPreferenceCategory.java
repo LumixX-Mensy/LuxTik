@@ -12,12 +12,10 @@ import android.preference.PreferenceScreen;
 
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.ImmediateAction;
-import app.morphe.extension.tiktok.inbox.AutoStreak;
 import app.morphe.extension.tiktok.inbox.InboxKinds;
 import app.morphe.extension.tiktok.inbox.KeepUnsent;
 import app.morphe.extension.tiktok.inbox.NoticeKinds;
 import app.morphe.extension.tiktok.inbox.StreakCardEditor;
-import app.morphe.extension.tiktok.inbox.StreakPicker;
 import app.morphe.extension.tiktok.inbox.UnreadCounts;
 import app.morphe.extension.tiktok.settings.L10n;
 import app.morphe.extension.tiktok.settings.Settings;
@@ -25,15 +23,10 @@ import app.morphe.extension.tiktok.settings.SettingsStatus;
 import app.morphe.extension.tiktok.settings.preference.ChoicePreference;
 import app.morphe.extension.tiktok.settings.preference.ClearActivityLogPreference;
 import app.morphe.extension.tiktok.settings.preference.ClearKeptMessagesPreference;
-import app.morphe.extension.tiktok.settings.preference.ClockTimePreference;
 import app.morphe.extension.tiktok.settings.preference.InputTextPreference;
-import app.morphe.extension.tiktok.settings.preference.MissedStreakPreference;
-import app.morphe.extension.tiktok.settings.preference.NumberInputPreference;
 import app.morphe.extension.tiktok.settings.preference.NoticeKindChecklistPreference;
 import app.morphe.extension.tiktok.settings.preference.RebuildMessageSearchPreference;
 import app.morphe.extension.tiktok.settings.preference.SectionHeadingPreference;
-import app.morphe.extension.tiktok.settings.preference.SendStreakNowPreference;
-import app.morphe.extension.tiktok.settings.preference.StreakEmojiPreference;
 import app.morphe.extension.tiktok.settings.preference.ShowActivityLogPreference;
 import app.morphe.extension.tiktok.settings.preference.ShowBlocksPreference;
 import app.morphe.extension.tiktok.settings.preference.TogglePreference;
@@ -68,7 +61,6 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                 || SettingsStatus.notificationControlsEnabled
                 || SettingsStatus.keepUnsentEnabled
                 || SettingsStatus.suggestedVideoPushBlockEnabled
-                || SettingsStatus.autoStreakEnabled
                 || SettingsStatus.hideReadReceiptsEnabled
                 || SettingsStatus.readAllChatsEnabled
                 || SettingsStatus.readAlertsEnabled
@@ -582,9 +574,6 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
                     Settings.SPLIT_ACTIVITY_LIST
             ));
         }
-        if (SettingsStatus.autoStreakEnabled) {
-            addStreakRows(context);
-        }
         if (SettingsStatus.keepUnsentEnabled) {
             addKeepUnsentRows(context);
         }
@@ -615,160 +604,6 @@ public final class InboxPreferenceCategory extends ConditionalPreferenceCategory
             ));
             addPreference(new ShowBlocksPreference(context));
         }
-    }
-
-    private void addStreakRows(Context context) {
-        addPreference(new SectionHeadingPreference(context, "Streak"));
-        TogglePreference keep = new TogglePreference(
-                context,
-                "Keep a streak going",
-                "Sends a message to everyone you have a streak with, so your streaks keep going on days you don't open TikTok.",
-                Settings.AUTO_STREAK
-        );
-        Runnable refresh = () -> keep.showExtraLine(AutoStreak.statusLine(context));
-        refresh.run();
-        // Each listener runs before the change is saved, so the work waits for the next turn of
-        // the main thread, by which time the setting holds the new value.
-        keep.setOnPreferenceChangeListener((preference, value) -> {
-            boolean on = Boolean.TRUE.equals(value);
-            Utils.runOnMainThread(() -> {
-                AutoStreak.settingsChanged(context, on);
-                refresh.run();
-            });
-            return true;
-        });
-        addPreference(keep);
-
-        TogglePreference everyone = new TogglePreference(
-                context,
-                "Everyone you have a streak with",
-                "Finds everyone TikTok shows a streak for in your private chats and messages them. New streaks join on their own.",
-                Settings.AUTO_STREAK_EVERYONE
-        );
-        everyone.showExtraLine(AutoStreak.everyoneLine(context));
-        everyone.setOnPreferenceChangeListener((preference, value) -> {
-            Utils.runOnMainThread(() -> {
-                AutoStreak.recipientChanged(context, Settings.AUTO_STREAK_RECIPIENT.get());
-                everyone.showExtraLine(AutoStreak.everyoneLine(context));
-                refresh.run();
-            });
-            return true;
-        });
-        addPreference(everyone);
-
-        InputTextPreference who = new InputTextPreference(
-                context,
-                "Who to message",
-                "Usernames or group chat names, separated by commas or new lines. Each chat must already exist. A group is found by the name your Inbox shows for it.",
-                Settings.AUTO_STREAK_RECIPIENT
-        ).withFreeTextKeyboard().withNote(value -> AutoStreak.recipientNote(context, value));
-        who.setOnPreferenceChangeListener((preference, value) -> {
-            String before = Settings.AUTO_STREAK_RECIPIENT.get();
-            Utils.runOnMainThread(() -> {
-                AutoStreak.recipientChanged(context, before);
-                refresh.run();
-            });
-            return true;
-        });
-        addPreference(who);
-        addPreference(new StreakPicker(context, who, refresh));
-
-        // A moved time makes one already past today wait for tomorrow.
-        Preference.OnPreferenceChangeListener timeMoved = (preference, value) -> {
-            Utils.runOnMainThread(() -> {
-                AutoStreak.settingsChanged(context, true);
-                refresh.run();
-            });
-            return true;
-        };
-        NumberInputPreference interval = new NumberInputPreference(
-                context,
-                "Hours between messages",
-                "A new message goes out every time this many hours pass. Set it to 0 for one message a day at the time below.",
-                Settings.AUTO_STREAK_INTERVAL,
-                "%1$s hour",
-                "%1$s hours"
-        ).zeroMeans("Once a day").withSlider();
-        interval.setOnPreferenceChangeListener(timeMoved);
-        addPreference(interval);
-
-        ClockTimePreference when = new ClockTimePreference(
-                context,
-                "When to send",
-                "The time of day the message goes out.",
-                Settings.AUTO_STREAK_MINUTE
-        );
-        when.setOnPreferenceChangeListener(timeMoved);
-        addPreference(when);
-
-        TogglePreference random = new TogglePreference(
-                context,
-                "Random time each day",
-                "Sends at a different time each day, somewhere between When to send and Latest time.",
-                Settings.AUTO_STREAK_RANDOM
-        );
-        random.setOnPreferenceChangeListener(timeMoved);
-        addPreference(random);
-
-        ClockTimePreference latest = new ClockTimePreference(
-                context,
-                "Latest time",
-                "The end of the random window. If it's earlier than When to send, the window runs past midnight.",
-                Settings.AUTO_STREAK_LATEST_MINUTE
-        );
-        latest.setOnPreferenceChangeListener(timeMoved);
-        addPreference(latest);
-
-        TogglePreference eachTime = new TogglePreference(
-                context,
-                "A different time for each chat",
-                "Each chat gets a random time of its own in the window, so the messages don't all go out at once.",
-                Settings.AUTO_STREAK_RANDOM_EACH
-        );
-        eachTime.setOnPreferenceChangeListener(timeMoved);
-        addPreference(eachTime);
-
-        addPreference(new TogglePreference(
-                context,
-                "Send a random GIF",
-                "Each message is a GIF or sticker picked at random from the ones you sent lately and the ones you saved. If you have none, your emoji or message goes instead.",
-                Settings.AUTO_STREAK_RANDOM_STICKER
-        ));
-        addPreference(new TogglePreference(
-                context,
-                "Send a random emoji",
-                "Each message is one of your emojis, picked at random. Turn it off to send the text in Message.",
-                Settings.AUTO_STREAK_RANDOM_EMOJI
-        ));
-        addPreference(new StreakEmojiPreference(context));
-        addPreference(new InputTextPreference(
-                context,
-                "Message",
-                "What gets sent each day.",
-                Settings.AUTO_STREAK_MESSAGE
-        ));
-        addPreference(new TogglePreference(
-                context,
-                "A different message for each chat",
-                "Picks one message a day for each chat from the lines in Message. Put each message on a line of its own.",
-                Settings.AUTO_STREAK_MIX
-        ));
-        addPreference(new TogglePreference(
-                context,
-                "Add built-in messages",
-                "Adds a few short emoji messages that come with LuxTik to the ones it picks from.",
-                Settings.AUTO_STREAK_BUILT_IN
-        ));
-        TogglePreference spark = new TogglePreference(
-                context,
-                "Send a spark instead",
-                "Sends TikTok's own spark, the one the streak button in a chat sends, in place of the message.",
-                Settings.AUTO_STREAK_SPARK
-        );
-        addPreference(spark);
-        addPreference(new StreakPicker(context, spark));
-        addPreference(new SendStreakNowPreference(context, refresh));
-        addPreference(new MissedStreakPreference(context));
     }
 
     private static final class CreateStreakCard extends Preference implements ImmediateAction {

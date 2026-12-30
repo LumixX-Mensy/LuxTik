@@ -4528,6 +4528,7 @@ public class SettingsL10nTest {
             assertFalse("the tap on Start today over was not taken back, so the next language"
                             + " will not see the untapped wording",
                     app.morphe.extension.tiktok.wellbeing.SessionBudget.canUndoClear());
+            new app.morphe.extension.tiktok.settings.preference.categories.StreakPreferenceCategory(activity, screen);
             new InboxPreferenceCategory(activity, screen);
             new SharePreferenceCategory(activity, screen);
             new SimSpoofPreferenceCategory(activity, screen);
@@ -4545,7 +4546,7 @@ public class SettingsL10nTest {
                     "Choose what reaches your feed", "Arrange your feed and bottom tabs",
                     "Captions, gestures and on-screen controls", "Quality, speed and auto-advance",
                     "Daily budgets, reminders and the hold", "Filters, translation and copy options",
-                    "Quality, files, subtitles and hand-off", "People, shortcuts and sending controls",
+                    "Quality, files, subtitles and hand-off", "People, shortcuts and sending controls", "Streaks", "Who they're with, when and what goes out",
                     "Choose which rows and controls appear", "Tracking, device access and links",
                     "Country and network preferences", "Layout, search, profile and system",
                     "Pause LuxTik, logging, hook status and reports",

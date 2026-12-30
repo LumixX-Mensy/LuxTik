@@ -231,7 +231,8 @@ public class SettingsCardsTest {
 
     private static boolean splitsCard(Object item) {
         return item instanceof SectionHeadingPreference || item instanceof PreferenceCategory
-                || item instanceof SettingsStatusPreference || item instanceof SettingsHeaderPreference;
+                || item instanceof SettingsStatusPreference || item instanceof SettingsHeaderPreference
+                || item instanceof OwnCard;
     }
 
     /** Reset to defaults ends a page on a card of its own. */

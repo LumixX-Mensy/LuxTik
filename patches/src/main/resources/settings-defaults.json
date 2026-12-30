@@ -786,6 +786,8 @@
       "auto_streak",
       "auto_streak_recipient",
       "auto_streak_everyone",
+      "auto_streak_skip",
+      "auto_streak_restore_notice",
       "auto_streak_minute",
       "auto_streak_random",
       "auto_streak_latest_minute",
@@ -1579,6 +1581,18 @@
     "auto_streak_everyone": {
       "field": "AUTO_STREAK_EVERYONE",
       "key": "auto_streak_everyone",
+      "type": "boolean",
+      "default": true
+    },
+    "auto_streak_skip": {
+      "field": "AUTO_STREAK_SKIP",
+      "key": "auto_streak_skip",
+      "type": "string",
+      "default": ""
+    },
+    "auto_streak_restore_notice": {
+      "field": "AUTO_STREAK_RESTORE",
+      "key": "auto_streak_restore_notice",
       "type": "boolean",
       "default": true
     },

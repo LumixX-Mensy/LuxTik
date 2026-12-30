@@ -1684,7 +1684,6 @@ Keep playing in the background is on in LuxTik's Playback settings, so TikTok ge
 Let the last video finish	Son videonun bitmesine izin ver
 When the budget runs out, the video on screen plays to its end before the hold starts, and you can't swipe to another video meanwhile. If the fade already dimmed the feed, the hold starts right away. Needs a hold. It waits %1$d minutes at most.	Bütçe bittiğinde ekrandaki video, bekletme başlamadan önce sonuna kadar oynar ve bu sırada başka bir videoya kaydıramazsın. Karartma akışı zaten karartmışsa bekletme hemen başlar. Bir bekletme gerekir. En fazla %1$d dakika bekler.
 The feed stops when this video ends.	Bu video bitince akış durur.
-Streak	Seri
 Keep a streak going	Bir seriyi sürdür
 Who to message	Kime yazılsın
 When to send	Ne zaman gönderilsin
@@ -1695,8 +1694,6 @@ What gets sent each day.	Her gün gönderilecek olan.
 Send a spark instead	Bunun yerine kıvılcım gönder
 Sends TikTok's own spark, the one the streak button in a chat sends, in place of the message.	Mesaj yerine TikTok'un kendi kıvılcımını, sohbetteki seri düğmesinin gönderdiğini gönderir.
 Send it now	Şimdi gönder
-Sends today's message right away. The daily one then waits for tomorrow.	Bugünün mesajını hemen gönderir. Günlük mesaj o zaman yarını bekler.
-Turn on Keep a streak going first	Önce Bir seriyi sürdür seçeneğini aç
 Sending the message	Mesaj gönderiliyor
 A message is already on its way	Zaten bir mesaj yolda
 Enter who to message below to start.	Başlamak için aşağıya kime yazılacağını gir.
@@ -4775,7 +4772,6 @@ Hide the + on my profile photo	Profil fotoğrafımdaki + işaretini gizle
 # context: Help under that switch
 Take the small blue plus button off your picture on your own profile.	Kendi profilinde fotoğrafının üzerindeki küçük mavi artı düğmesini kaldırır.
 Hours between messages	Mesajlar arasındaki saat
-A new message goes out every time this many hours pass. Set it to 0 for one message a day at the time below.	Bu kadar saat her geçtiğinde yeni bir mesaj gönderilir. Aşağıdaki saatte günde bir mesaj için 0 yapın.
 Once a day	Günde bir kez
 Send a random emoji	Rastgele emoji gönder
 Each message is one of your emojis, picked at random. Turn it off to send the text in Message.	Her mesaj, rastgele seçilen emojilerinizden biridir. Mesaj satırındaki metni göndermek için kapatın.
@@ -4891,3 +4887,44 @@ The picture stays cleaner, and the file gets larger.	Görüntü daha temiz kalı
 Stabilization	Sabitleme
 Smooths out shaky hands. The picture gets a bit narrower.	El titremesini yumuşatır. Görüntü biraz daralır.
 Film with stabilization	Sabitlemeyle çek
+You can bring it back until %1$s	%1$s tarihine kadar geri getirebilirsin
+Ends on %1$s if you don't both write	İkiniz de yazmazsanız %1$s tarihinde biter
+Gets no messages	Mesaj almıyor
+Couldn't open the chat. Try again.	Sohbet açılamadı. Tekrar dene.
+Tap to bring it back. You have until %1$s.	Geri getirmek için dokun. Son tarih: %1$s.
+Your streak with %1$s ended	%1$s ile serin bitti
+Sent today at %1$s	Bugün saat %1$s gönderildi
+Sent yesterday at %1$s	Dün saat %1$s gönderildi
+Goes out today at %1$s	Bugün saat %1$s gönderilecek
+Goes out tomorrow at %1$s	Yarın saat %1$s gönderilecek
+Your streaks	Serilerin
+Can be brought back	Geri getirilebilir
+Bring back	Geri getir
+Add someone	Birini ekle
+No streaks yet. They show up here by themselves once TikTok starts counting one.	Henüz seri yok. TikTok saymaya başlayınca burada kendiliğinden görünürler.
+Turn it on, and everyone you have a streak with gets a message in time, every day.	Aç, serin olan herkes her gün zamanında bir mesaj alsın.
+More settings	Daha fazla ayar
+Fewer settings	Daha az ayar
+Say when a streak can be brought back	Bir seri geri getirilebildiğinde haber ver
+If a streak ends anyway, a notification says so and opens TikTok's own window where you bring it back. TikTok allows a few of those a month.	Bir seri yine de biterse bir bildirim haber verir ve onu geri getirdiğin TikTok penceresini açar. TikTok buna ayda birkaç kez izin verir.
+What goes out	Ne gönderilir
+When	Ne zaman
+How often a message goes out. At 0 it goes once a day, at a set time.	Mesajın ne sıklıkla gönderileceği. 0 olursa günde bir kez, belirli bir saatte gönderilir.
+An exact time, chosen people, your own text, sparks and missed messages.	Kesin saat, seçilen kişiler, kendi metnin, kıvılcımlar ve kaçırılan mesajlar.
+Who they're with, when and what goes out	Kimlerle, ne zaman ve ne gönderildiği
+Do the streak pet's tasks	Seri evcil hayvanının görevlerini yap
+Sends 2 videos from For You and 10 messages to whoever you pick.	Seçtiğin kişilere Senin İçin'den 2 video ve 10 mesaj gönderir.
+Whose tasks to do?	Kimin görevleri yapılsın?
+Send	Gönder
+No streaks yet	Henüz seri yok
+Scroll the For You feed a little first	Önce Senin İçin akışını biraz kaydır
+Doing the pet's tasks. Keep TikTok open.	Görevler yapılıyor. TikTok'u açık tut.
+The pet's tasks are done on your side	Görevlerin senin tarafın tamam
+Not every task went out. Try again later.	Hepsi gönderilemedi. Daha sonra tekrar dene.
+Telegram channel	Telegram kanalı
+Open the channel	Kanalı aç
+Copy the link	Bağlantıyı kopyala
+Share with friends	Arkadaşlarla paylaş
+LuxTik and LuxGram, new versions: %1$s	LuxTik ve LuxGram, yeni sürümler: %1$s
+New versions, and a link for your friends	Yeni sürümler ve arkadaşların için bir bağlantı
+telegram luxgram update friends	telegram luxgram güncelleme arkadaşlar

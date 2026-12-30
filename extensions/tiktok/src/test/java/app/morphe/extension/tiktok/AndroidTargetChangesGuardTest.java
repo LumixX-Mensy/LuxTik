@@ -216,6 +216,9 @@ public class AndroidTargetChangesGuardTest {
                         + "still fits once GitHub's sign-in page wraps it");
         REVIEWED_ADDRESSES.put("https://ko-fi.com/X8K126YVER",
                 "not fetched: the Support row, opened in the reader's browser");
+        REVIEWED_ADDRESSES.put("https://t.me/LuXGrame",
+                "not fetched: the Telegram channel row, opened in Telegram or the reader's browser, "
+                        + "or copied or shared as text");
         REVIEWED_ADDRESSES.put("https://support.tiktok.com/en/safety-hc/account-and-user-safety/"
                         + "content-violations-and-bans",
                 "not fetched: TikTok's help page for banned accounts under If your account gets "

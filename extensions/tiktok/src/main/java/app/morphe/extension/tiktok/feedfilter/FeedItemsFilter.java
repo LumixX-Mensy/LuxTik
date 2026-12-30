@@ -259,6 +259,7 @@ public final class FeedItemsFilter {
         markMainFeed(feedItemList);
         app.morphe.extension.tiktok.interaction.KeptFeed.withoutRepeats(feedItemList);
         filterList(feedItemList);
+        if (feedItemList != null) app.morphe.extension.tiktok.inbox.StreakTasks.seen(feedItemList.items);
     }
 
     /**

@@ -711,6 +711,21 @@ public class Settings extends BaseSettings {
      */
     public static final BooleanSetting AUTO_STREAK_EVERYONE = new BooleanSetting(
             "auto_streak_everyone", TRUE, false, Setting.parent(AUTO_STREAK));
+    /**
+     * LuxTik: the chats {@link #AUTO_STREAK_EVERYONE} leaves out, by TikTok's id for each,
+     * separated by commas: the people switched off on the streak page. See StreakPeople.
+     */
+    public static final StringSetting AUTO_STREAK_SKIP =
+            new StringSetting("auto_streak_skip", "", false, Setting.parent(AUTO_STREAK));
+    /**
+     * LuxTik: a notification when a streak ended and TikTok still takes it back, which opens
+     * TikTok's own window for that. On by default. See StreakRestore.
+     */
+    public static final BooleanSetting AUTO_STREAK_RESTORE = new BooleanSetting(
+            "auto_streak_restore_notice", TRUE, false, Setting.parent(AUTO_STREAK));
+    /** LuxTik: which ended streaks that notification was about already. One phone's history, so not in backups. */
+    public static final StringSetting AUTO_STREAK_RESTORE_TOLD =
+            new StringSetting("auto_streak_restore_told", "", false, false);
     /** The time of day to send, in minutes after midnight. Noon leaves room for retries. */
     public static final IntegerSetting AUTO_STREAK_MINUTE = new IntegerSetting(
             "auto_streak_minute", 12 * 60, false, Setting.parent(AUTO_STREAK)).withRange(0, 24 * 60 - 1);

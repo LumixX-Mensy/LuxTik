@@ -1816,7 +1816,6 @@ Send links to another app,Gửi liên kết sang ứng dụng khác
 Sending feedback,Đang gửi phản hồi
 Sending the message,Đang gửi tin nhắn
 "Sends TikTok's feed, search, comments and other app traffic through the proxy below. Videos and LIVE streams still connect directly. Saves and short-link lookups from LuxTik also connect directly, after their own address checks. Other apps aren't affected.","Gửi lưu lượng truy cập bảng tin, tìm kiếm, bình luận và các dữ liệu ứng dụng khác của TikTok qua proxy bên dưới. Video và luồng LIVE vẫn kết nối trực tiếp. Các lượt lưu và tra cứu liên kết rút gọn từ LuxTik cũng kết nối trực tiếp sau khi tự kiểm tra địa chỉ. Các ứng dụng khác không bị ảnh hưởng."
-Sends today's message right away. The daily one then waits for tomorrow.,Gửi ngay tin nhắn của ngày hôm nay. Tin nhắn hàng ngày sau đó sẽ chờ đến ngày mai.
 Sent to %1$d/%2$d chats. The rest still need a message.,Đã gửi tới %1$d/%2$d đoạn chat. Các đoạn chat còn lại vẫn cần gửi tin nhắn.
 Sent to %1$d/%2$d chats. They won't get another message today.,Đã gửi tới %1$d/%2$d đoạn chat. Họ sẽ không nhận thêm tin nhắn nào khác trong hôm nay.
 "Separate account handles or user IDs with commas. Videos from these accounts are always hidden. An entry between slashes, like /^news_/, is a search pattern checked against the handle and display name.","Phân tách handle hoặc ID người dùng bằng dấu phẩy. Video từ các tài khoản này luôn bị ẩn. Mục nằm giữa hai dấu gạch chéo, như /^news_/, là một mẫu tìm kiếm được kiểm tra so với handle và tên hiển thị."
@@ -2083,7 +2082,6 @@ Stories,Tin (Stories)
 Story,Tin (Story)
 Story position,Vị trí tin (story)
 Story saved to %1$s,Đã lưu tin (story) vào %1$s
-Streak,Chuỗi tin nhắn liên tục (Streak)
 Stream only,Chỉ luồng phát (Stream)
 "Stream only saves the room's own video, as before. Screen records what your phone shows while you watch, with the sound the app plays when TikTok has the microphone permission. Android asks you to allow screen recording each time, and shows its own notice while it records. A screen recording looks as sharp as the quality you're watching. Hold the Record button in a LIVE to change it.","Chỉ ghi luồng phát sẽ lưu video trực tiếp từ phòng LIVE như trước. Quay màn hình sẽ ghi lại những gì điện thoại hiển thị trong lúc xem, kèm theo âm thanh ứng dụng phát ra khi TikTok có quyền sử dụng micro. Hệ thống Android sẽ yêu cầu bạn cấp phép quay màn hình mỗi lần và hiển thị thông báo riêng trong quá trình ghi. Bản quay màn hình sẽ nét đúng bằng chất lượng bạn đang xem. Nhấn giữ nút Ghi hình trong LIVE để đổi."
 Strong blur,Mờ mạnh
@@ -2377,7 +2375,6 @@ Turn off the swipe to the side menu,Tắt cử chỉ vuốt mở menu bên
 Turn off the timer (TikTok closes at %1$s),Tắt bộ hẹn giờ (TikTok sẽ đóng vào %1$s)
 Turn off %1$s first.,Hãy tắt %1$s trước.
 Turn on %1$s first.,Hãy bật %1$s trước.
-Turn on Keep a streak going first,"Hãy bật ""Duy trì chuỗi liên tục"" trước"
 Turn on Thoughts,Bật tính năng Suy nghĩ
 Turn on overrides,Bật ghi đè
 "Turn the music disc at the bottom of the right column while a video plays, the way TikTok used to.","Xoay đĩa nhạc ở dưới cùng của cột bên phải trong khi phát video, giống như cách TikTok từng làm trước đây."
@@ -4136,7 +4133,6 @@ Image search is off for this post,Bài đăng này đã tắt tìm bằng hình 
 Hide the + on my profile photo,Ẩn dấu + trên ảnh hồ sơ của tôi
 Take the small blue plus button off your picture on your own profile.,Bỏ nút dấu cộng nhỏ màu xanh khỏi ảnh của bạn trên hồ sơ của chính bạn.
 Hours between messages,Số giờ giữa các tin nhắn
-A new message goes out every time this many hours pass. Set it to 0 for one message a day at the time below.,"Mỗi khi qua số giờ này, một tin nhắn mới được gửi. Đặt 0 để gửi mỗi ngày một tin vào giờ bên dưới."
 Once a day,Mỗi ngày một lần
 Send a random emoji,Gửi emoji ngẫu nhiên
 "Each message is one of your emojis, picked at random. Turn it off to send the text in Message.","Mỗi tin nhắn là một emoji của bạn, chọn ngẫu nhiên. Tắt để gửi nội dung trong Tin nhắn."
@@ -4252,3 +4248,44 @@ Film with more detail,Quay chi tiết hơn
 Stabilization,Chống rung
 Smooths out shaky hands. The picture gets a bit narrower.,Giảm rung tay. Khung hình hẹp hơn một chút.
 Film with stabilization,Quay có chống rung
+You can bring it back until %1$s,Bạn có thể khôi phục đến %1$s
+Ends on %1$s if you don't both write,Kết thúc vào %1$s nếu cả hai không nhắn
+Gets no messages,Không nhận tin nhắn
+Couldn't open the chat. Try again.,Không thể mở cuộc trò chuyện. Hãy thử lại.
+Tap to bring it back. You have until %1$s.,Nhấn để khôi phục. Bạn có thời gian đến %1$s.
+Your streak with %1$s ended,Chuỗi của bạn với %1$s đã kết thúc
+Sent today at %1$s,Đã gửi hôm nay lúc %1$s
+Sent yesterday at %1$s,Đã gửi hôm qua lúc %1$s
+Goes out today at %1$s,Sẽ gửi hôm nay lúc %1$s
+Goes out tomorrow at %1$s,Sẽ gửi ngày mai lúc %1$s
+Your streaks,Chuỗi của bạn
+Can be brought back,Có thể khôi phục
+Bring back,Khôi phục
+Add someone,Thêm người
+No streaks yet. They show up here by themselves once TikTok starts counting one.,Chưa có chuỗi nào. Chuỗi sẽ tự xuất hiện ở đây khi TikTok bắt đầu đếm.
+"Turn it on, and everyone you have a streak with gets a message in time, every day.","Bật lên, và mọi người đang có chuỗi với bạn sẽ nhận tin nhắn đúng lúc mỗi ngày."
+More settings,Thêm cài đặt
+Fewer settings,Bớt cài đặt
+Say when a streak can be brought back,Báo khi có thể khôi phục chuỗi
+"If a streak ends anyway, a notification says so and opens TikTok's own window where you bring it back. TikTok allows a few of those a month.","Nếu chuỗi vẫn kết thúc, một thông báo sẽ cho biết và mở cửa sổ của TikTok để khôi phục. TikTok cho phép việc này vài lần mỗi tháng."
+What goes out,Nội dung được gửi
+When,Khi nào
+"How often a message goes out. At 0 it goes once a day, at a set time.","Tần suất gửi tin nhắn. Khi là 0, mỗi ngày gửi một lần vào giờ đã đặt."
+"An exact time, chosen people, your own text, sparks and missed messages.","Giờ chính xác, người được chọn, nội dung của bạn, tia lửa và tin nhắn bị lỡ."
+"Who they're with, when and what goes out","Với ai, khi nào và gửi gì"
+Do the streak pet's tasks,Làm nhiệm vụ của thú cưng chuỗi
+Sends 2 videos from For You and 10 messages to whoever you pick.,Gửi 2 video từ Dành cho bạn và 10 tin nhắn cho người bạn chọn.
+Whose tasks to do?,Làm nhiệm vụ của ai?
+Send,Gửi
+No streaks yet,Chưa có chuỗi nào
+Scroll the For You feed a little first,Hãy lướt Dành cho bạn một chút trước
+Doing the pet's tasks. Keep TikTok open.,Đang làm nhiệm vụ. Hãy để TikTok mở.
+The pet's tasks are done on your side,Phần nhiệm vụ của bạn đã xong
+Not every task went out. Try again later.,Chưa gửi hết. Hãy thử lại sau.
+Telegram channel,Kênh Telegram
+Open the channel,Mở kênh
+Copy the link,Sao chép liên kết
+Share with friends,Chia sẻ với bạn bè
+"LuxTik and LuxGram, new versions: %1$s","LuxTik và LuxGram, phiên bản mới: %1$s"
+"New versions, and a link for your friends",Phiên bản mới và liên kết cho bạn bè
+telegram luxgram update friends,telegram luxgram cập nhật bạn bè
