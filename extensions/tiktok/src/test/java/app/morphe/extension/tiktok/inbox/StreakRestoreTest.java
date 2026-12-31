@@ -53,8 +53,16 @@ public class StreakRestoreTest {
         Settings.AUTO_STREAK.resetToDefault();
         Settings.AUTO_STREAK_RESTORE.resetToDefault();
         Settings.AUTO_STREAK_RESTORE_TOLD.resetToDefault();
+        Settings.AUTO_STREAK_RESTORE_AUTO.resetToDefault();
+        Settings.AUTO_STREAK_RESTORE_DONE.resetToDefault();
+        Settings.AUTO_STREAK_EVERYONE.resetToDefault();
+        Settings.AUTO_STREAK_SKIP.resetToDefault();
+        Settings.AUTO_STREAK_RECIPIENT.resetToDefault();
+        StreakCompensation.api = reflection;
         StreakFriends.forget();
     }
+
+    private static final StreakCompensation.Api reflection = StreakCompensation.api;
 
     private void streak(int uid, long end, long until, int left) {
         File file = context.getDatabasePath("db_im_contact-200");
@@ -105,5 +113,64 @@ public class StreakRestoreTest {
         Settings.AUTO_STREAK.save(false);
         StreakRestore.check(context);
         assertEquals(0, Shadows.shadowOf(manager).size());
+    }
+
+    @Test public void aStreakForSomeoneYouKeepComesBackByItself() {
+        streak(300, NOW - 3600, NOW + 100_000, 2);
+        Settings.AUTO_STREAK_EVERYONE.save(true);
+        java.util.List<String> called = new java.util.ArrayList<>();
+        StreakCompensation.api = conversation -> {
+            called.add(conversation);
+            return true;
+        };
+        StreakRestore.check(context);
+        assertEquals(java.util.List.of("0:1:200:300"), called);
+        var shown = Shadows.shadowOf(manager).getAllNotifications();
+        assertEquals("one notification, that it came back", 1, shown.size());
+        assertEquals("Your streak with Friend 300 is going again",
+                shown.get(0).extras.getString(Notification.EXTRA_TITLE));
+
+        manager.cancelAll();
+        called.clear();
+        StreakRestore.check(context);
+        assertTrue("the same streak is not brought back twice", called.isEmpty());
+        assertEquals(0, Shadows.shadowOf(manager).size());
+    }
+
+    @Test public void aFailedRestoreFallsBackToTheTapNotification() {
+        streak(300, NOW - 3600, NOW + 100_000, 2);
+        Settings.AUTO_STREAK_EVERYONE.save(true);
+        StreakCompensation.api = conversation -> false;
+        StreakRestore.check(context);
+        var shown = Shadows.shadowOf(manager).getAllNotifications();
+        assertEquals(1, shown.size());
+        assertEquals("Your streak with Friend 300 ended", shown.get(0).extras.getString(Notification.EXTRA_TITLE));
+    }
+
+    @Test public void autoRestoreOffOnlyNotifies() {
+        streak(300, NOW - 3600, NOW + 100_000, 2);
+        Settings.AUTO_STREAK_EVERYONE.save(true);
+        Settings.AUTO_STREAK_RESTORE_AUTO.save(false);
+        StreakCompensation.api = conversation -> {
+            throw new AssertionError("must not try to restore when auto is off");
+        };
+        StreakRestore.check(context);
+        var shown = Shadows.shadowOf(manager).getAllNotifications();
+        assertEquals(1, shown.size());
+        assertEquals("Your streak with Friend 300 ended", shown.get(0).extras.getString(Notification.EXTRA_TITLE));
+    }
+
+    @Test public void nobodyYouDidNotKeepIsBroughtBack() {
+        streak(300, NOW - 3600, NOW + 100_000, 2);
+        Settings.AUTO_STREAK_EVERYONE.save(false);
+        Settings.AUTO_STREAK_SKIP.save("0:1:200:300");
+        // everyone is off and this chat is switched off, so the ended streak is only told about, not restored.
+        StreakCompensation.api = conversation -> {
+            throw new AssertionError("must not restore somebody not kept");
+        };
+        StreakRestore.check(context);
+        var shown = Shadows.shadowOf(manager).getAllNotifications();
+        assertEquals(1, shown.size());
+        assertEquals("Your streak with Friend 300 ended", shown.get(0).extras.getString(Notification.EXTRA_TITLE));
     }
 }

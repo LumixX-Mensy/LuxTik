@@ -4289,3 +4289,7 @@ Share with friends,Chia sẻ với bạn bè
 "LuxTik and LuxGram, new versions: %1$s","LuxTik và LuxGram, phiên bản mới: %1$s"
 "New versions, and a link for your friends",Phiên bản mới và liên kết cho bạn bè
 telegram luxgram update friends,telegram luxgram cập nhật bạn bè
+Bring it back automatically,Tự động khôi phục
+"Brings an ended streak back by itself for the people on this page, without a tap, while TikTok still takes it back and a restore is left. Off: you only get the notification above.","Tự khôi phục chuỗi đã kết thúc cho những người trong trang này mà không cần chạm, khi TikTok vẫn còn khôi phục được và còn lượt khôi phục. Tắt: bạn chỉ nhận thông báo ở trên."
+Your streak with %1$s is going again,Chuỗi của bạn với %1$s lại tiếp tục
+Brought %1$d streaks back,Đã khôi phục %1$d chuỗi

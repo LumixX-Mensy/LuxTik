@@ -72,7 +72,76 @@ public final class StreakRestore {
     static void check(Context context) {
         if (!Settings.AUTO_STREAK.get() || !Settings.AUTO_STREAK_RESTORE.get()) return;
         StreakFriends.forget();
-        tell(context, StreakFriends.canComeBack(context, AutoStreak.account(), AutoStreak.now()));
+        List<StreakFriends.Friend> ended = StreakFriends.canComeBack(context, AutoStreak.account(), AutoStreak.now());
+        if (Settings.AUTO_STREAK_RESTORE_AUTO.get()) ended = bringBack(context, ended);
+        tell(context, ended);
+    }
+
+    /** Whether this ended streak is one the reader keeps: everyone, or named, and not switched off. */
+    private static boolean wanted(StreakFriends.Friend friend) {
+        if (StreakPeople.skipped().contains(friend.conversation)) return false;
+        if (Settings.AUTO_STREAK_EVERYONE.get()) return true;
+        List<String> typed = StreakMessenger.handlesOf(Settings.AUTO_STREAK_RECIPIENT.get());
+        return (!friend.handle.isEmpty() && typed.contains(friend.handle))
+                || typed.contains(StreakMessenger.keyOf(friend.name));
+    }
+
+    /**
+     * Brings back, by itself, the ended streaks for the people the reader keeps, each only once.
+     * Returns the ones still ended, for the tap notification to tell about as before.
+     */
+    static synchronized List<StreakFriends.Friend> bringBack(Context context, List<StreakFriends.Friend> ended) {
+        List<String> done = new ArrayList<>(Arrays.asList(Settings.AUTO_STREAK_RESTORE_DONE.get().split(",")));
+        done.remove("");
+        List<StreakFriends.Friend> stillEnded = new ArrayList<>();
+        List<String> brought = new ArrayList<>();
+        boolean changed = false;
+        for (StreakFriends.Friend friend : ended) {
+            if (!wanted(friend)) {
+                stillEnded.add(friend);
+                continue;
+            }
+            String mark = friend.conversation + "/" + friend.endsAt();
+            if (done.contains(mark)) continue; // already brought back before: never spend a restore twice.
+            if (StreakCompensation.restore(friend.conversation)) {
+                done.add(0, mark); // marked only once it worked, so a failed call is tried again next time.
+                changed = true;
+                brought.add(friend.name);
+            } else {
+                stillEnded.add(friend);
+            }
+        }
+        if (changed) {
+            Settings.AUTO_STREAK_RESTORE_DONE.save(TextUtils.join(",", done.subList(0, Math.min(done.size(), REMEMBERED))));
+        }
+        if (!brought.isEmpty()) toldBroughtBack(context, brought);
+        return stillEnded;
+    }
+
+    /** A plain notification once streaks came back on their own, naming who. */
+    private static void toldBroughtBack(Context context, List<String> names) {
+        NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager == null || (Build.VERSION.SDK_INT >= 24 && !manager.areNotificationsEnabled())) return;
+        Notification.Builder builder;
+        if (Build.VERSION.SDK_INT >= 26) {
+            manager.createNotificationChannel(new NotificationChannel(CHANNEL, L10n.t(context, "Streaks"),
+                    NotificationManager.IMPORTANCE_DEFAULT));
+            builder = new Notification.Builder(context, CHANNEL);
+        } else {
+            builder = new Notification.Builder(context);
+        }
+        String title = names.size() == 1
+                ? L10n.f(context, "Your streak with %1$s is going again", names.get(0))
+                : L10n.f(context, "Brought %1$d streaks back", names.size());
+        String text = TextUtils.join(", ", names);
+        int picture = context.getResources().getIdentifier("status_icon_l", "drawable", context.getPackageName());
+        manager.notify(NOTIFICATION + 0x10, builder
+                .setSmallIcon(picture != 0 ? picture : context.getApplicationInfo().icon)
+                .setContentTitle(title)
+                .setContentText(text)
+                .setStyle(new Notification.BigTextStyle().bigText(text))
+                .setAutoCancel(true)
+                .build());
     }
 
     /** One notification for each streak that ended since the last time, and never two for the same end. */

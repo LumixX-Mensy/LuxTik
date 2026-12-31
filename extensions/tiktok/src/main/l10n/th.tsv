@@ -4931,3 +4931,7 @@ Share with friends	แชร์กับเพื่อน
 LuxTik and LuxGram, new versions: %1$s	LuxTik และ LuxGram เวอร์ชันใหม่: %1$s
 New versions, and a link for your friends	เวอร์ชันใหม่และลิงก์สำหรับเพื่อนของคุณ
 telegram luxgram update friends	telegram luxgram อัปเดต เพื่อน
+Bring it back automatically	กู้คืนให้อัตโนมัติ
+Brings an ended streak back by itself for the people on this page, without a tap, while TikTok still takes it back and a restore is left. Off: you only get the notification above.	กู้คืนสตรีคที่สิ้นสุดให้เองสำหรับคนในหน้านี้โดยไม่ต้องแตะ ตราบใดที่ TikTok ยังกู้คืนได้และยังเหลือสิทธิ์กู้คืน ปิด: คุณจะได้รับเพียงการแจ้งเตือนด้านบน
+Your streak with %1$s is going again	สตรีคของคุณกับ %1$s กลับมาแล้ว
+Brought %1$d streaks back	กู้คืนสตรีคแล้ว %1$d รายการ

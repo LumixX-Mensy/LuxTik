@@ -4,6 +4,17 @@ LuxTik is built on [Hushfeed](https://github.com/SysAdminDoc/hushfeed). Its own 
 
 ## Unreleased
 
+## 1.0.5 (2026-12-30)
+
+### Features
+
+* A streak that ends now comes back by itself, for the people on your streak page, the moment LuxTik sees it ended, while TikTok still takes it back and a restore is left. `Bring it back automatically` turns it off, and then you get the old tap notification instead. TikTok still allows only a few restores a month.
+
+### Changes
+
+* On the streak page the pet is bigger and the number of days is drawn in the pet's own color, so its level reads at a glance.
+* The streak page no longer repeats the list of names in a `Who to message` box: the people list with its switches is the one place you pick who gets messages.
+
 ## 1.0.4 (2026-12-30)
 
 ### Features

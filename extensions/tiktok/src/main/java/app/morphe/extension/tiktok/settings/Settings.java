@@ -726,6 +726,15 @@ public class Settings extends BaseSettings {
     /** LuxTik: which ended streaks that notification was about already. One phone's history, so not in backups. */
     public static final StringSetting AUTO_STREAK_RESTORE_TOLD =
             new StringSetting("auto_streak_restore_told", "", false, false);
+    /**
+     * LuxTik: brings an ended streak back by itself, for the people kept on the streak page, while
+     * TikTok still takes it back and a restore is left. On by default. See StreakRestore.
+     */
+    public static final BooleanSetting AUTO_STREAK_RESTORE_AUTO = new BooleanSetting(
+            "auto_streak_restore_auto", TRUE, false, Setting.parent(AUTO_STREAK_RESTORE));
+    /** LuxTik: which ended streaks were already brought back by themselves, so none is tried twice. One phone's history. */
+    public static final StringSetting AUTO_STREAK_RESTORE_DONE =
+            new StringSetting("auto_streak_restore_done", "", false, false);
     /** The time of day to send, in minutes after midnight. Noon leaves room for retries. */
     public static final IntegerSetting AUTO_STREAK_MINUTE = new IntegerSetting(
             "auto_streak_minute", 12 * 60, false, Setting.parent(AUTO_STREAK)).withRange(0, 24 * 60 - 1);

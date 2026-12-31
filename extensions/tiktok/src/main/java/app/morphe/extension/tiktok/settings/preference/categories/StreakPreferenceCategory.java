@@ -107,6 +107,12 @@ public final class StreakPreferenceCategory extends ConditionalPreferenceCategor
                 "If a streak ends anyway, a notification says so and opens TikTok's own window where you bring it back. TikTok allows a few of those a month.",
                 Settings.AUTO_STREAK_RESTORE
         ));
+        addPreference(new TogglePreference(
+                context,
+                "Bring it back automatically",
+                "Brings an ended streak back by itself for the people on this page, without a tap, while TikTok still takes it back and a restore is left. Off: you only get the notification above.",
+                Settings.AUTO_STREAK_RESTORE_AUTO
+        ));
 
         addPreference(new SectionHeadingPreference(context, "What goes out"));
         addPreference(new TogglePreference(
@@ -156,7 +162,8 @@ public final class StreakPreferenceCategory extends ConditionalPreferenceCategor
                 AutoStreak.recipientChanged(context, Settings.AUTO_STREAK_RECIPIENT.get())));
         addPreference(more.under(everyone));
         addPreference(more.under(picker));
-        addPreference(more.under(who));
+        // The people list with its switches already shows and edits who gets messages, so the raw
+        // "Who to message" text field is not on the page: it only duplicated that list of names.
 
         ClockTimePreference when = new ClockTimePreference(
                 context,

@@ -4289,3 +4289,7 @@ Share with friends,分享给朋友
 "LuxTik and LuxGram, new versions: %1$s",LuxTik 和 LuxGram 新版本：%1$s
 "New versions, and a link for your friends",新版本和给朋友的链接
 telegram luxgram update friends,telegram luxgram 更新 朋友
+Bring it back automatically,自动找回
+"Brings an ended streak back by itself for the people on this page, without a tap, while TikTok still takes it back and a restore is left. Off: you only get the notification above.",为本页中的人自动找回已中断的连胜，无需点按，只要 TikTok 仍可找回且还有找回次数。关闭：你只会收到上面的通知.
+Your streak with %1$s is going again,你与 %1$s 的连胜又继续了
+Brought %1$d streaks back,已找回 %1$d 个连胜

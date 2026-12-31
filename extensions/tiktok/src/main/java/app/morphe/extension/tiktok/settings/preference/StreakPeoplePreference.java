@@ -234,14 +234,16 @@ public final class StreakPeoplePreference extends Preference implements OwnCard 
         }
         String days = person.days == 0 ? "" : L10n.quantity(context, person.days, "%1$s day", "%1$s days");
         if (person.days > 0) {
-            TextView count = words(context, String.valueOf(person.days), 16, SettingsUi.attentionColor(), true);
+            // The number is drawn in the pet's own color, so the color says the level at a glance.
+            TextView count = words(context, String.valueOf(person.days), 18,
+                    StreakPetView.topColor(person.petLevel, person.days), true);
             count.setSingleLine(true);
             StreakPetView pet = new StreakPetView(context);
             pet.grown(person.petLevel, person.days);
-            int tall = SettingsUi.dp(context, 36);
+            int tall = SettingsUi.dp(context, 44);
             side.addView(pet, new LinearLayout.LayoutParams(tall, tall));
             LinearLayout.LayoutParams after = new LinearLayout.LayoutParams(-2, -2);
-            after.setMarginStart(SettingsUi.dp(context, 4));
+            after.setMarginStart(SettingsUi.dp(context, 3));
             side.addView(count, after);
         }
         List<String> said = new ArrayList<>();

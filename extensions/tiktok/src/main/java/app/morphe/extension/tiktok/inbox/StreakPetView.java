@@ -46,6 +46,11 @@ public final class StreakPetView extends View {
         return look;
     }
 
+    /** The top color of the flame for this level: the day count is drawn in it, so the color tells the level. */
+    public static int topColor(int level, int days) {
+        return COLORS[look(level, days)][0];
+    }
+
     @Override protected void onDraw(Canvas canvas) {
         float size = Math.min(getWidth(), getHeight());
         if (size <= 0) return;

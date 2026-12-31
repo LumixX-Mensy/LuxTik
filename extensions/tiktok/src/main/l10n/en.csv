@@ -572,7 +572,10 @@ Brightness,Brightness
 Bring back,Bring back
 "Bring back TikTok's captions switch in its accessibility settings, and the caption controls on videos, when TikTok leaves them out. Captions only show on videos that have them.","Bring back TikTok's captions switch in its accessibility settings, and the caption controls on videos, when TikTok leaves them out. Captions only show on videos that have them."
 Bring back TikTok's translation,Bring back TikTok's translation
+Bring it back automatically,Bring it back automatically
+"Brings an ended streak back by itself for the people on this page, without a tap, while TikTok still takes it back and a restore is left. Off: you only get the notification above.","Brings an ended streak back by itself for the people on this page, without a tap, while TikTok still takes it back and a restore is left. Off: you only get the notification above."
 "Brings back the translation rows on TikTok's Language page, under Settings and privacy, for accounts that only see App language there.","Brings back the translation rows on TikTok's Language page, under Settings and privacy, for accounts that only see App language there."
+Brought %1$d streaks back,Brought %1$d streaks back
 Browse,Browse
 Budgets and reminders,Budgets and reminders
 Build details,Build details
@@ -4252,6 +4255,7 @@ Your settings,Your settings
 Your settings already match this preset,Your settings already match this preset
 Your sticker replaces the message while sparks are off.,Your sticker replaces the message while sparks are off.
 Your streak with %1$s ended,Your streak with %1$s ended
+Your streak with %1$s is going again,Your streak with %1$s is going again
 Your streaks,Your streaks
 Your video goes out as you filmed it,Your video goes out as you filmed it
 Your video stats,Your video stats
