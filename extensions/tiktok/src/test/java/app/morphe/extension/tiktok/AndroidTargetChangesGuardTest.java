@@ -155,10 +155,12 @@ public class AndroidTargetChangesGuardTest {
                     "safe: writes mmItems on the profile grid adapter the tapped cell belongs "
                             + "to, the same instance field GridSort writes, with a copy of the "
                             + "list minus the removed video, only when that list can't change"),
-            new ReviewedWrites("upload/HdUpload.java", 3,
-                    "safe: writes mBitrate, mCrf and mMaxRate, public instance fields that aren't "
+            new ReviewedWrites("upload/HdUpload.java", 7,
+                    "safe: writes bps, mBitrate, mCrf and mMaxRate, public instance fields that aren't "
                             + "final, on the encoder settings TikTok made for the one post it is "
-                            + "about to save; a refusal is caught and TikTok's own numbers stay"));
+                            + "about to save, and mFps, mPreviewMaxFPS, mPreviewWidth and mPreviewHeight, "
+                            + "the same kind of fields, on the settings it made for the one preview it "
+                            + "is about to play; a refusal is caught and TikTok's own numbers stay"));
 
     /**
      * Addresses written into the payload, and what is done with them.
@@ -315,7 +317,8 @@ public class AndroidTargetChangesGuardTest {
         // on 2026-11-29. TikTok's block event after a Hushfeed block for #449 on 2026-12-05.
         // The LIVE room page letting go of its small window's dialog for #413 on 2026-12-23.
         // LuxTik: the three numbers of a post's encoder for Post without extra compression on 2026-12-26.
-        assertEquals("the audit counted thirty-six reflective writes on 2026-12-26", 36, total);
+        // Its preview's frame rate, width and height, and a post's plain bit rate, on 2027-01-02.
+        assertEquals("the audit counted forty reflective writes on 2027-01-02", 40, total);
     }
 
     @Test

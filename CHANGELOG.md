@@ -4,6 +4,20 @@ LuxTik is built on [Hushfeed](https://github.com/SysAdminDoc/hushfeed). Its own 
 
 ## Unreleased
 
+## 1.0.6 (2027-01-02)
+
+### Features
+
+* `Watch LIVEs unseen` shows the whole LIVE: the chat, how many are watching, the host's bar and the gifts. You're still not on the viewer list. LuxTik doesn't enter the LIVE, it only asks TikTok about it, and the chat comes without your account. The crossed-out eye stays, and a tap on it is still what lets the host see you. A comment or a gift from you is seen by everyone, as always.
+
+### Fixes
+
+* A video you film in TikTok plays after filming at the frame rate it was filmed at, and as sharp, instead of dropping to 30 frames.
+* A video filmed in TikTok at 60 frames a second is posted at 60, as a video or as a story. `Keep the original frame rate on upload` used to look only at videos picked from the gallery.
+* A video with text, stickers or effects on it is no longer posted smaller than it was filmed, up to 1080p.
+* A story keeps its quality on a slow connection. TikTok used to encode a story again at a low bit rate there, and no other post.
+* A video that has to be encoded again gets the bit rate LuxTik asks for. TikTok's engine used 3.2 Mbit/s instead of at least 12.
+
 ## 1.0.5 (2026-12-30)
 
 ### Features

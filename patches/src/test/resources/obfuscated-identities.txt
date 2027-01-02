@@ -426,3 +426,11 @@ patches/src/main/kotlin/app/morphe/patches/tiktok/misc/diagnostics/TargetBuildPa
 patches/src/main/kotlin/app/morphe/patches/tiktok/misc/diagnostics/TargetBuildPatch.kt|LX/03Vc;
 patches/src/main/kotlin/app/morphe/patches/tiktok/misc/diagnostics/TargetBuildPatch.kt|LX/03QV;
 extensions/tiktok/src/main/java/app/morphe/extension/tiktok/feed/VideoOverlayHider.java|srx
+# LuxTik is built for 48.3.3 alone. These are the steps to TikTok's own streak restore request,
+# which has no named entrypoint; a name that is gone is caught and the streak is left as it is.
+extensions/tiktok/src/main/java/app/morphe/extension/tiktok/inbox/StreakCompensation.java|LIZIZ
+extensions/tiktok/src/main/java/app/morphe/extension/tiktok/inbox/StreakCompensation.java|LJ
+extensions/tiktok/src/main/java/app/morphe/extension/tiktok/inbox/StreakCompensation.java|LJIIIIZZ
+extensions/tiktok/src/main/java/app/morphe/extension/tiktok/inbox/StreakCompensation.java|X.05Gf
+extensions/tiktok/src/main/java/app/morphe/extension/tiktok/inbox/StreakCompensation.java|X.071B
+extensions/tiktok/src/main/java/app/morphe/extension/tiktok/inbox/StreakCompensation.java|X.09dj

@@ -47,12 +47,16 @@ public class UploadFullQualityTest {
         int size = -1;
         int rate = 3_000_000;
         int fps = 30;
-        boolean ignored;
+        int story = -1;
+        public int bps = 3_200_000;
         Encoding encoding = new Encoding();
+        Encoding marked = new Encoding();
         public void setEnableRemuxVideoRes(int value) { size = value; }
         public void setEnableRemuxVideoBitrate(int value) { rate = value; }
         public void setEnableRemuxVideoFPS(int value) { fps = value; }
-        public void setIgnoreJsonBitrate(boolean value) { ignored = value; }
+        public int getHwBps() { return story; }
+        public void setHwBps(int value) { story = value; }
+        public Encoding getWatermarkCompileEncodeSetting() { return marked; }
         public Encoding getVideoCompileEncodeSetting() { return encoding; }
     }
 
@@ -87,7 +91,29 @@ public class UploadFullQualityTest {
         assertTrue(out.size >= 3840 * 2160);
         assertTrue(out.rate > 100_000_000);
         assertEquals("no limit", -1, out.fps);
-        assertTrue(out.ignored);
+    }
+
+    /** The engine took 3.2 million from the first of these while the chip's own said 12. */
+    @Test public void everyPlaceTheEngineReadsTheRateFromIsRaised() {
+        Output out = new Output();
+        HdUpload.keepQuality(new Post(), out, path -> 24_000_000);
+        assertEquals(32_000_000, out.bps);
+        assertEquals("not a story on a slow connection", -1, out.story);
+        assertEquals("the copy saved to the phone", 32_000_000, out.marked.mHWEncodeSetting.mBitrate);
+        out = new Output();
+        out.story = 1_500_000;
+        out.bps = 60_000_000;
+        HdUpload.keepQuality(new Post(), out, path -> 24_000_000);
+        assertEquals(32_000_000, out.story);
+        assertEquals("a better one stays", 60_000_000, out.bps);
+    }
+
+    @Test public void aStoryIsNotMadeWorseForASlowConnection() {
+        assertFalse(HdUpload.keepStory());
+        Settings.UPLOAD_FULL_QUALITY.save(true);
+        assertTrue(HdUpload.keepStory());
+        SettingsStatus.hdUploadEnabled = false;
+        assertFalse(HdUpload.keepStory());
     }
 
     @Test public void anEditedVideoIsEncodedALittleAboveItsOwnRate() {

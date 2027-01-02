@@ -5,10 +5,13 @@
 package app.morphe.patches.tiktok.interaction.hdupload
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.util.addInstructions
 import app.morphe.util.addInstructionsAtControlFlowLabel
+import app.morphe.util.addInstructionsWithLabels
 import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -21,6 +24,8 @@ internal const val ENCODE_SETTINGS = "Lcom/ss/android/vesdk/VEVideoEncodeSetting
 internal const val MODEL = "Lcom/ss/android/ugc/aweme/shortvideo/edit/VideoPublishEditModel;"
 internal const val CUT = "Lcom/ss/android/ugc/aweme/shortvideo/cut/CutVideoCompileSettings;"
 
+internal const val PREVIEW = "Ldmt/av/video/VEPreviewParams;"
+
 internal object ImportRateFingerprint : Fingerprint(
     returnType = ENCODE_SETTINGS,
     parameters = listOf(CUT),
@@ -31,6 +36,42 @@ internal object PublishRateFingerprint : Fingerprint(
     strings = listOf("smart_compile_result", "reset smart external settings"),
     custom = { method, _ -> method.parameterTypes.firstOrNull()?.toString() == MODEL },
 )
+
+/**
+ * Makes the settings of the page that plays a video before it is posted. Every way onto that page
+ * comes through here, and for a video TikTok's camera filmed the caller hands it a fixed 30.
+ */
+internal object PreviewSettingsFingerprint : Fingerprint(
+    returnType = PREVIEW,
+    parameters = listOf(MODEL, "I", "I", "I"),
+    strings = listOf("EditPageModelExt -> toPreviewParams: "),
+)
+
+/** The step that encodes a story again at a low bit rate when the connection is slow. Stories only. */
+internal object StoryRateFingerprint : Fingerprint(
+    returnType = "V",
+    strings = listOf("StoryWeakNet override HwBps: "),
+)
+
+/** Leaves the step out while posts keep their quality. */
+internal fun MutableMethod.prepareStoryHook(): () -> Unit {
+    val body = implementation ?: throw PatchException("The story bit rate step has no code")
+    if (AccessFlags.STATIC.isSet(accessFlags) || parameterTypes.size != 1 || body.registerCount < 3) {
+        throw PatchException("Unexpected story bit rate layout in $definingClass->$name")
+    }
+    return {
+        addInstructionsWithLabels(
+            0,
+            """
+                invoke-static {}, $EXTENSION->keepStory()Z
+                move-result v0
+                if-eqz v0, :tiktok
+                return-void
+            """,
+            ExternalLabel("tiktok", getInstruction(0)),
+        )
+    }
+}
 
 /** TikTok's check whether an upload must be encoded again, which logs every reason it looked at. */
 internal object RecodeCheckFingerprint : Fingerprint(
@@ -61,6 +102,29 @@ internal fun MutableMethod.prepareRecodeHook(): () -> Unit {
                 invoke-static/range {v$rate .. v$rate}, $EXTENSION->measuredRate(I)I
                 move-result v$rate
             """,
+        )
+    }
+}
+
+/** Hands the post and the finished settings over right before they are returned. */
+internal fun MutableMethod.preparePreviewHook(): () -> Unit {
+    fun changed(): Nothing = throw PatchException("Unexpected video preview layout in $definingClass->$name")
+    val body = implementation ?: changed()
+    val code = body.instructions
+    if (!AccessFlags.STATIC.isSet(accessFlags)) changed()
+    val post = body.registerCount - parameterTypes.size
+    val exit = code.indices.singleOrNull { code[it].opcode == Opcode.RETURN_OBJECT } ?: changed()
+    val output = (code[exit] as OneRegisterInstruction).registerA
+    if (post !in 0..15 || output !in 0..15 || post == output) changed()
+    for (op in code) {
+        if (!op.opcode.setsRegister()) continue
+        val register = (op as? OneRegisterInstruction)?.registerA ?: changed()
+        if (register == post || (op.opcode.setsWideRegister() && register + 1 == post)) changed()
+    }
+    return {
+        addInstructionsAtControlFlowLabel(
+            exit,
+            "invoke-static {v$post, v$output}, $EXTENSION->previewAsPosted(Ljava/lang/Object;Ljava/lang/Object;)V",
         )
     }
 }

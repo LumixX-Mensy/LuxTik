@@ -29,11 +29,13 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Watch LIVEs unseen (#420). Opening a LIVE room sends TikTok's room enter request, and that is
  * what puts you on the host's viewer list and the "joined" line in the chat. While Ghost mode and
- * its Watch LIVEs unseen switch are on, the hook in TikTok's network layer turns every room enter
- * down on the phone, as a failed connection, before anything is sent. The stream itself comes
- * from the room TikTok already loaded with the feed.
+ * its Watch LIVEs unseen switch are on, no room enter goes out: a question about the
+ * room takes its place ({@link LiveGuest}), and its answer builds the whole
+ * room, with its chat and viewer count, and puts nobody on the list. An enter that can't be replaced
+ * is turned down on the phone, as a failed connection, before anything is sent. The stream itself comes from the room
+ * TikTok already loaded with the feed.
  *
- * <p>While hidden, the room shows the video and the eye, and nothing a successful enter builds
+ * <p>While an enter is turned down, the room shows the video and the eye, and nothing a successful enter builds
  * (the chat, the host bar, the close button). Hushfeed draws its own host pill, menu and close
  * button there ({@link LiveUnseenRoomBar}). The eye in the room ({@code LiveUnseenButton})
  * lets the room you're in see you: the room page enters again through TikTok's own enter, which
@@ -87,6 +89,9 @@ public final class LiveUnseen {
 
     /** TikTok's network interceptor and chain for one enter it was about to send. */
     static final class HeldEnter {
+        /** A room already open as a guest: only the room page's own new enter shows you there. */
+        static final HeldEnter MADE_AS_GUEST = new HeldEnter(null, null);
+
         final Object interceptor;
         final Object chain;
 
@@ -145,23 +150,25 @@ public final class LiveUnseen {
             room = FollowDiagnostics.liveRoomIdOf(request);
             if (!on) {
                 if (room != null) BUILT.add(room);
+                LiveGuest.entered(room, true);
                 return;
             }
             boolean revealed = room != null && REVEALED.contains(room);
-            boolean excluded = false;
-            if (!revealed && GhostModeExclusions.hasAny()) {
-                String ownerId = FollowDiagnostics.requestValue(request, "anchor_id");
-                if (ownerId == null) ownerId = FollowDiagnostics.requestValue(request, "owner_id");
-                if (ownerId == null) ownerId = FollowDiagnostics.requestValue(request, "user_id");
-                String secOwnerId = FollowDiagnostics.requestValue(request, "sec_anchor_id");
-                if (secOwnerId == null) secOwnerId = FollowDiagnostics.requestValue(request, "sec_user_id");
-                excluded = GhostModeExclusions.isLiveRoomExcluded(room, ownerId, secOwnerId, null);
-            }
+            boolean excluded = !revealed && excluded(request, room);
             if (!GhostMode.holdLiveEnter(revealed || excluded)) {
                 if (room != null) BUILT.add(room);
                 // An excluded host sees you as if the eye had been tapped, so the eye says so (#655).
                 if (excluded && room != null) REVEALED.add(room);
                 if ((revealed || excluded) && room != null) ENTERED.add(room);
+                LiveGuest.entered(room, true);
+                return;
+            }
+            if (room != null && LiveGuest.entersAsGuest(request)) {
+                // A question about the room goes out in its place: TikTok builds the whole room, and
+                // the host has nobody to see. The eye still has the one real enter to make.
+                BUILT.add(room);
+                keep(room, HeldEnter.MADE_AS_GUEST);
+                LiveGuest.entered(room, false);
                 return;
             }
             long now = SystemClock.elapsedRealtime();
@@ -199,6 +206,8 @@ public final class LiveUnseen {
             if (!enabled()) return false;
             String room = LiveRecordChip.roomKey(LiveRecordChip.roomOf(page));
             if (!heldFor(room, SystemClock.elapsedRealtime())) return false;
+            // An enter TikTok refused to a guest built nothing: the room stays with its video.
+            if (room != null) BUILT.remove(room);
         } catch (Throwable unreadable) {
             HookStatus.threw(HOOK_FAMILY, ROOM_KEPT, unreadable);
             return false;
@@ -246,6 +255,17 @@ public final class LiveUnseen {
 
     private static boolean recent(long at, long now) {
         return at != NEVER && now >= at && now - at <= UNKNOWN_ROOM_WINDOW_MS;
+    }
+
+    /** Whether the host of the room {@code request} names is on Excluded accounts, by all it says. */
+    static boolean excluded(Object request, String room) {
+        if (!GhostModeExclusions.hasAny()) return false;
+        String ownerId = FollowDiagnostics.requestValue(request, "anchor_id");
+        if (ownerId == null) ownerId = FollowDiagnostics.requestValue(request, "owner_id");
+        if (ownerId == null) ownerId = FollowDiagnostics.requestValue(request, "user_id");
+        String secOwnerId = FollowDiagnostics.requestValue(request, "sec_anchor_id");
+        if (secOwnerId == null) secOwnerId = FollowDiagnostics.requestValue(request, "sec_user_id");
+        return GhostModeExclusions.isLiveRoomExcluded(room, ownerId, secOwnerId, null);
     }
 
     /** A room enter or its newer and prefetch forms, by the request's path. */
@@ -331,6 +351,7 @@ public final class LiveUnseen {
 
     /** Sends a held enter through TikTok's own call, and lets its answer go. */
     static Reveal send(HeldEnter held) {
+        if (held.interceptor == null) return Reveal.FAILED;
         try {
             Method call = twin(held.interceptor.getClass());
             if (call == null) return Reveal.FAILED;
@@ -420,6 +441,7 @@ public final class LiveUnseen {
     static void resetForTests() {
         reentry = LiveUnseen::enterAgain;
         LiveUnseenRoomBar.resetForTests();
+        LiveGuest.resetForTests();
         REVEALED.clear();
         ENTERED.clear();
         BUILT.clear();

@@ -752,6 +752,17 @@ val ghostModePatch = bytecodePatch(
             ?.let { mutableClassDefBy(it.definingClass).findMutableMethodOf(it) }
             ?: throw PatchException("Ghost mode: expected one network call to hold LIVE enters in, found ${lancets.size}.")
         val liveEnterHold = planLiveEnterHold(lancet)
+        // The same class's other lancet makes the call from the request: there a question about the
+        // room takes a hidden room's enter's place, before the hold above sees it.
+        val calls = classDefByOrNull(CALL_SERVER_INTERCEPTOR)?.methods
+            ?.filter { it.name == NETWORK_CREATE_CALL && it.implementation != null }.orEmpty()
+        val guestCall = calls.singleOrNull()
+            ?.let { mutableClassDefBy(it.definingClass).findMutableMethodOf(it) }
+            ?: throw PatchException("Ghost mode: expected one method that makes network calls, found ${calls.size}.")
+        planGuestRequests(guestCall)
+        val chatConnects = listOf(LiveChatReconnectFingerprint, LiveChatConnectFingerprint).map { it.method }
+        val chatFetch = LiveChatFetchFingerprint.method
+        val forcedRequests = planChatByRequests(chatFetch)
         // Checked here so nothing is written for a moved send; planned again once the hold is in.
         planLocalLikeAnswer(lancet)
         val (likeRead, likeWrite) = planLikeState(mutableClassDefBy(AWEME).methods)
@@ -881,6 +892,9 @@ val ghostModePatch = bytecodePatch(
         // viewer list, fails on the phone while it's held. Other patches hook this lancet too
         // and each finds its own anchors by name when it runs.
         lancet.holdLiveEnters(liveEnterHold)
+        guestCall.sendHiddenLivesAsGuest()
+        chatFetch.askForHiddenChatByRequests(forcedRequests)
+        chatConnects.forEach { it.keepHiddenChatOffTheSocket() }
         // Keep likes on this phone: a like is answered at the same send while it's kept here,
         // and a video's like reads liked for one kept here.
         lancet.answerLikesLocally(planLocalLikeAnswer(lancet))

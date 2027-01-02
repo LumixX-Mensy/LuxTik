@@ -110,10 +110,14 @@ val alwaysUploadHdPatch = bytecodePatch(
         val hookPublish = PublishRateFingerprint.method.prepareRateHook(importing = false)
 
         val hookRecode = RecodeCheckFingerprint.method.prepareRecodeHook()
+        val hookStory = StoryRateFingerprint.method.prepareStoryHook()
+        val hookPreview = PreviewSettingsFingerprint.method.preparePreviewHook()
 
         hookImport()
         hookPublish()
         hookRecode()
+        hookPreview()
+        hookStory()
         SettingsStatusLoadFingerprint.method.addInstruction(
             0,
             "invoke-static {}, Lapp/morphe/extension/tiktok/settings/SettingsStatus;->enableHdUpload()V",

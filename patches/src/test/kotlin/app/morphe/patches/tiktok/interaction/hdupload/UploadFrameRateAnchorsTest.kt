@@ -23,6 +23,8 @@ class UploadFrameRateAnchorsTest {
             val posts = mutableListOf<Method>()
             val checks = mutableListOf<Method>()
             val setters = mutableListOf<Method>()
+            val previews = mutableListOf<Method>()
+            val stories = mutableListOf<Method>()
             for (entry in container.dexEntryNames) {
                 for (type in container.getEntry(entry)!!.dexFile.classes) {
                     for (method in type.methods) {
@@ -30,6 +32,10 @@ class UploadFrameRateAnchorsTest {
                             method.parameterTypes.joinToString("") == "I"
                         ) setters += method
                         if (method.implementation != null && RecodeCheckFingerprint.takes(method, type)) checks += method
+                        if (method.implementation != null && StoryRateFingerprint.takes(method, type)) stories += method
+                        if (method.returnType == PREVIEW && method.implementation != null &&
+                            PreviewSettingsFingerprint.takes(method, type)
+                        ) previews += method
                         if (method.returnType != ENCODE_SETTINGS || method.implementation == null) continue
                         if (ImportRateFingerprint.takes(method, type)) imports += method
                         if (PublishRateFingerprint.takes(method, type)) posts += method
@@ -45,6 +51,8 @@ class UploadFrameRateAnchorsTest {
             checkHook(imports.single(), true, "preserveImportRate")
             checkHook(posts.single(), false, "preservePublishRate")
             checkRecode(checks.single())
+            checkPreview(previews.single())
+            checkStory(stories.single())
         }
     }
 
@@ -61,6 +69,32 @@ class UploadFrameRateAnchorsTest {
         assertEquals(rate, (code[at + 1] as OneRegisterInstruction).registerA)
         assertEquals(Opcode.MUL_INT_LIT16, code[at + 2].opcode)
         assertEquals(Opcode.IF_LE, code[at + 3].opcode)
+    }
+
+    /** One question in front, and TikTok's step untouched behind it. */
+    private fun checkStory(original: Method) {
+        val method = MutableMethod(original)
+        val size = original.implementation!!.instructions.count()
+        method.prepareStoryHook().invoke()
+        val code = method.implementation!!.instructions.toList()
+        assertEquals(size + 4, code.size)
+        assertEquals("keepStory", code[0].getReference<MethodReference>()!!.name)
+        assertEquals(listOf(Opcode.MOVE_RESULT, Opcode.IF_EQZ, Opcode.RETURN_VOID), code.subList(1, 4).map { it.opcode })
+    }
+
+    /** The post and the finished settings, right before every return of the page's settings. */
+    private fun checkPreview(original: Method) {
+        val method = MutableMethod(original)
+        val size = original.implementation!!.instructions.count()
+        method.preparePreviewHook().invoke()
+        val code = method.implementation!!.instructions.toList()
+        assertEquals(size + 1, code.size)
+        val exit = code.indices.single { code[it].opcode == Opcode.RETURN_OBJECT }
+        val invoke = code[exit - 1]
+        assertEquals("previewAsPosted", invoke.getReference<MethodReference>()!!.name)
+        val args = invoke as FiveRegisterInstruction
+        assertEquals(original.implementation!!.registerCount - 4, args.registerC)
+        assertEquals((code[exit] as OneRegisterInstruction).registerA, args.registerD)
     }
 
     private fun checkHook(original: Method, importing: Boolean, name: String) {

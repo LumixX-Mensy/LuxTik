@@ -111,8 +111,13 @@ public class HdUploadTest {
     public static final class Post {
         private final float fps;
         boolean upload = true;
+        boolean photos;
 
         public boolean isUploadVideo() { return upload; }
+        public boolean isPhotoMvMode() { return photos; }
+        public boolean isMvThemeVideoType() { return false; }
+        public int videoWidth() { return 1080; }
+        public int videoHeight() { return 1920; }
 
         Post(float fps) {
             this.fps = fps;
@@ -143,6 +148,10 @@ public class HdUploadTest {
         public Output getVideoRes() { return this; }
         public Output getVideoCompileEncodeSetting() { return this; }
         public boolean isSupportHwEnc() { return true; }
+        public void setVideoRes(int w, int h) {
+            width = w;
+            height = h;
+        }
         public void setFps(int value) {
             fps = value;
             publishFps = -1;
@@ -229,8 +238,10 @@ public class HdUploadTest {
         assertEquals(30, out.fps);
         out.width = 1080;
         post.upload = false;
+        post.photos = true;
         HdUpload.preserveFrameRate(post, out, false, AVC_60);
-        assertEquals(30, out.fps);
+        assertEquals("photos have no rate to keep", 30, out.fps);
+        post.photos = false;
         post.upload = true;
         out.useHWEncoder = false;
         HdUpload.preserveFrameRate(post, out, false, AVC_60);
@@ -257,6 +268,90 @@ public class HdUploadTest {
         SettingsStatus.hdUploadEnabled = false;
         HdUpload.preserveFrameRate(post, out, false, AVC_60);
         assertEquals(30, out.fps);
+    }
+
+    @Test public void aVideoFilmedHereKeepsItsRateToo() {
+        Settings.PRESERVE_UPLOAD_FPS.save(true);
+        for (float filmed : new float[] {57.3f, 59.94f, 60}) {
+            Post post = new Post(filmed);
+            post.upload = false;
+            Output out = new Output();
+            HdUpload.preserveFrameRate(post, out, false, AVC_60);
+            assertEquals("a few missed pictures don't make another rate", 60, out.fps);
+        }
+        Post picked = new Post(57);
+        Output out = new Output();
+        HdUpload.preserveFrameRate(picked, out, false, AVC_60);
+        assertEquals("a picked video is what it says", 57, out.fps);
+    }
+
+    /** What TikTok hands the page after filming, by the names it keeps them under. */
+    public static final class Preview {
+        public int mFps = 30;
+        public int mPreviewMaxFPS = -1;
+        public int mPreviewWidth;
+        public int mPreviewHeight;
+    }
+
+    private static Preview shown(Post post, int width, int height) {
+        Preview preview = new Preview();
+        preview.mPreviewWidth = width;
+        preview.mPreviewHeight = height;
+        HdUpload.previewAsPosted(post, preview);
+        return preview;
+    }
+
+    @Test public void thePageAfterFilmingPlaysAtTheRateThatIsPosted() {
+        Post post = new Post(60);
+        post.upload = false;
+        assertEquals("off, TikTok's 30 stays", 30, shown(post, 0, 0).mFps);
+        Settings.PRESERVE_UPLOAD_FPS.save(true);
+        assertEquals(60, shown(post, 0, 0).mFps);
+        assertEquals("no limit stays no limit", -1, shown(post, 0, 0).mPreviewMaxFPS);
+        Preview limited = new Preview();
+        limited.mPreviewMaxFPS = 30;
+        HdUpload.previewAsPosted(post, limited);
+        assertEquals(60, limited.mPreviewMaxFPS);
+        assertEquals("nothing is made up for a slower video", 30, shown(new Post(24), 0, 0).mFps);
+        setPaused(true);
+        assertEquals(30, shown(post, 0, 0).mFps);
+        setPaused(false);
+        SettingsStatus.hdUploadEnabled = false;
+        assertEquals(30, shown(post, 0, 0).mFps);
+    }
+
+    @Test public void aVideoWithTextIsNotMadeSmallerThanItWasFilmed() {
+        Post post = new Post(60);
+        Output out = new Output();
+        out.setVideoRes(576, 1024);
+        HdUpload.keepSize(post, out, (mime, w, h, fps) -> false);
+        assertEquals("the chip can't, so TikTok's size stays", 576, out.width);
+        HdUpload.keepSize(post, out, AVC_60);
+        assertEquals(1080, out.width);
+        assertEquals(1920, out.height);
+        out.setVideoRes(1440, 2560);
+        HdUpload.keepSize(post, out, AVC_60);
+        assertEquals("a larger one stays", 1440, out.width);
+        out.setVideoRes(576, 1024);
+        post.photos = true;
+        HdUpload.keepSize(post, out, AVC_60);
+        assertEquals("photos are sized by TikTok", 576, out.width);
+    }
+
+    @Test public void thePageAfterFilmingIsAsSharpAsTheVideo() {
+        Post post = new Post(30);
+        Settings.UPLOAD_FULL_QUALITY.save(false);
+        assertEquals(720, shown(post, 720, 1280).mPreviewWidth);
+        Settings.UPLOAD_FULL_QUALITY.save(true);
+        try {
+            Preview small = shown(post, 720, 1280);
+            assertEquals(1080, small.mPreviewWidth);
+            assertEquals(1920, small.mPreviewHeight);
+            assertEquals("a larger limit stays", 1440, shown(post, 1440, 2560).mPreviewWidth);
+            assertEquals("no limit stays no limit", 0, shown(post, 0, 0).mPreviewWidth);
+        } finally {
+            Settings.UPLOAD_FULL_QUALITY.resetToDefault();
+        }
     }
 
     private static void setPaused(boolean value) {
